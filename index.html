@@ -356,7 +356,7 @@ body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover
 <div class="eqpal" id="eqPal"></div>
 <div class="eqmat" id="eqMat" hidden><span class="hint">행렬 안에 커서를 두고:</span><button type="button" class="btn" data-mc="addRowAfter">행 추가</button><button type="button" class="btn" data-mc="addColumnAfter">열 추가</button><button type="button" class="btn" data-mc="removeRow">행 삭제</button><button type="button" class="btn" data-mc="removeColumn">열 삭제</button></div>
 <div class="eqfield" id="eqField"></div>
-<p class="hint eqhint">목록을 눌러 틀을 넣고, 키보드로 채워요. 방향키나 <kbd>Tab</kbd>으로 다음 칸으로 가요. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 넣을 수 있어요.</p>
+<p class="hint eqhint">목록을 눌러 틀을 넣고, 키보드로 채워요. 방향키나 <kbd>Tab</kbd>으로 다음 칸으로 가요. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 넣고, <kbd>Esc</kbd>로 닫아요.</p>
 <details class="eqsrc"><summary>LaTeX 코드 보기·고치기</summary><textarea id="eqSrc" spellcheck="false" aria-label="LaTeX 코드"></textarea></details>
 <div class="eqf"><div class="eqmode" role="radiogroup" aria-label="넣는 방식"><label><input type="radio" name="eqMode" value="i" checked> 문장 속 수식 <code>$…$</code></label><label><input type="radio" name="eqMode" value="b"> 한 줄 수식 <code>$$…$$</code></label></div>
 <div class="acts" style="margin:0"><button type="button" class="btn pri" id="eqOk">본문에 넣기</button><button type="button" class="btn" id="eqX">취소</button></div></div>
@@ -411,7 +411,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-16.3";
+const APPVER="2026-12-16.4";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -723,7 +723,7 @@ async function openEq(B,pre){$("#eqKey").textContent=EQKEY;EQ.B=B;const m=$("#eq
     $("#eqSrc").addEventListener("input",e=>{const t=e.target.value;if(EQ.mf){EQ.mf.setValue?EQ.mf.setValue(t,{silenceNotifications:true}):EQ.mf.value=t}else if(EQ.fb){EQ.fb.value=t}eqSyncSrc()});
     const close=()=>{$("#eqM").hidden=true;if(EQ.B)EQ.B.focus()};
     $("#eqX").onclick=close;$("#eqClose").onclick=close;
-    $("#eqM").addEventListener("keydown",e=>{if(e.key==="Escape"&&!(e.target.closest&&e.target.closest("math-field"))){e.stopPropagation();close()}});
+    document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.isComposing||$("#eqM").hidden)return;e.preventDefault();e.stopImmediatePropagation();close()},true);
     $("#eqOk").onclick=()=>{const t=eqGet();if(!t){toast("수식을 입력해 주세요");return}const Bx=EQ.B,blk=$("#eqM").querySelector('input[name="eqMode"]:checked').value==="b";
       const r=[t,...eqRecent().filter(x=>x!==t)].slice(0,16);LS.set("sn-eqrecent",r);
       if(EQ.range){const [a,b]=EQ.range;const txt=blk?`$$\n${t}\n$$`:`$${t}$`;Bx.focus();Bx.setSelectionRange(a,b);mdInsert(Bx,txt)}
