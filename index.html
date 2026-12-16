@@ -173,7 +173,7 @@ article.sheet{background-image:none}
 .prose table{border-collapse:collapse;display:block;overflow-x:auto;font-size:15px}
 .prose th,.prose td{border:1px solid var(--line);padding:6px 10px;background:var(--paper)}
 .prose th{background:var(--code)}
-.prose :not(pre)>code{font:14px "JetBrains Mono",monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+.prose :not(pre)>code{white-space:pre-wrap;font:14px "JetBrains Mono",monospace;background:var(--code);padding:1px 5px;border-radius:4px}
 .prose .katex-display{overflow-x:auto;overflow-y:hidden;padding:8px 0}
 .cb{position:relative;margin:16px 0}
 .cb pre{margin:0;padding:16px;background:var(--code);border:1px solid var(--line);border-radius:10px;font:14px/1.6 "JetBrains Mono",monospace}
@@ -413,7 +413,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-16.5";
+const APPVER="2026-12-16.6";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -458,6 +458,7 @@ function renderMd(src){
     .replace(/\\\$/g,"QQDOLLARQQ")
     .replace(/\$\$([\s\S]+?)\$\$/g,(m,t)=>{math.push(K(t,true));return "\n\nQQMATH"+(math.length-1)+"QQ\n\n"})
     .replace(/\$([^\s$](?:[^$\n]*?[^\s$])?)\$/g,(m,t)=>{math.push(K(t,false));return "QQMATH"+(math.length-1)+"QQ"})
+    .replace(/([^\s|]) {2,}(?=[^\s|])/g,(m,c)=>c+" "+"&nbsp;".repeat(m.length-2))
     .replace(/(^|[^\\*])\*\*(?=[^\s*])([^\n]*?[^\s\\])\*\*(?!\*)/g,"$1<strong>$2</strong>")
     .replace(/(^|[^\\~])~~(?=\S)([^\n]*?[^\s\\])~~/g,"$1<del>$2</del>")
     .replace(/(^|[^\\*\w])\*(?=[^\s*])([^*\n]*?[^\s*\\])\*(?![*\w])/g,"$1<em>$2</em>")
