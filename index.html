@@ -200,7 +200,8 @@ article.sheet{background-image:none}
 .tg{display:flex;gap:2px}.tg+.tg{padding-left:8px;border-left:1px solid var(--line)}
 .tb button{min-width:34px;height:34px;padding:0 8px;border:0;border-radius:7px;background:none;font-size:13px;white-space:nowrap}
 .tb button:hover{background:var(--blue2);color:var(--blue)}
-.ed .tbsel{width:auto;min-height:0;height:34px;border:0;border-radius:7px;background:none;font-size:13px;padding:0 6px;color:inherit}.tbsel:hover{background:var(--blue2)}
+.ed .tbsel{width:auto;min-height:0;height:34px;border:0;border-radius:7px;background:none;font-size:13px;padding:0 6px;color:inherit}.tb .eqbtn{display:inline-flex;align-items:center;gap:6px;padding:0 10px;overflow:visible;background:var(--blue2);color:var(--blue)}.tb .eqbtn kbd,.eqkey{font:11px "JetBrains Mono",monospace;padding:1px 5px;border:1px solid currentColor;border-bottom-width:2px;border-radius:4px;opacity:.85;white-space:nowrap}.eqkey{color:var(--mut);flex:none}.eqkey:empty{display:none}
+.tbsel:hover{background:var(--blue2)}
 .tbpop{position:absolute;left:0;top:calc(100% + 6px);display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:0 12px 30px -16px rgba(0,0,0,.4)}
 .tbpop[hidden]{display:none}.tbpop label{display:grid;gap:2px;font-size:13px}.tbpop input{width:80px;min-height:40px}.tbpop .btn{height:40px}
 .pv{border:1px solid var(--line);border-radius:10px;padding:4px 18px;background:var(--paper);max-height:620px;overflow:auto}
@@ -350,7 +351,7 @@ body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover
 <div class="acts"><button class="btn pri" id="prGo">인쇄</button><button class="btn" id="prX">취소</button></div></div></div>
 <div id="printArea" aria-hidden="true"></div>
 <div id="eqM" class="modal" hidden><div class="box eqbox" role="dialog" aria-modal="true" aria-labelledby="eqT">
-<div class="eqh"><h3 id="eqT">수식 입력기</h3><span class="hint" id="eqSt"></span><button type="button" class="btn" id="eqClose" aria-label="닫기">닫기</button></div>
+<div class="eqh"><h3 id="eqT">수식 입력기</h3><kbd class="eqkey" id="eqKey"></kbd><span class="hint" id="eqSt"></span><button type="button" class="btn" id="eqClose" aria-label="닫기">닫기</button></div>
 <div class="eqtabs" id="eqTabs" role="tablist"></div>
 <div class="eqpal" id="eqPal"></div>
 <div class="eqmat" id="eqMat" hidden><span class="hint">행렬 안에 커서를 두고:</span><button type="button" class="btn" data-mc="addRowAfter">행 추가</button><button type="button" class="btn" data-mc="addColumnAfter">열 추가</button><button type="button" class="btn" data-mc="removeRow">행 삭제</button><button type="button" class="btn" data-mc="removeColumn">열 삭제</button></div>
@@ -410,10 +411,11 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-16.2";
+const APPVER="2026-12-16.3";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
+const EQKEY=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?"⌘ Shift E":"Ctrl+Shift+E";
 const STATUSES=["정리중","완료"];
 const normSt=s=>s==="완료"||s==="이해함"?"완료":"정리중";
 const $=s=>document.querySelector(s);
@@ -699,7 +701,7 @@ function mathAt(B,pos){const v=B.value,code=[];let m;const cr=/```[\s\S]*?```|`[
   const re=/\$\$([\s\S]+?)\$\$|(^|[^\\$])\$([^\s$](?:[^$\n]*?[^\s$])?)\$/g,out=[];
   while((m=re.exec(v))){let st=m.index,en=m.index+m[0].length,tex,blk=!!m[1];if(!blk){st+=m[2].length;tex=m[3]}else tex=m[1];if(code.some(([a,b])=>st<b&&en>a))continue;out.push({st,en,tex:tex.trim(),blk})}
   return pos==null?out:out.find(x=>pos>x.st&&pos<x.en)||null}
-async function openEq(B,pre){EQ.B=B;const m=$("#eqM");const hit=pre||(B.selectionStart===B.selectionEnd?mathAt(B,B.selectionStart):null);
+async function openEq(B,pre){$("#eqKey").textContent=EQKEY;EQ.B=B;const m=$("#eqM");const hit=pre||(B.selectionStart===B.selectionEnd?mathAt(B,B.selectionStart):null);
   EQ.range=hit?[hit.st,hit.en]:null;const initial=hit?hit.tex:(B.selectionStart!==B.selectionEnd&&!/\n/.test(B.value.slice(B.selectionStart,B.selectionEnd))?"":"");
   m.querySelector(`input[name="eqMode"][value="${hit&&hit.blk?"b":"i"}"]`).checked=true;
   $("#eqSt").textContent=hit?"본문의 수식을 고치는 중이에요":"";$("#eqOk").textContent=hit?"수식 바꾸기":"본문에 넣기";
@@ -765,14 +767,14 @@ function edit(n){if(n&&n.locked)return lockedView();
   <label>상태<select id="eS">${STATUSES.map(s=>`<option ${s===n.status?"selected":""}>${s}</option>`).join("")}</select></label>
   <label>출처<input id="eR" value="${esc(n.source)}" placeholder="Claude 대화 (날짜)"></label></div>
   <label class="pchk"><input type="checkbox" id="eP" ${n.private?"checked":""}><span><b>비공개 노트</b> — 제목·카테고리·태그·본문과 이 노트에 넣는 이미지를 비밀번호로 암호화해서 저장해요. 공개로 저장했던 적이 있는 노트는 이전 내용이 저장소 기록에 남아 있어요.</span></label>
-  <p class="hint">Claude가 정리한 마크다운을 본문에 그대로 붙여 넣으면 맨 위 --- 사이의 제목·카테고리·태그·상태가 자동으로 채워져요. 수식은 $…$ (<button type="button" class="linkb" data-panel>수식 가이드 열기</button>), 노트 링크는 [[제목]]. ${FEATURE_EQ_EDITOR?"<b>수식 입력기</b>(Ctrl+Shift+E)로 목록을 눌러 수식을 만들 수 있고, 미리보기의 수식을 누르면 고칠 수 있어요. ":""}다른 노트를 보면서 쓰려면 <button type="button" class="linkb" data-ppick>노트 옆에 띄우기</button>. 미리보기의 이미지를 누르면 크기를 바꿀 수 있어요.</p>
+  <p class="hint">Claude가 정리한 마크다운을 본문에 그대로 붙여 넣으면 맨 위 --- 사이의 제목·카테고리·태그·상태가 자동으로 채워져요. 수식은 $…$ (<button type="button" class="linkb" data-panel>수식 가이드 열기</button>), 노트 링크는 [[제목]]. ${FEATURE_EQ_EDITOR?"<b>수식 입력기</b>("+EQKEY+")로 목록을 눌러 수식을 만들 수 있고, 미리보기의 수식을 누르면 고칠 수 있어요. ":""}다른 노트를 보면서 쓰려면 <button type="button" class="linkb" data-ppick>노트 옆에 띄우기</button>. 미리보기의 이미지를 누르면 크기를 바꿀 수 있어요.</p>
   <div class="split"><div class="bodyc"><span class="lbl">본문 (마크다운)</span><div class="tbw"><div class="tb" role="toolbar" aria-label="서식">
 <span class="tg"><button type="button" data-md="h1" title="큰 제목">제목1</button><button type="button" data-md="h2" title="제목">제목2</button><button type="button" data-md="h3" title="작은 제목">제목3</button></span>
 <span class="tg"><button type="button" data-md="b" title="굵게 (Ctrl+B)"><b>B</b></button><button type="button" data-md="i" title="기울임 (Ctrl+I)"><i>I</i></button><button type="button" data-md="s" title="취소선"><s>S</s></button><button type="button" data-md="code" title="코드">&lt;/&gt;</button></span>
 <span class="tg"><select class="tbsel" id="tbSize" title="선택한 글자의 크기" aria-label="선택한 글자의 크기"><option value="">글자 크기</option><option value="sm">작게</option><option value="lg">크게</option><option value="xl">아주 크게</option><option value="x">원래대로</option></select></span>
 <span class="tg"><button type="button" data-md="ul" title="글머리표 목록">• 목록</button><button type="button" data-md="ol" title="번호 목록">1. 목록</button><button type="button" data-md="task" title="체크리스트">체크</button><button type="button" data-md="quote" title="인용">인용</button></span>
 <span class="tg"><button type="button" data-md="img" title="이미지 넣기 (붙여넣기·끌어다 놓기도 돼요)">이미지</button><button type="button" data-md="table" title="표 넣기">표</button><button type="button" data-md="pre" title="코드 블록">코드 블록</button><button type="button" data-md="hr" title="구분선">구분선</button></span>
-<span class="tg"><button type="button" data-md="link" title="링크 (Ctrl+K)">링크</button><button type="button" data-md="wiki" title="다른 노트 링크">[[노트]]</button>${FEATURE_EQ_EDITOR?`<button type="button" data-md="eq" title="수식 입력기 (Ctrl+Shift+E)"><b>수식 입력기</b></button>`:""}<button type="button" data-md="m" title="문장 속 수식 (Ctrl+M)">$수식$</button><button type="button" data-md="mm" title="한 줄 수식 (Ctrl+Shift+M)">$$수식$$</button></span>
+<span class="tg"><button type="button" data-md="link" title="링크 (Ctrl+K)">링크</button><button type="button" data-md="wiki" title="다른 노트 링크">[[노트]]</button>${FEATURE_EQ_EDITOR?`<button type="button" data-md="eq" class="eqbtn" title="수식 입력기 (${EQKEY})"><b>수식 입력기</b><kbd>${EQKEY}</kbd></button>`:""}<button type="button" data-md="m" title="문장 속 수식 (Ctrl+M)">$수식$</button><button type="button" data-md="mm" title="한 줄 수식 (Ctrl+Shift+M)">$$수식$$</button></span>
 </div><input type="file" id="imgIn" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" multiple hidden><div class="tbpop" id="tbPop" hidden><label>행<input id="tpR" type="number" min="1" max="30" value="3"></label><label>열<input id="tpC" type="number" min="1" max="12" value="3"></label><button type="button" class="btn pri" id="tpOk">표 넣기</button><button type="button" class="btn" id="tpX">취소</button></div></div><textarea id="eB" spellcheck="false" aria-label="본문">${esc(n.body)}</textarea></div><div><span style="font-size:14px;font-weight:500">미리보기</span><div class="pv prose" id="pv"></div></div></div>
   <p class="err" id="eE"></p>
   <div class="acts eacts"><button class="btn pri" type="submit" title="저장하고 노트 화면으로">저장</button><button class="btn" type="button" id="eQ" title="쓰던 화면에 머문 채로 저장 (Ctrl+S)">중간 저장</button><button class="btn" type="button" id="eX">취소</button><span class="qinfo" id="qInfo" aria-live="polite"></span></div></form></div>`;
