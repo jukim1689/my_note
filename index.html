@@ -212,6 +212,27 @@ article.sheet{background-image:none}
 .box{background:var(--paper);border-radius:14px;padding:22px;max-width:420px;width:100%}
 .box h3{margin:0 0 8px}
 .prbox{max-width:560px}
+.eqbox{max-width:980px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:18px 20px}
+.eqh{display:flex;align-items:center;gap:12px;margin-bottom:10px}.eqh h3{margin:0;flex:none}.eqh .hint{flex:1}.eqh .btn{height:36px}
+.eqtabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.eqtabs button{flex:none;height:36px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;font-size:14px;color:var(--mut)}
+.eqtabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}.eqtabs button:hover{color:var(--ink)}
+.eqpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;padding:12px 0;max-height:236px;overflow:auto}
+.eqpal button{min-height:52px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--paper);display:grid;place-items:center;font-size:15px;overflow:hidden;color:var(--ink)}
+.eqpal button:hover{border-color:var(--blue);background:var(--blue2)}.eqpal .katex{font-size:1em}.eqpal .katex-display{margin:0}
+.eqpal.wide{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.eqmat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 0 10px}.eqmat[hidden]{display:none}.eqmat .btn{height:34px;font-size:13px}
+.eqfield math-field{display:block;width:100%;min-height:96px;padding:14px 16px;font-size:26px;border:2px solid var(--blue);border-radius:12px;background:var(--paper);color:var(--ink);--caret-color:var(--blue);--selection-background-color:var(--blue2)}
+.eqfield math-field::part(virtual-keyboard-toggle),.eqfield math-field::part(menu-toggle){display:none}
+.eqfield .eqfb{display:grid;gap:8px}.eqfield textarea{width:100%;min-height:90px;padding:12px;border:2px solid var(--blue);border-radius:12px;background:var(--paper);font:16px/1.5 "JetBrains Mono",monospace}
+.eqfield .eqprev{min-height:60px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;font-size:20px;overflow-x:auto}
+.eqhint{margin:8px 0 6px}.eqhint kbd{font:12px "JetBrains Mono",monospace;padding:1px 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px}
+.eqsrc summary{cursor:pointer;font-size:13px;color:var(--mut);padding:4px 0}
+.eqsrc textarea{width:100%;min-height:64px;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--code);font:14px/1.5 "JetBrains Mono",monospace;resize:vertical}
+.eqf{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.eqmode{display:flex;flex-wrap:wrap;gap:6px 16px}.eqmode label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}.eqmode input{accent-color:var(--blue);width:16px;height:16px;margin:0}
+.eqmode code{font:12px "JetBrains Mono",monospace;color:var(--mut)}
+body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover{background:var(--blue2)}
 .prbox .fld{display:grid;gap:4px;font-weight:500;font-size:14px;margin:4px 0}.prbox .fld[hidden]{display:none}
 .prbox .fld input{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}
 .pchk{display:flex!important;gap:10px;align-items:flex-start!important;font-weight:400!important;font-size:14px;line-height:1.5;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--paper)}
@@ -328,6 +349,17 @@ article.sheet{background-image:none}
 <p class="err" id="prErr"></p>
 <div class="acts"><button class="btn pri" id="prGo">인쇄</button><button class="btn" id="prX">취소</button></div></div></div>
 <div id="printArea" aria-hidden="true"></div>
+<div id="eqM" class="modal" hidden><div class="box eqbox" role="dialog" aria-modal="true" aria-labelledby="eqT">
+<div class="eqh"><h3 id="eqT">수식 입력기</h3><span class="hint" id="eqSt"></span><button type="button" class="btn" id="eqClose" aria-label="닫기">닫기</button></div>
+<div class="eqtabs" id="eqTabs" role="tablist"></div>
+<div class="eqpal" id="eqPal"></div>
+<div class="eqmat" id="eqMat" hidden><span class="hint">행렬 안에 커서를 두고:</span><button type="button" class="btn" data-mc="addRowAfter">행 추가</button><button type="button" class="btn" data-mc="addColumnAfter">열 추가</button><button type="button" class="btn" data-mc="removeRow">행 삭제</button><button type="button" class="btn" data-mc="removeColumn">열 삭제</button></div>
+<div class="eqfield" id="eqField"></div>
+<p class="hint eqhint">목록을 눌러 틀을 넣고, 키보드로 채워요. 방향키나 <kbd>Tab</kbd>으로 다음 칸으로 가요. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 넣을 수 있어요.</p>
+<details class="eqsrc"><summary>LaTeX 코드 보기·고치기</summary><textarea id="eqSrc" spellcheck="false" aria-label="LaTeX 코드"></textarea></details>
+<div class="eqf"><div class="eqmode" role="radiogroup" aria-label="넣는 방식"><label><input type="radio" name="eqMode" value="i" checked> 문장 속 수식 <code>$…$</code></label><label><input type="radio" name="eqMode" value="b"> 한 줄 수식 <code>$$…$$</code></label></div>
+<div class="acts" style="margin:0"><button type="button" class="btn pri" id="eqOk">본문에 넣기</button><button type="button" class="btn" id="eqX">취소</button></div></div>
+</div></div>
 <div id="vkM" class="modal" hidden><form class="box prbox" id="vkF" novalidate><h3 id="vkT"></h3><p class="hint" id="vkMsg"></p>
 <label class="fld">비밀번호<input type="password" id="vk1" autocomplete="current-password"></label>
 <label class="fld" id="vk2w">비밀번호 확인<input type="password" id="vk2" autocomplete="new-password"></label>
@@ -378,7 +410,10 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-11.1";
+const APPVER="2026-12-16.2";
+/* ===== 기능 켜고 끄기 =====
+   수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
+const FEATURE_EQ_EDITOR=true;
 const STATUSES=["정리중","완료"];
 const normSt=s=>s==="완료"||s==="이해함"?"완료":"정리중";
 const $=s=>document.querySelector(s);
@@ -580,6 +615,7 @@ function mdAct(B,k){switch(k){
   case "wiki":return mdWrap(B,"[[","]]","노트 제목");
   case "m":return mdWrap(B,"$","$","x^2");
   case "mm":{const sel=B.value.slice(B.selectionStart,B.selectionEnd)||"x^2";return mdBlock(B,"$$\n"+sel+"\n$$",3,3+sel.length)}
+  case "eq":return FEATURE_EQ_EDITOR&&openEq(B);
   case "img":return $("#imgIn").click();
   case "table":{const p=$("#tbPop");p.hidden=false;$("#tpR").focus();$("#tpR").select();return}}}
 function mdSize(B,k){const v=B.value;let a=B.selectionStart,b=B.selectionEnd;
@@ -634,6 +670,68 @@ function imgSizer(B,pv){IS.B=B;IS.pv=pv;IS.cur=null;const pop=$("#imgPop");pop.h
   document.addEventListener("click",e=>{if(!pop.hidden&&!pop.contains(e.target)&&!downIn)IS.close();downIn=false});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden)IS.close()});
   addEventListener("hashchange",()=>IS.close())}
+/* ========== 수식 입력기 시작 (FEATURE_EQ_EDITOR) ========== */
+const EQPAL=[["구조", [["\\frac{#@}{#?}", "분수"], ["#@^{#?}", "위첨자"], ["#@_{#?}", "아래첨자"], ["#@_{#?}^{#?}", "위·아래첨자"], ["\\sqrt{#@}", "제곱근"], ["\\sqrt[#?]{#@}", "n제곱근"], ["\\left(#@\\right)", "소괄호"], ["\\left[#@\\right]", "대괄호"], ["\\left\\{#@\\right\\}", "중괄호"], ["\\left|#@\\right|", "절댓값"], ["\\left\\|#@\\right\\|", "노름"], ["\\left\\langle #@\\right\\rangle", "내적"], ["\\binom{#?}{#?}", "이항계수"], ["\\text{#?}", "일반 글자"], ["\\overset{#?}{#@}", "위에 얹기"], ["\\underset{#?}{#@}", "아래에 달기"]]], ["큰 연산자", [["\\sum_{#?}^{#?}#?", "합 (위아래)"], ["\\sum_{#?}#?", "합 (아래)"], ["\\prod_{#?}^{#?}#?", "곱"], ["\\int_{#?}^{#?}#?\\,d#?", "정적분"], ["\\int #?\\,d#?", "부정적분"], ["\\iint_{#?}#?", "이중적분"], ["\\oint_{#?}#?", "선적분"], ["\\lim_{#?\\to #?}#?", "극한"], ["\\max_{#?}#?", "최대"], ["\\min_{#?}#?", "최소"], ["\\arg\\max_{#?}#?", "argmax"], ["\\arg\\min_{#?}#?", "argmin"], ["\\bigcup_{#?}#?", "합집합"], ["\\bigcap_{#?}#?", "교집합"], ["\\mathbb{E}_{#?}\\left[#?\\right]", "기댓값"], ["\\sup_{#?}#?", "상한"]]], ["미분", [["\\frac{d#?}{d#?}", "미분"], ["\\frac{\\partial #?}{\\partial #?}", "편미분"], ["\\frac{\\partial^2 #?}{\\partial #?^2}", "2계 편미분"], ["\\nabla", "나블라"], ["\\nabla_{#?}", "그래디언트"], ["\\partial", "편미분 기호"], ["\\dot{#@}", "점 (시간미분)"], ["\\ddot{#@}", "두 점"], ["#@'", "프라임"], ["#@''", "2계 프라임"], ["\\mathrm{d}", "미분소 d"], ["\\Delta", "델타"]]], ["장식", [["\\hat{#@}", "햇"], ["\\bar{#@}", "바"], ["\\tilde{#@}", "물결"], ["\\vec{#@}", "벡터 화살표"], ["\\overline{#@}", "윗줄"], ["\\underline{#@}", "밑줄"], ["\\widehat{#@}", "넓은 햇"], ["\\widetilde{#@}", "넓은 물결"], ["#@^{\\top}", "전치"], ["#@^{H}", "켤레전치"], ["#@^{*}", "켤레"], ["#@^{-1}", "역"], ["#@^{\\dagger}", "유사역"], ["\\overbrace{#@}^{#?}", "위 묶음"], ["\\underbrace{#@}_{#?}", "아래 묶음"], ["\\boxed{#@}", "상자"]]], ["그리스", [["\\alpha", "알파"], ["\\beta", "베타"], ["\\gamma", "감마"], ["\\delta", "델타"], ["\\epsilon", "엡실론"], ["\\varepsilon", "엡실론2"], ["\\zeta", "제타"], ["\\eta", "에타"], ["\\theta", "세타"], ["\\vartheta", "세타2"], ["\\iota", "이오타"], ["\\kappa", "카파"], ["\\lambda", "람다"], ["\\mu", "뮤"], ["\\nu", "뉴"], ["\\xi", "크시"], ["\\pi", "파이"], ["\\rho", "로"], ["\\sigma", "시그마"], ["\\tau", "타우"], ["\\upsilon", "입실론"], ["\\phi", "피"], ["\\varphi", "피2"], ["\\chi", "카이"], ["\\psi", "프사이"], ["\\omega", "오메가"], ["\\Gamma", "Γ"], ["\\Delta", "Δ"], ["\\Theta", "Θ"], ["\\Lambda", "Λ"], ["\\Xi", "Ξ"], ["\\Pi", "Π"], ["\\Sigma", "Σ"], ["\\Phi", "Φ"], ["\\Psi", "Ψ"], ["\\Omega", "Ω"]]], ["연산·관계", [["+", "더하기"], ["-", "빼기"], ["\\pm", "±"], ["\\mp", "∓"], ["\\times", "곱하기"], ["\\div", "나누기"], ["\\cdot", "점곱"], ["\\circ", "합성"], ["\\ast", "별"], ["\\circledast", "순환 컨볼루션"], ["\\otimes", "크로네커곱"], ["\\oplus", "직합"], ["\\odot", "원소곱"], ["=", "같다"], ["\\neq", "같지 않다"], ["\\approx", "근사"], ["\\equiv", "합동"], ["\\triangleq", "정의"], ["\\propto", "비례"], ["\\sim", "분포"], ["\\simeq", "거의 같다"], ["<", "작다"], [">", "크다"], ["\\leq", "작거나 같다"], ["\\geq", "크거나 같다"], ["\\ll", "훨씬 작다"], ["\\gg", "훨씬 크다"], ["\\in", "원소"], ["\\notin", "원소 아님"], ["\\subset", "부분집합"], ["\\subseteq", "부분집합(=)"], ["\\cup", "합집합"], ["\\cap", "교집합"], ["\\setminus", "차집합"], ["\\emptyset", "공집합"], ["\\forall", "모든"], ["\\exists", "존재"], ["\\neg", "부정"], ["\\land", "그리고"], ["\\lor", "또는"], ["\\infty", "무한대"], ["\\mid", "조건 |"], ["\\ldots", "…"], ["\\cdots", "⋯"], ["\\vdots", "⋮"], ["\\ddots", "⋱"]]], ["화살표", [["\\to", "→"], ["\\leftarrow", "←"], ["\\leftrightarrow", "↔"], ["\\Rightarrow", "⇒"], ["\\Leftarrow", "⇐"], ["\\Leftrightarrow", "⇔"], ["\\mapsto", "↦"], ["\\uparrow", "↑"], ["\\downarrow", "↓"], ["\\longrightarrow", "긴 →"], ["\\xrightarrow{#?}", "글자 얹은 →"]]], ["글꼴·함수", [["\\mathbb{#@}", "칠판체 (ℝ, 𝔼)"], ["\\mathcal{#@}", "필기체 (ℒ, 𝒩)"], ["\\mathbf{#@}", "굵게 (벡터)"], ["\\boldsymbol{#@}", "굵은 그리스"], ["\\mathrm{#@}", "똑바로"], ["\\operatorname{#?}", "함수 이름"], ["\\sin", "sin"], ["\\cos", "cos"], ["\\tan", "tan"], ["\\log", "log"], ["\\log_{#?}", "log 밑"], ["\\ln", "ln"], ["\\exp", "exp"], ["\\det", "det"], ["\\operatorname{tr}", "trace"], ["\\operatorname{rank}", "rank"], ["\\operatorname{diag}", "diag"], ["\\operatorname{sinc}", "sinc"]]], ["행렬", [["\\begin{bmatrix}#?&#?\\\\#?&#?\\end{bmatrix}", "2×2 대괄호"], ["\\begin{bmatrix}#?&#?&#?\\\\#?&#?&#?\\\\#?&#?&#?\\end{bmatrix}", "3×3 대괄호"], ["\\begin{pmatrix}#?&#?\\\\#?&#?\\end{pmatrix}", "2×2 소괄호"], ["\\begin{vmatrix}#?&#?\\\\#?&#?\\end{vmatrix}", "행렬식"], ["\\begin{bmatrix}#?\\\\#?\\end{bmatrix}", "열벡터 2"], ["\\begin{bmatrix}#?\\\\#?\\\\#?\\end{bmatrix}", "열벡터 3"], ["\\begin{bmatrix}#?&#?&#?\\end{bmatrix}", "행벡터"], ["\\begin{bmatrix}#?&\\cdots&#?\\\\\\vdots&\\ddots&\\vdots\\\\#?&\\cdots&#?\\end{bmatrix}", "n×n 생략"], ["\\begin{cases}#?&#?\\\\#?&#?\\end{cases}", "경우 나누기"]]], ["자주 쓰는 식", [["\\log_2\\left(1+\\mathrm{SNR}\\right)", "섀넌 용량"], ["\\mathcal{CN}\\left(0,\\sigma^2\\right)", "복소 정규분포"], ["\\mathcal{N}\\left(\\mu,\\sigma^2\\right)", "정규분포"], ["e^{-j2\\pi #?}", "복소 지수"], ["\\sum_{n=0}^{N-1}x[n]e^{-j2\\pi kn/N}", "DFT"], ["\\mathbf{y}=\\mathbf{H}\\mathbf{x}+\\mathbf{n}", "MIMO 모델"], ["\\frac{e^{z_i}}{\\sum_j e^{z_j}}", "softmax"], ["\\mathbb{E}\\left[#?\\right]", "기댓값"], ["p\\left(#?\\mid #?\\right)", "조건부 확률"], ["D_{\\mathrm{KL}}\\left(#?\\,\\|\\,#?\\right)", "KL 발산"], ["\\frac{dx_t}{dt}=v_\\theta\\left(t,x_t\\right)", "ODE"], ["\\left\\|#?\\right\\|_2^2", "제곱 노름"]]]];
+const MLBASE="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/";
+let mlP=null;
+function loadML(){if(window.MathfieldElement&&customElements.get("math-field"))return Promise.resolve();
+  return mlP||(mlP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=MLBASE+"mathlive.min.js";
+    const to=setTimeout(()=>{mlP=null;rej(new Error("timeout"))},15000);
+    sc.onload=()=>{clearTimeout(to);try{const M=window.MathfieldElement||(window.MathLive&&MathLive.MathfieldElement);if(M){M.fontsDirectory=MLBASE+"fonts";M.soundsDirectory=null}}catch(e){}
+      customElements.whenDefined("math-field").then(res,res)};
+    sc.onerror=()=>{clearTimeout(to);mlP=null;rej(new Error("load"))};document.head.append(sc)}))}
+const EQ={B:null,range:null,mf:null,fb:null,tab:0,bound:false};
+const eqIcon=t=>{const x=t.replace(/#@|#\?/g,"\\square");try{return window.katex?katex.renderToString(x,{throwOnError:false,displayMode:/\\begin|\\sum|\\int|\\prod|\\lim|\\frac/.test(x)&&x.length>14}):esc(x)}catch(e){return esc(x)}};
+const eqClean=t=>t.replace(/\\placeholder(\[[^\]]*\])?\{[^{}]*\}/g,"").replace(/\\square/g,"").trim();
+function eqGet(){return EQ.mf?eqClean(EQ.mf.value):EQ.fb?EQ.fb.value.trim():""}
+function eqSyncSrc(){const s=$("#eqSrc");if(document.activeElement!==s)s.value=eqGet();if(EQ.fb){const p=$("#eqPrev");try{p.innerHTML=eqGet()?katex.renderToString(eqGet(),{displayMode:true,throwOnError:false}):'<span class="hint">여기에 결과가 보여요</span>'}catch(e){p.textContent=eqGet()}}}
+function eqRecent(){return LS.get("sn-eqrecent",[])}
+function eqDrawPal(){const tabs=[...EQPAL.map(c=>c[0]),"최근"];
+  $("#eqTabs").innerHTML=tabs.map((n,i)=>`<button type="button" role="tab" aria-selected="${i===EQ.tab}" class="${i===EQ.tab?"on":""}" data-eqtab="${i}">${esc(n)}</button>`).join("");
+  const items=EQ.tab<EQPAL.length?EQPAL[EQ.tab][1]:eqRecent().map(t=>[t,"최근에 쓴 수식"]);
+  const pal=$("#eqPal");pal.classList.toggle("wide",EQ.tab>=EQPAL.length-1||(EQPAL[EQ.tab]&&EQPAL[EQ.tab][0]==="행렬"));
+  pal.innerHTML=items.length?items.map(([t,n],i)=>`<button type="button" data-eqi="${i}" title="${esc(n)}" aria-label="${esc(n)}">${eqIcon(t)}</button>`).join(""):'<p class="hint">아직 넣은 수식이 없어요.</p>';
+  $("#eqMat").hidden=!(EQPAL[EQ.tab]&&EQPAL[EQ.tab][0]==="행렬")}
+function eqInsert(t){if(EQ.mf){EQ.mf.focus();EQ.mf.insert(t,{insertionMode:"replaceSelection",selectionMode:"placeholder",format:"latex"});}
+  else if(EQ.fb){const f=EQ.fb,a=f.selectionStart,b=f.selectionEnd,sel=f.value.slice(a,b);const x=t.replace(/#@/g,sel).replace(/#\?/g,"{}");f.setRangeText(x,a,b,"end");f.focus();
+    const j=x.indexOf("{}");if(j>=0)f.setSelectionRange(a+j+1,a+j+1)}eqSyncSrc()}
+function mathAt(B,pos){const v=B.value,code=[];let m;const cr=/```[\s\S]*?```|`[^`\n]*`/g;while((m=cr.exec(v)))code.push([m.index,m.index+m[0].length]);
+  const re=/\$\$([\s\S]+?)\$\$|(^|[^\\$])\$([^\s$](?:[^$\n]*?[^\s$])?)\$/g,out=[];
+  while((m=re.exec(v))){let st=m.index,en=m.index+m[0].length,tex,blk=!!m[1];if(!blk){st+=m[2].length;tex=m[3]}else tex=m[1];if(code.some(([a,b])=>st<b&&en>a))continue;out.push({st,en,tex:tex.trim(),blk})}
+  return pos==null?out:out.find(x=>pos>x.st&&pos<x.en)||null}
+async function openEq(B,pre){EQ.B=B;const m=$("#eqM");const hit=pre||(B.selectionStart===B.selectionEnd?mathAt(B,B.selectionStart):null);
+  EQ.range=hit?[hit.st,hit.en]:null;const initial=hit?hit.tex:(B.selectionStart!==B.selectionEnd&&!/\n/.test(B.value.slice(B.selectionStart,B.selectionEnd))?"":"");
+  m.querySelector(`input[name="eqMode"][value="${hit&&hit.blk?"b":"i"}"]`).checked=true;
+  $("#eqSt").textContent=hit?"본문의 수식을 고치는 중이에요":"";$("#eqOk").textContent=hit?"수식 바꾸기":"본문에 넣기";
+  eqDrawPal();m.hidden=false;const box=$("#eqField");
+  if(!EQ.mf&&!EQ.fb){box.innerHTML='<p class="hint">수식 편집기를 불러오는 중…</p>';
+    try{await loadML();const mf=document.createElement("math-field");mf.setAttribute("math-virtual-keyboard-policy","manual");box.innerHTML="";box.append(mf);
+      try{mf.mathVirtualKeyboardPolicy="manual";mf.menuItems=[]}catch(e){}EQ.mf=mf;mf.addEventListener("input",eqSyncSrc);
+      mf.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();e.stopPropagation();$("#eqOk").click()}},true)}
+    catch(e){box.innerHTML='<div class="eqfb"><textarea id="eqFb" spellcheck="false" placeholder="수식 편집기를 불러오지 못해서 LaTeX로 입력해요. 위 목록을 누르면 틀이 들어가요."></textarea><div class="eqprev" id="eqPrev"></div></div>';
+      EQ.fb=$("#eqFb");EQ.fb.addEventListener("input",eqSyncSrc);EQ.fb.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("#eqOk").click()}})}}
+  if(EQ.mf){EQ.mf.value=initial;setTimeout(()=>{EQ.mf.focus();try{EQ.mf.executeCommand("moveToMathfieldEnd")}catch(e){}},30)}else if(EQ.fb){EQ.fb.value=initial;EQ.fb.focus()}
+  $("#eqSrc").value=initial;eqSyncSrc();
+  if(!EQ.bound){EQ.bound=true;
+    $("#eqTabs").addEventListener("click",e=>{const b=e.target.closest("[data-eqtab]");if(!b)return;EQ.tab=+b.dataset.eqtab;eqDrawPal()});
+    $("#eqPal").addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
+    $("#eqPal").addEventListener("click",e=>{const b=e.target.closest("[data-eqi]");if(!b)return;const items=EQ.tab<EQPAL.length?EQPAL[EQ.tab][1]:eqRecent().map(t=>[t]);eqInsert(items[+b.dataset.eqi][0])});
+    $("#eqMat").addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
+    $("#eqMat").addEventListener("click",e=>{const b=e.target.closest("[data-mc]");if(!b)return;if(EQ.mf){EQ.mf.focus();try{EQ.mf.executeCommand(b.dataset.mc)}catch(x){}eqSyncSrc()}else toast("이 기능은 수식 편집기가 열렸을 때만 돼요")});
+    $("#eqSrc").addEventListener("input",e=>{const t=e.target.value;if(EQ.mf){EQ.mf.setValue?EQ.mf.setValue(t,{silenceNotifications:true}):EQ.mf.value=t}else if(EQ.fb){EQ.fb.value=t}eqSyncSrc()});
+    const close=()=>{$("#eqM").hidden=true;if(EQ.B)EQ.B.focus()};
+    $("#eqX").onclick=close;$("#eqClose").onclick=close;
+    $("#eqM").addEventListener("keydown",e=>{if(e.key==="Escape"&&!(e.target.closest&&e.target.closest("math-field"))){e.stopPropagation();close()}});
+    $("#eqOk").onclick=()=>{const t=eqGet();if(!t){toast("수식을 입력해 주세요");return}const Bx=EQ.B,blk=$("#eqM").querySelector('input[name="eqMode"]:checked').value==="b";
+      const r=[t,...eqRecent().filter(x=>x!==t)].slice(0,16);LS.set("sn-eqrecent",r);
+      if(EQ.range){const [a,b]=EQ.range;const txt=blk?`$$\n${t}\n$$`:`$${t}$`;Bx.focus();Bx.setSelectionRange(a,b);mdInsert(Bx,txt)}
+      else if(blk)mdBlock(Bx,`$$\n${t}\n$$`);else mdInsert(Bx,`$${t}$`);
+      $("#eqM").hidden=true;Bx.focus();toast(EQ.range?"수식을 바꿨어요":"수식을 넣었어요")};}}
+function eqFromPreview(B,pv){pv.addEventListener("click",e=>{const k=e.target.closest(".katex");if(!k||!pv.contains(k))return;
+  const all=[...pv.querySelectorAll(".katex")].filter(x=>!x.parentElement.closest(".katex")),idx=all.indexOf(k),list=mathAt(B);
+  const ann=k.querySelector('annotation[encoding="application/x-tex"]'),tex=ann?ann.textContent.trim():null;
+  let hit=list[idx];if(!hit||(tex&&hit.tex!==tex))hit=list.find(x=>x.tex===tex)||null;if(!hit)return;e.stopPropagation();openEq(B,hit)})}
+/* ========== 수식 입력기 끝 ========== */
 function setupToolbar(B){
   $("#imgIn").onchange=e=>{const fs=[...e.target.files];e.target.value="";uploadMany(fs,B)};
   B.addEventListener("paste",e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>f.type.startsWith("image/"));if(fs.length){e.preventDefault();e.stopImmediatePropagation();uploadMany(fs,B)}});
@@ -646,6 +744,7 @@ function setupToolbar(B){
   $("#tpOk").onclick=()=>{const r=Math.min(30,Math.max(1,+$("#tpR").value||3)),c=Math.min(12,Math.max(1,+$("#tpC").value||3));$("#tbPop").hidden=true;mdTable(B,r,c)};
   $("#tbPop").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#tpOk").click()}if(e.key==="Escape"){e.stopPropagation();$("#tpX").click()}});
   B.addEventListener("keydown",e=>{if(e.isComposing||e.keyCode===229)return;const mod=e.ctrlKey||e.metaKey;
+    if(FEATURE_EQ_EDITOR&&mod&&e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="e"){e.preventDefault();openEq(B);return}
     if(mod&&!e.altKey){const k=e.key.toLowerCase();const m={b:"b",i:"i",k:"link"}[k]||(k==="m"?(e.shiftKey?"mm":"m"):null);if(m){e.preventDefault();mdAct(B,m);return}}
     if(e.key==="Enter"&&!e.shiftKey&&!mod&&B.selectionStart===B.selectionEnd){const v=B.value,p=B.selectionStart,ls=v.lastIndexOf("\n",p-1)+1,line=v.slice(ls,p),m=LIST.exec(line);if(!m)return;
       e.preventDefault();if(!line.slice(m[0].length).trim()){B.setRangeText("",ls,p,"start");B.setSelectionRange(ls,ls);B.dispatchEvent(new Event("input"));return}
@@ -666,18 +765,18 @@ function edit(n){if(n&&n.locked)return lockedView();
   <label>상태<select id="eS">${STATUSES.map(s=>`<option ${s===n.status?"selected":""}>${s}</option>`).join("")}</select></label>
   <label>출처<input id="eR" value="${esc(n.source)}" placeholder="Claude 대화 (날짜)"></label></div>
   <label class="pchk"><input type="checkbox" id="eP" ${n.private?"checked":""}><span><b>비공개 노트</b> — 제목·카테고리·태그·본문과 이 노트에 넣는 이미지를 비밀번호로 암호화해서 저장해요. 공개로 저장했던 적이 있는 노트는 이전 내용이 저장소 기록에 남아 있어요.</span></label>
-  <p class="hint">Claude가 정리한 마크다운을 본문에 그대로 붙여 넣으면 맨 위 --- 사이의 제목·카테고리·태그·상태가 자동으로 채워져요. 수식은 $…$ (<button type="button" class="linkb" data-panel>수식 가이드 열기</button>), 노트 링크는 [[제목]]. 다른 노트를 보면서 쓰려면 <button type="button" class="linkb" data-ppick>노트 옆에 띄우기</button>. 미리보기의 이미지를 누르면 크기를 바꿀 수 있어요.</p>
+  <p class="hint">Claude가 정리한 마크다운을 본문에 그대로 붙여 넣으면 맨 위 --- 사이의 제목·카테고리·태그·상태가 자동으로 채워져요. 수식은 $…$ (<button type="button" class="linkb" data-panel>수식 가이드 열기</button>), 노트 링크는 [[제목]]. ${FEATURE_EQ_EDITOR?"<b>수식 입력기</b>(Ctrl+Shift+E)로 목록을 눌러 수식을 만들 수 있고, 미리보기의 수식을 누르면 고칠 수 있어요. ":""}다른 노트를 보면서 쓰려면 <button type="button" class="linkb" data-ppick>노트 옆에 띄우기</button>. 미리보기의 이미지를 누르면 크기를 바꿀 수 있어요.</p>
   <div class="split"><div class="bodyc"><span class="lbl">본문 (마크다운)</span><div class="tbw"><div class="tb" role="toolbar" aria-label="서식">
 <span class="tg"><button type="button" data-md="h1" title="큰 제목">제목1</button><button type="button" data-md="h2" title="제목">제목2</button><button type="button" data-md="h3" title="작은 제목">제목3</button></span>
 <span class="tg"><button type="button" data-md="b" title="굵게 (Ctrl+B)"><b>B</b></button><button type="button" data-md="i" title="기울임 (Ctrl+I)"><i>I</i></button><button type="button" data-md="s" title="취소선"><s>S</s></button><button type="button" data-md="code" title="코드">&lt;/&gt;</button></span>
 <span class="tg"><select class="tbsel" id="tbSize" title="선택한 글자의 크기" aria-label="선택한 글자의 크기"><option value="">글자 크기</option><option value="sm">작게</option><option value="lg">크게</option><option value="xl">아주 크게</option><option value="x">원래대로</option></select></span>
 <span class="tg"><button type="button" data-md="ul" title="글머리표 목록">• 목록</button><button type="button" data-md="ol" title="번호 목록">1. 목록</button><button type="button" data-md="task" title="체크리스트">체크</button><button type="button" data-md="quote" title="인용">인용</button></span>
 <span class="tg"><button type="button" data-md="img" title="이미지 넣기 (붙여넣기·끌어다 놓기도 돼요)">이미지</button><button type="button" data-md="table" title="표 넣기">표</button><button type="button" data-md="pre" title="코드 블록">코드 블록</button><button type="button" data-md="hr" title="구분선">구분선</button></span>
-<span class="tg"><button type="button" data-md="link" title="링크 (Ctrl+K)">링크</button><button type="button" data-md="wiki" title="다른 노트 링크">[[노트]]</button><button type="button" data-md="m" title="문장 속 수식 (Ctrl+M)">$수식$</button><button type="button" data-md="mm" title="한 줄 수식 (Ctrl+Shift+M)">$$수식$$</button></span>
+<span class="tg"><button type="button" data-md="link" title="링크 (Ctrl+K)">링크</button><button type="button" data-md="wiki" title="다른 노트 링크">[[노트]]</button>${FEATURE_EQ_EDITOR?`<button type="button" data-md="eq" title="수식 입력기 (Ctrl+Shift+E)"><b>수식 입력기</b></button>`:""}<button type="button" data-md="m" title="문장 속 수식 (Ctrl+M)">$수식$</button><button type="button" data-md="mm" title="한 줄 수식 (Ctrl+Shift+M)">$$수식$$</button></span>
 </div><input type="file" id="imgIn" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" multiple hidden><div class="tbpop" id="tbPop" hidden><label>행<input id="tpR" type="number" min="1" max="30" value="3"></label><label>열<input id="tpC" type="number" min="1" max="12" value="3"></label><button type="button" class="btn pri" id="tpOk">표 넣기</button><button type="button" class="btn" id="tpX">취소</button></div></div><textarea id="eB" spellcheck="false" aria-label="본문">${esc(n.body)}</textarea></div><div><span style="font-size:14px;font-weight:500">미리보기</span><div class="pv prose" id="pv"></div></div></div>
   <p class="err" id="eE"></p>
   <div class="acts eacts"><button class="btn pri" type="submit" title="저장하고 노트 화면으로">저장</button><button class="btn" type="button" id="eQ" title="쓰던 화면에 머문 채로 저장 (Ctrl+S)">중간 저장</button><button class="btn" type="button" id="eX">취소</button><span class="qinfo" id="qInfo" aria-live="polite"></span></div></form></div>`;
-  const B=$("#eB"),pv=$("#pv");let t;setupToolbar(B);imgSizer(B,pv);
+  const B=$("#eB"),pv=$("#pv");let t;setupToolbar(B);imgSizer(B,pv);if(FEATURE_EQ_EDITOR)eqFromPreview(B,pv);
   const prev=()=>{pv.innerHTML=renderMd(B.value)||'<p class="hint">본문을 쓰면 여기에 보여요.</p>';decorate(pv)};prev();
   const applyFM=()=>{const o=parseFM(B.value);if(!o)return;if(o.title)$("#eT").value=o.title;if(o.category&&!lockCat)$("#eC").value=o.category;if(o.tags)$("#eG").value=o.tags.join(", ");if(STATUSES.includes(o.status))$("#eS").value=o.status;if(o.source)$("#eR").value=o.source;if(o.private==="true")$("#eP").checked=true;B.value=o.body;toast("머리말에서 정보를 채웠어요")};
   B.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(prev,250)});
@@ -1009,6 +1108,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cat],[data
   if(matchMedia("(max-width:860px)").matches&&b.closest("#side"))$("#side").open=false;go("notes")});
 $("#q").addEventListener("input",e=>{F.q=e.target.value.trim();const h=location.hash.slice(1);if(h&&h!=="notes")go("notes");else{home();renderSide()}});
 $("#newBtn").onclick=()=>go("new");
+document.body.classList.toggle("eqon",FEATURE_EQ_EDITOR);
 $("#updBtn").onclick=()=>location.reload();
 async function checkVer(){try{const r=await fetch("index.html?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=/const APPVER="([^"]+)"/.exec(await r.text());if(m&&m[1]!==APPVER)$("#upd").hidden=false}catch(e){}}
 setTimeout(checkVer,1500);setInterval(checkVer,5*60*1000);
@@ -1033,7 +1133,7 @@ addEventListener("hashchange",async()=>{const now=location.hash.slice(1);
     if(await confirmBox("저장하지 않은 내용이 있어요","이 화면을 떠나면 마지막 저장 뒤에 쓴 내용이 사라져요. 그래도 떠날까요?")){editorDirty=false;location.hash=target}return}
   route()});
 const mq=matchMedia("(max-width:860px)");const syncSide=()=>{$("#side").open=!mq.matches};syncSide();mq.addEventListener("change",syncSide);
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden)$("#mNo").click();if(e.key==="Escape"&&!$("#setM").hidden)$("#setM").hidden=true;if(e.key==="Escape"&&!$("#catM").hidden)$("#catM").hidden=true;if(e.key==="Escape"&&!$("#prM").hidden)$("#prM").hidden=true;if(e.key==="Escape"&&!$("#vkM").hidden)$("#vkX").click();if(e.key==="["&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#sideBtn").click()}if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden)$("#mNo").click();if(e.key==="Escape"&&!$("#setM").hidden)$("#setM").hidden=true;if(e.key==="Escape"&&!$("#catM").hidden)$("#catM").hidden=true;if(e.key==="Escape"&&!$("#prM").hidden)$("#prM").hidden=true;if(e.key==="Escape"&&!$("#vkM").hidden)$("#vkX").click();if(e.key==="["&&!/INPUT|TEXTAREA|SELECT|MATH-FIELD/.test(document.activeElement.tagName)&&$("#eqM").hidden){e.preventDefault();$("#sideBtn").click()}if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT|MATH-FIELD/.test(document.activeElement.tagName)&&$("#eqM").hidden){e.preventDefault();$("#q").focus()}});
 
 (async()=>{
   try{const r=await fetch("notes.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
