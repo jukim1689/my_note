@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-08T12:33:38.480Z
-updated: 2026-12-09T01:50:44.211Z
+updated: 2026-12-19T08:29:03.838Z
 ---
 
 # Flow Matching Video Paper: Prof. Kim 코멘트 정리
@@ -14,6 +14,46 @@ updated: 2026-12-09T01:50:44.211Z
 **저자:** Jingwen Fu, Ming Xiao, Mikael Skoglund (KTH), Dong In Kim (SKKU)
 
 ---
+
+# Flow Matching Video Paper: 메일 번역
+
+## 3. Dong In Kim → Ming Xiao (2026-11-22, 일, 21:09)
+
+Ming 교수님께,
+
+이 논문을 매우 즐겁게 읽었습니다. 실시간 무선 비디오 전송을 위해 flow-matching LTT와 늦게 도착한 정보(late information)를 통합한 방식이 매우 우아합니다.
+
+저의 관심사는 playback deadline과 처리 시간 제약 조건 아래에서 송신 전력 소모를 최소화하는 것입니다. 이 연구를 읽으면서 몇 가지 생각이 떠올랐습니다.
+
+1. **송신 전력 최적화(Transmit Power Optimization):** 송신 전력을 높이면 landing time이 completion time에 가까워지므로 flow-matching step 수는 줄어들지만, 전력 소모는 늘어납니다. 이러한 제약 조건 아래에서 AWGN 채널과 Rayleigh fading 채널 각각에 대해 최적의 송신 전력을 구하는 것은 가치가 있을 것입니다.
+
+2. **Deep fading의 영향(Impact of Deep Fading):** Section VI에서는 Rayleigh fading이 모든 video unit에 걸쳐 일정하게 유지됩니다. 실제로는 slow fading 채널에서 channel coherence time에 따라 여러 video unit에 걸친 deep fading으로 인해 outage가 발생합니다. 이러한 outage에 대응하려면 보수적인 전력 조정이 필요하며, 이는 흥미로운 과제가 될 것입니다.
+
+두 번째 사항은 이 연구와 특히 관련이 깊습니다. 무선 채널에서 간헐적으로 발생하는 blockage가 deep fading을 일으켜 안정적인 비디오 전송을 방해하기 때문입니다.
+
+이렇게 흥미로운 논문을 공유해 주셔서 정말 감사합니다.
+
+감사합니다.
+
+Dong In
+
+---
+
+## 4. Ming Xiao → Dong In Kim (2026-11-23, 월, 20:34)
+
+Kim 교수님께,
+
+귀중한 코멘트에 감사드립니다. 송신 전력의 역할을 명확히 하도록 원고를 수정했고, video unit 간 채널 변화에 대한 실험을 추가했습니다. 변경된 부분은 <u>파란색</u>으로 표시했습니다.
+
+1. **송신 전력과 처리 시간:** playback 및 처리 제약 조건 아래에서 송신 전력을 최소화하는 것이 가치 있는 방향이라는 데 동의합니다. Section III-C에서, 주어진 채널 이득에 대해 송신 전력을 높이면 유효 잡음 분산이 줄어들고 landing coordinate가 clean endpoint에 더 가까워진다는 점을 명확히 했습니다. 그러나 실제 network evaluation 횟수는 solver 설정에 따라 달라집니다. 따라서 이러한 이동이 자동으로 flow step 수를 줄이지는 않습니다. 송신 전력과 solver 설정을 함께 적응시키는 것은 저희 수신기 설계의 자연스러운 확장이 될 것입니다.
+
+2. **채널 변화와 deep fading:** 교수님의 제안에 따라, 기존의 영상 전체 constant-gain 설정과 함께, 독립적인 채널 이득을 2개 video unit마다 또는 매 unit마다 새로 뽑는 Rayleigh fading 실험을 추가했습니다. Table II에 보고한 바와 같이, cached-state repair 후 continuation은 late observation을 무시하는 경우 대비 현재 unit의 PSNR을 **1.47–1.72 dB** 향상시키고, repair 후 full restart는 **1.80–2.02 dB**를 달성합니다. 모든 fading realization은 결과에 포함되었습니다. 이 결과는 video unit 간에 채널 품질이 변하더라도 late-information integration이 여전히 유익함을 보여줍니다. blockage로 인한 outage는 outage-aware power adaptation에 대한 향후 연구의 동기가 되기도 합니다.
+
+다시 한번 감사드립니다!
+
+감사합니다.
+
+/Ming
 
 ## 1. 메일 타임라인
 
