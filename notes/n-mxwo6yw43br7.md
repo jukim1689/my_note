@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-21T02:52:31.333Z
+updated: 2026-12-21T02:54:21.030Z
 ---
 
 실제 slow fading 채널에서는 coherence time에 따라 여러 video unit에 걸쳐 deep fading(blockage)가 생기고, 이것이 outage를 일으켜 보수적인 전력 조절이 필요함.
