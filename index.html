@@ -154,6 +154,7 @@ button.tag:hover,.tag.on{border-color:var(--blue);color:var(--blue)}
 .toc button{display:block;border:0;background:none;padding:3px 0;text-align:left;color:var(--mut);font-size:14px}
 .toc button:hover{color:var(--blue)}.toc .h3{padding-left:12px}
 @media(max-width:1000px){.toc{float:none;width:auto;margin:16px 0}}
+article.sheet{container-type:inline-size}@container (max-width:760px){.toc{float:none;width:auto;margin:16px 0}}
 .prose{max-width:min(100%,1080px);font-size:var(--fs,17px)}
 article.sheet{background-image:none}
 .prose h1{font-size:30px;margin:30px 0 12px}
@@ -215,6 +216,8 @@ article.sheet{background-image:none}
 .prbox{max-width:560px}
 .eqbox{max-width:980px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:18px 20px}
 .eqh{display:flex;align-items:center;gap:12px;margin-bottom:10px}.eqh h3{margin:0;flex:none}.eqh .hint{flex:1}.eqh .btn{height:36px}
+.eqconf{position:sticky;top:-18px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:10px 12px;border:1px solid light-dark(#e3b341,#9a6700);border-radius:10px;background:var(--hl);font-size:14px;font-weight:500}
+.eqconf[hidden]{display:none}.eqconf span{flex:1 1 220px}.eqconf .btn{height:36px;font-size:13px}.eqconf kbd{font:11px "JetBrains Mono",monospace;padding:0 4px;border:1px solid currentColor;border-radius:3px;margin-left:4px}
 .eqtabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;border-bottom:1px solid var(--line)}
 .eqtabs button{flex:none;height:36px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;font-size:14px;color:var(--mut)}
 .eqtabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}.eqtabs button:hover{color:var(--ink)}
@@ -303,11 +306,21 @@ body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover
 .lx-row[hidden],.lx-sec[hidden]{display:none}
 .lx-ins{display:none!important}body.editing .lx-ins{display:inline-flex!important;align-items:center;justify-content:center}
 .linkb{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;font-size:inherit}
-.lxp{--lxw:max(320px,calc(33.34vw - 120px));position:fixed;top:0;right:0;bottom:0;width:min(var(--lxw),100vw);z-index:15;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-12px 0 30px -20px rgba(0,0,0,.45)}
+:root{--pw:max(320px,calc(33.34vw - 120px))}
+.lxp{position:fixed;top:0;right:0;bottom:0;width:min(var(--pw),100vw);z-index:15;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-12px 0 30px -20px rgba(0,0,0,.45)}
 .lxp[hidden]{display:none}
+.lxgrip{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2;touch-action:none}
+.lxgrip::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
+.lxgrip:hover::after,.lxgrip:focus-visible::after,body.resizing .lxgrip::after{background:var(--blue)}
+.lxgrip::before{content:"";position:absolute;left:1px;top:50%;width:8px;height:44px;margin-top:-22px;border-radius:5px;background:var(--line);opacity:.9}
+.lxgrip:hover::before,body.resizing .lxgrip::before{background:var(--blue)}
+body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none}
+@media(max-width:1099px){.lxgrip{display:none}}
 .lxp-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
 .ptabs{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
 .pt{flex:none;display:inline-flex;align-items:center;max-width:200px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px}
+.pt[data-tid]{cursor:grab}.pt.tdrag{opacity:.55;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);transform:translateY(-1px)}
+body.tdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .pt.on{background:var(--blue2);border-color:var(--blue);color:var(--blue);font-weight:600}
 .pt .pl{border:0;background:none;color:inherit;height:100%;padding:0 6px 0 12px;font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pt.fix .pl{padding-right:12px}
@@ -334,7 +347,7 @@ body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover
 .lxp-b{container-type:inline-size}
 .compact .lx-nav{flex-wrap:wrap;overflow:visible}
 @container (min-width:520px){.compact .lx-row{grid-template-columns:minmax(110px,.8fr) minmax(0,1.3fr) auto;gap:2px 14px}.compact .lx-r{grid-column:1;grid-row:1/3}.compact .lx-c{grid-column:2;grid-row:1;align-self:end}.compact .lx-d{grid-column:2;grid-row:2;align-self:start}.compact .lx-b{grid-column:3;grid-row:1/3}}
-@media(min-width:1100px){body.lxopen .wrap{margin:0 max(320px,calc(33.34vw - 120px)) 0 0;max-width:none}body.lxopen .top{padding-right:calc(max(320px,calc(33.34vw - 120px)) + 14px)}}
+@media(min-width:1100px){body.lxopen .wrap{margin:0 var(--pw) 0 0;max-width:none}body.lxopen .top{padding-right:calc(var(--pw) + 14px)}}
 @media(max-width:1099px){.lxp{top:auto;height:55vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0}body.lxopen .wrap{padding-bottom:58vh}}
 .lx-tip{background:var(--paper);border:1px dashed var(--mut);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:15px}
 .lx-tip li{margin:4px 0}
@@ -354,11 +367,12 @@ body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover
 <div id="printArea" aria-hidden="true"></div>
 <div id="eqM" class="modal" hidden><div class="box eqbox" role="dialog" aria-modal="true" aria-labelledby="eqT">
 <div class="eqh"><h3 id="eqT">수식 입력기</h3><kbd class="eqkey" id="eqKey"></kbd><span class="hint" id="eqSt"></span><button type="button" class="btn" id="eqClose" aria-label="닫기">닫기</button></div>
+<div class="eqconf" id="eqConf" role="alertdialog" aria-live="assertive" hidden><span>입력을 그만두고 닫을까요? 만들던 수식은 넣지 않아요.</span><button type="button" class="btn danger" id="eqConfYes">닫기 <kbd>Esc</kbd></button><button type="button" class="btn" id="eqConfNo">계속 입력</button></div>
 <div class="eqtabs" id="eqTabs" role="tablist"></div>
 <div class="eqpal" id="eqPal"></div>
 <div class="eqmat" id="eqMat" hidden><span class="hint">행렬 안에 커서를 두고:</span><button type="button" class="btn" data-mc="addRowAfter">행 추가</button><button type="button" class="btn" data-mc="addColumnAfter">열 추가</button><button type="button" class="btn" data-mc="removeRow">행 삭제</button><button type="button" class="btn" data-mc="removeColumn">열 삭제</button></div>
 <div class="eqfield" id="eqField"></div>
-<p class="hint eqhint">목록을 눌러 틀을 넣고, 키보드로 채워요. 방향키나 <kbd>Tab</kbd>으로 다음 칸으로 가요. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 넣고, <kbd>Esc</kbd>로 닫아요.</p>
+<p class="hint eqhint">목록을 눌러 틀을 넣고, 키보드로 채워요. 방향키나 <kbd>Tab</kbd>으로 다음 칸으로 가요. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 넣고, <kbd>Esc</kbd>를 두 번 누르면 닫혀요.</p>
 <details class="eqsrc"><summary>LaTeX 코드 보기·고치기</summary><textarea id="eqSrc" spellcheck="false" aria-label="LaTeX 코드"></textarea></details>
 <div class="eqf"><div class="eqmode" role="radiogroup" aria-label="넣는 방식"><label><input type="radio" name="eqMode" value="i" checked> 문장 속 수식 <code>$…$</code></label><label><input type="radio" name="eqMode" value="b"> 한 줄 수식 <code>$$…$$</code></label></div>
 <div class="acts" style="margin:0"><button type="button" class="btn pri" id="eqOk">본문에 넣기</button><button type="button" class="btn" id="eqX">취소</button></div></div>
@@ -382,7 +396,7 @@ body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover
 <p class="hint">토큰은 이 브라우저에만 저장돼요. GitHub → Settings → Developer settings → Fine-grained tokens에서 이 저장소 하나만 고르고, 권한은 <b>Contents: Read and write</b> 하나만 주세요.</p>
 <p class="err" id="setErr"></p>
 <div class="acts"><button class="btn pri" type="submit">연결</button><button class="btn" type="button" id="setX">닫기</button><button class="btn danger" type="button" id="setOut">연결 해제</button></div></form></div>
-<aside id="lxPanel" class="lxp" hidden aria-label="옆 패널"><div class="lxp-h"><div class="ptabs" id="pTabs" role="tablist"></div><a class="btn" href="#latex" id="lxBig">크게 보기</a><button class="btn" id="lxClose" aria-label="닫기">닫기</button></div><div class="lxp-b compact" id="lxPB"></div><div class="lxp-b" id="npB" hidden></div></aside>
+<aside id="lxPanel" class="lxp" hidden aria-label="옆 패널"><div class="lxgrip" id="lxGrip" role="separator" aria-orientation="vertical" aria-label="패널 너비 조절 (좌우 방향키, 두 번 누르면 기본 너비)" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="pTabs" role="tablist"></div><a class="btn" href="#latex" id="lxBig">크게 보기</a><button class="btn" id="lxClose" aria-label="닫기">닫기</button></div><div class="lxp-b compact" id="lxPB"></div><div class="lxp-b" id="npB" hidden></div></aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
@@ -413,7 +427,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-16.6";
+const APPVER="2026-12-21.3";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -712,12 +726,12 @@ async function openEq(B,pre){$("#eqKey").textContent=EQKEY;EQ.B=B;const m=$("#eq
   eqDrawPal();m.hidden=false;const box=$("#eqField");
   if(!EQ.mf&&!EQ.fb){box.innerHTML='<p class="hint">수식 편집기를 불러오는 중…</p>';
     try{await loadML();const mf=document.createElement("math-field");mf.setAttribute("math-virtual-keyboard-policy","manual");box.innerHTML="";box.append(mf);
-      try{mf.mathVirtualKeyboardPolicy="manual";mf.menuItems=[]}catch(e){}EQ.mf=mf;mf.addEventListener("input",eqSyncSrc);
+      try{mf.mathVirtualKeyboardPolicy="manual";mf.menuItems=[]}catch(e){}EQ.mf=mf;mf.addEventListener("input",()=>setTimeout(eqSyncSrc,0));
       mf.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();e.stopPropagation();$("#eqOk").click()}},true)}
     catch(e){box.innerHTML='<div class="eqfb"><textarea id="eqFb" spellcheck="false" placeholder="수식 편집기를 불러오지 못해서 LaTeX로 입력해요. 위 목록을 누르면 틀이 들어가요."></textarea><div class="eqprev" id="eqPrev"></div></div>';
       EQ.fb=$("#eqFb");EQ.fb.addEventListener("input",eqSyncSrc);EQ.fb.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("#eqOk").click()}})}}
   if(EQ.mf){EQ.mf.value=initial;setTimeout(()=>{EQ.mf.focus();try{EQ.mf.executeCommand("moveToMathfieldEnd")}catch(e){}},30)}else if(EQ.fb){EQ.fb.value=initial;EQ.fb.focus()}
-  $("#eqSrc").value=initial;eqSyncSrc();
+  $("#eqSrc").value=initial;eqSyncSrc();EQ.initial=eqGet();$("#eqConf").hidden=true;
   if(!EQ.bound){EQ.bound=true;
     $("#eqTabs").addEventListener("click",e=>{const b=e.target.closest("[data-eqtab]");if(!b)return;EQ.tab=+b.dataset.eqtab;eqDrawPal()});
     $("#eqPal").addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
@@ -725,14 +739,18 @@ async function openEq(B,pre){$("#eqKey").textContent=EQKEY;EQ.B=B;const m=$("#eq
     $("#eqMat").addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
     $("#eqMat").addEventListener("click",e=>{const b=e.target.closest("[data-mc]");if(!b)return;if(EQ.mf){EQ.mf.focus();try{EQ.mf.executeCommand(b.dataset.mc)}catch(x){}eqSyncSrc()}else toast("이 기능은 수식 편집기가 열렸을 때만 돼요")});
     $("#eqSrc").addEventListener("input",e=>{const t=e.target.value;if(EQ.mf){EQ.mf.setValue?EQ.mf.setValue(t,{silenceNotifications:true}):EQ.mf.value=t}else if(EQ.fb){EQ.fb.value=t}eqSyncSrc()});
-    const close=()=>{$("#eqM").hidden=true;if(EQ.B)EQ.B.focus()};
+    const close=()=>{$("#eqM").hidden=true;$("#eqConf").hidden=true;if(EQ.B)EQ.B.focus()};
     $("#eqX").onclick=close;$("#eqClose").onclick=close;
-    document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.isComposing||$("#eqM").hidden)return;e.preventDefault();e.stopImmediatePropagation();close()},true);
+    const ask=()=>{$("#eqConf").hidden=false};const hideAsk=()=>{$("#eqConf").hidden=true};
+    document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.isComposing||$("#eqM").hidden)return;e.preventDefault();e.stopImmediatePropagation();
+      if(!$("#eqConf").hidden||eqGet()===EQ.initial)close();else ask()},true);
+    $("#eqConfYes").onclick=close;$("#eqConfNo").onclick=()=>{hideAsk();setTimeout(()=>{if(EQ.mf)EQ.mf.focus();else if(EQ.fb)EQ.fb.focus()},40)};
+    document.addEventListener("keydown",e=>{if(!$("#eqM").hidden&&!$("#eqConf").hidden&&e.key!=="Escape"&&!/^(Shift|Control|Alt|Meta)$/.test(e.key))hideAsk()});$("#eqPal").addEventListener("click",hideAsk);
     $("#eqOk").onclick=()=>{const t=eqGet();if(!t){toast("수식을 입력해 주세요");return}const Bx=EQ.B,blk=$("#eqM").querySelector('input[name="eqMode"]:checked').value==="b";
       const r=[t,...eqRecent().filter(x=>x!==t)].slice(0,16);LS.set("sn-eqrecent",r);
       if(EQ.range){const [a,b]=EQ.range;const txt=blk?`$$\n${t}\n$$`:`$${t}$`;Bx.focus();Bx.setSelectionRange(a,b);mdInsert(Bx,txt)}
       else if(blk)mdBlock(Bx,`$$\n${t}\n$$`);else mdInsert(Bx,`$${t}$`);
-      $("#eqM").hidden=true;Bx.focus();toast(EQ.range?"수식을 바꿨어요":"수식을 넣었어요")};}}
+      $("#eqM").hidden=true;$("#eqConf").hidden=true;Bx.focus();toast(EQ.range?"수식을 바꿨어요":"수식을 넣었어요")};}}
 function eqFromPreview(B,pv){pv.addEventListener("click",e=>{const k=e.target.closest(".katex");if(!k||!pv.contains(k))return;
   const all=[...pv.querySelectorAll(".katex")].filter(x=>!x.parentElement.closest(".katex")),idx=all.indexOf(k),list=mathAt(B);
   const ann=k.querySelector('annotation[encoding="application/x-tex"]'),tex=ann?ann.textContent.trim():null;
@@ -1073,7 +1091,7 @@ function renderPanel(){const p=$("#lxPanel");if(p.hidden)return;
   if(PT.active!=="latex"&&PT.active!=="pick"&&ready&&!find(PT.active))PT.active="latex";
   const A=PT.active;
   $("#pTabs").innerHTML=`<div class="pt fix ${A==="latex"?"on":""}" role="tab" aria-selected="${A==="latex"}"><button class="pl" data-ptab="latex">수식 가이드</button></div>`+
-    PT.tabs.map(id=>{const n=find(id);const t=n?n.title:"불러오는 중";return `<div class="pt ${A===id?"on":""}" role="tab" aria-selected="${A===id}" title="${esc(t)}"><button class="pl" data-ptab="${esc(id)}">${esc(t)}</button><button class="x" data-pclose="${esc(id)}" aria-label="${esc(t)} 탭 닫기">×</button></div>`}).join("")+
+    PT.tabs.map(id=>{const n=find(id);const t=n?n.title:"불러오는 중";return `<div class="pt ${A===id?"on":""}" data-tid="${esc(id)}" role="tab" aria-selected="${A===id}" title="${esc(t)}"><button class="pl" data-ptab="${esc(id)}">${esc(t)}</button><button class="x" data-pclose="${esc(id)}" aria-label="${esc(t)} 탭 닫기">×</button></div>`}).join("")+
     `<button class="padd ${A==="pick"?"on":""}" data-ptab="pick" title="노트 띄우기" aria-label="노트 띄우기"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button>`;
   const on=$("#pTabs").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"});
   const big=$("#lxBig");big.hidden=A==="pick";big.textContent=A==="latex"?"크게 보기":"노트로 이동";big.href=A==="latex"?"#latex":"#"+A;
@@ -1092,7 +1110,18 @@ function renderPanel(){const p=$("#lxPanel");if(p.hidden)return;
    <div class="meta"><span class="st st-${esc(n.status)}">${esc(n.status)}</span>${(n.tags||[]).map(t=>`<span>#${esc(t)}</span>`).join("")}<button class="btn" data-pcopy style="height:34px;font-size:13px">마크다운 복사</button></div>
    <div class="prose">${renderMd(n.body)}</div>`;
   decorate(np.querySelector(".prose"));np.scrollTop=keep}
-$("#lxPanel").addEventListener("click",e=>{const t=e.target.closest("[data-ptab],[data-pclose],[data-pcopy],a.wl");if(!t)return;
+let tdrag=null,tSuppress=false;
+$("#pTabs").addEventListener("pointerdown",e=>{const t=e.target.closest(".pt[data-tid]");if(!t||e.button!==0||e.target.closest(".x"))return;tdrag={el:t,x0:e.clientX,on:false}});
+document.addEventListener("pointermove",e=>{if(!tdrag)return;const bar=$("#pTabs");
+  if(!tdrag.on){if(Math.abs(e.clientX-tdrag.x0)<6)return;tdrag.on=true;tdrag.el.classList.add("tdrag");document.body.classList.add("tdragging");
+    const br0=bar.getBoundingClientRect();tdrag.sib=[...bar.querySelectorAll(".pt[data-tid]")].filter(x=>x!==tdrag.el).map(x=>{const r=x.getBoundingClientRect();return {x,c:r.left+r.width/2-br0.left+bar.scrollLeft}})}
+  e.preventDefault();const br=bar.getBoundingClientRect(),px=e.clientX-br.left+bar.scrollLeft,k=tdrag.sib.filter(o=>o.c<px).length;
+  const ref=tdrag.sib[k];if(ref){if(tdrag.el.nextElementSibling!==ref.x)ref.x.before(tdrag.el)}else if(tdrag.sib.length){const last=tdrag.sib[tdrag.sib.length-1].x;if(last.nextElementSibling!==tdrag.el)last.after(tdrag.el)}
+  if(e.clientX<br.left+36)bar.scrollLeft-=14;else if(e.clientX>br.right-36)bar.scrollLeft+=14});
+const tEnd=()=>{if(!tdrag)return;const d=tdrag;tdrag=null;if(!d.on)return;d.el.classList.remove("tdrag");document.body.classList.remove("tdragging");
+  PT.tabs=[...$("#pTabs").querySelectorAll(".pt[data-tid]")].map(x=>x.dataset.tid);savePT();tSuppress=true;setTimeout(()=>{tSuppress=false},0)};
+document.addEventListener("pointerup",tEnd);document.addEventListener("pointercancel",tEnd);
+$("#lxPanel").addEventListener("click",e=>{if(tSuppress&&e.target.closest("#pTabs")){e.preventDefault();e.stopPropagation();return}const t=e.target.closest("[data-ptab],[data-pclose],[data-pcopy],a.wl");if(!t)return;
   if(t.matches("a.wl")&&t.closest("#npB")){e.preventDefault();const id=t.getAttribute("href").slice(1);if(find(id))openTab(id);return}
   if(t.dataset.pclose){closeTab(t.dataset.pclose);return}
   if(t.hasAttribute("data-pcopy")){const n=find(PT.active);if(n)copy(toMd(n),"마크다운을 복사했어요");return}
@@ -1130,6 +1159,17 @@ $("#sideBtn").onclick=()=>{if(matchMedia("(max-width:860px)").matches){const d=$
 setSide(!!LS.get("sn-sideoff",false));
 $("#lxToggle").onclick=()=>{const p=$("#lxPanel");if(p.hidden){PT.active="latex";savePT();setPanel(true)}else if(PT.active!=="latex")openTab("latex");else setPanel(false)};
 $("#lxClose").onclick=()=>setPanel(false);
+{const g=$("#lxGrip"),root=document.documentElement,MIN=300,maxW=()=>Math.max(MIN,innerWidth-480);
+  const setW=w=>{if(w==null){root.style.removeProperty("--pw");LS.set("sn-pw",null);return}w=Math.round(Math.min(maxW(),Math.max(MIN,w)));root.style.setProperty("--pw",w+"px");LS.set("sn-pw",w)};
+  const saved=LS.get("sn-pw",null);if(saved)root.style.setProperty("--pw",Math.min(maxW(),Math.max(MIN,saved))+"px");
+  let drag=false;
+  g.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag=true;g.setPointerCapture(e.pointerId);document.body.classList.add("resizing");e.preventDefault()});
+  g.addEventListener("pointermove",e=>{if(drag)setW(innerWidth-e.clientX)});
+  const end=e=>{if(!drag)return;drag=false;document.body.classList.remove("resizing");try{g.releasePointerCapture(e.pointerId)}catch(x){}};
+  g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);
+  g.addEventListener("dblclick",()=>{setW(null);toast("패널 너비를 기본으로 돌렸어요")});
+  g.addEventListener("keydown",e=>{const cur=$("#lxPanel").offsetWidth;if(e.key==="ArrowLeft"){e.preventDefault();setW(cur+24)}else if(e.key==="ArrowRight"){e.preventDefault();setW(cur-24)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();setW(null)}});
+  addEventListener("resize",()=>{const v=LS.get("sn-pw",null);if(v)root.style.setProperty("--pw",Math.min(maxW(),Math.max(MIN,v))+"px")})}
 $("#lxBig").onclick=()=>{if(PT.active==="latex")setPanel(false)};
 document.addEventListener("click",e=>{if(e.target.closest("[data-panel]"))openTab("latex")});
 try{if(localStorage.getItem("lxOpen"))setPanel(true)}catch(e){}
