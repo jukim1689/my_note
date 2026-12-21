@@ -319,7 +319,8 @@ body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none}
 .lxp-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
 .ptabs{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
 .pt{flex:none;display:inline-flex;align-items:center;max-width:200px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px}
-.pt[data-tid]{cursor:grab}.pt.tdrag{opacity:.55;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);transform:translateY(-1px)}
+.pt[data-tid]{cursor:grab;touch-action:none}.pt.tph{background:transparent!important;border:1px dashed var(--blue)!important;box-shadow:none}.pt.tph>*{visibility:hidden}
+.tghost{position:fixed;z-index:40;margin:0;pointer-events:none;cursor:grabbing;opacity:.95;box-shadow:0 10px 22px -10px rgba(0,0,0,.55);transform:translateY(-2px) rotate(-1deg);background:var(--paper)}
 body.tdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .pt.on{background:var(--blue2);border-color:var(--blue);color:var(--blue);font-weight:600}
 .pt .pl{border:0;background:none;color:inherit;height:100%;padding:0 6px 0 12px;font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -427,7 +428,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-21.3";
+const APPVER="2026-12-21.4";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -1111,14 +1112,19 @@ function renderPanel(){const p=$("#lxPanel");if(p.hidden)return;
    <div class="prose">${renderMd(n.body)}</div>`;
   decorate(np.querySelector(".prose"));np.scrollTop=keep}
 let tdrag=null,tSuppress=false;
-$("#pTabs").addEventListener("pointerdown",e=>{const t=e.target.closest(".pt[data-tid]");if(!t||e.button!==0||e.target.closest(".x"))return;tdrag={el:t,x0:e.clientX,on:false}});
-document.addEventListener("pointermove",e=>{if(!tdrag)return;const bar=$("#pTabs");
-  if(!tdrag.on){if(Math.abs(e.clientX-tdrag.x0)<6)return;tdrag.on=true;tdrag.el.classList.add("tdrag");document.body.classList.add("tdragging");
-    const br0=bar.getBoundingClientRect();tdrag.sib=[...bar.querySelectorAll(".pt[data-tid]")].filter(x=>x!==tdrag.el).map(x=>{const r=x.getBoundingClientRect();return {x,c:r.left+r.width/2-br0.left+bar.scrollLeft}})}
-  e.preventDefault();const br=bar.getBoundingClientRect(),px=e.clientX-br.left+bar.scrollLeft,k=tdrag.sib.filter(o=>o.c<px).length;
-  const ref=tdrag.sib[k];if(ref){if(tdrag.el.nextElementSibling!==ref.x)ref.x.before(tdrag.el)}else if(tdrag.sib.length){const last=tdrag.sib[tdrag.sib.length-1].x;if(last.nextElementSibling!==tdrag.el)last.after(tdrag.el)}
+$("#pTabs").addEventListener("pointerdown",e=>{const t=e.target.closest(".pt[data-tid]");if(!t||e.button!==0||e.target.closest(".x"))return;tdrag={el:t,x0:e.clientX,pid:e.pointerId,on:false}});
+function tStart(e){const d=tdrag,bar=$("#pTabs"),r=d.el.getBoundingClientRect(),br=bar.getBoundingClientRect();d.on=true;d.off=e.clientX-r.left;
+  d.sib=[...bar.querySelectorAll(".pt[data-tid]")].filter(x=>x!==d.el).map(x=>{const q=x.getBoundingClientRect();return {x,c:q.left+q.width/2-br.left+bar.scrollLeft}});
+  const g=d.el.cloneNode(true);g.classList.add("tghost");g.removeAttribute("data-tid");g.style.width=r.width+"px";g.style.height=r.height+"px";g.style.top=r.top+"px";g.style.left=r.left+"px";document.body.append(g);d.g=g;
+  d.el.classList.add("tph");document.body.classList.add("tdragging");try{d.el.setPointerCapture(d.pid)}catch(x){}}
+document.addEventListener("pointermove",e=>{if(!tdrag)return;const d=tdrag,bar=$("#pTabs");
+  if(!d.on){if(Math.abs(e.clientX-d.x0)<6)return;tStart(e)}
+  e.preventDefault();const br=bar.getBoundingClientRect();const gl=Math.max(br.left-20,Math.min(br.right-d.g.offsetWidth+20,e.clientX-d.off));d.g.style.left=gl+"px";
+  const gc=gl+d.g.offsetWidth/2-br.left+bar.scrollLeft,k=d.sib.filter(o=>o.c<gc).length,ref=d.sib[k];
+  if(ref){if(d.el.nextElementSibling!==ref.x)ref.x.before(d.el)}else if(d.sib.length){const last=d.sib[d.sib.length-1].x;if(last.nextElementSibling!==d.el)last.after(d.el)}
   if(e.clientX<br.left+36)bar.scrollLeft-=14;else if(e.clientX>br.right-36)bar.scrollLeft+=14});
-const tEnd=()=>{if(!tdrag)return;const d=tdrag;tdrag=null;if(!d.on)return;d.el.classList.remove("tdrag");document.body.classList.remove("tdragging");
+const tEnd=()=>{if(!tdrag)return;const d=tdrag;tdrag=null;if(!d.on)return;try{d.el.releasePointerCapture(d.pid)}catch(x){}
+  if(d.g)d.g.remove();d.el.classList.remove("tph");document.body.classList.remove("tdragging");
   PT.tabs=[...$("#pTabs").querySelectorAll(".pt[data-tid]")].map(x=>x.dataset.tid);savePT();tSuppress=true;setTimeout(()=>{tSuppress=false},0)};
 document.addEventListener("pointerup",tEnd);document.addEventListener("pointercancel",tEnd);
 $("#lxPanel").addEventListener("click",e=>{if(tSuppress&&e.target.closest("#pTabs")){e.preventDefault();e.stopPropagation();return}const t=e.target.closest("[data-ptab],[data-pclose],[data-pcopy],a.wl");if(!t)return;
