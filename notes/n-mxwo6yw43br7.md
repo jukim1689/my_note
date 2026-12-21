@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-21T06:02:49.404Z
+updated: 2026-12-21T07:37:03.833Z
 ---
 
 실제 slow fading 채널에서는 coherence time에 따라 여러 video unit에 걸쳐 deep fading(blockage)가 생기고, 이것이 outage를 일으켜 보수적인 전력 조절이 필요함.
@@ -27,7 +27,8 @@ deep fading이 오면 $\left|h_{j}\right|^2$이 작아지고, $R_{j}=\frac{N_0}{
 
 3. Coherence time
 채널이 거의 그대로 유지되는 시간 $T_{c}$. 이동속도 $v$와 반송파 주파수 $f_{c}$로 대략 정해짐.
-$f_{D}=\frac{vf_{c}}{c}$,     $T_{c}\approx\frac{0.423}{f_{D}}$
+
+->$f_{D}=\frac{vf_{c}}{c}$,     $T_{c}\approx\frac{0.423}{f_{D}}$<-
 
 - $T_c \ll q_k\Delta$ (fast fading): unit 하나 안에서 채널이 여러 번 바뀜. 심볼을 interleaving하면 deep fade가 일부 심볼에만 걸리므로 unit 전체가 망가지지는 않습니다.
 
