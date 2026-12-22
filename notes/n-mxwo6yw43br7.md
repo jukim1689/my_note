@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T07:43:59.171Z
+updated: 2026-12-22T07:52:21.518Z
 ---
 
 # 1. 간단한 정리
@@ -130,6 +130,9 @@ $$\ell \in \mathcal{C}_k \cup \mathcal{N}_k$$
 - $\mathcal{C}_k$: cache 토큰 (이전 unit $j < k$, $\mathcal{M}_k$에 저장된  것)
 - $\mathcal{N}_k$: 현재 unit $k$의 토큰
 - $\mathcal{J}_j \subset \mathcal{C}_k$: cache 토큰 중 unit $j$ 때문에 값이 바뀌는 것
+
+$$H_{i}+\delta H_{i}=\sum_{\ell}\left(a_{i\ell}+\delta a_{i\ell}\right)\left(V_{\ell}+\delta V_{\ell}\right)$$
+$$\delta H_i = \underbrace{\sum_\ell a_{i\ell}\,\delta V_\ell}_{\text{(가) 내용 변화}} + \underbrace{\sum_\ell \delta a_{i\ell}\,V_\ell}_{\text{(나) 가중치 변화}} + \underbrace{\sum_\ell \delta a_{i\ell}\,\delta V_\ell}_{\text{(다) 둘의 곱}}$$
 
 
 
