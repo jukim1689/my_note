@@ -433,6 +433,20 @@ body.docking{cursor:grabbing;user-select:none;-webkit-user-select:none}body.dock
 <aside id="lxPanel" class="lxp" hidden aria-label="옆 패널"><div class="lxgrip" id="lxGrip" role="separator" aria-orientation="vertical" aria-label="패널 너비 조절 (좌우 방향키, 두 번 누르면 기본 너비)" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="pTabs" role="tablist"></div><button class="btn p2add" id="p2Add" title="패널을 하나 더 열어요" hidden>＋ 패널</button><a class="btn" href="#latex" id="lxBig">크게 보기</a><button class="btn" id="lxClose" aria-label="닫기">닫기</button></div><div class="lxp-b compact" id="lxPB"></div><div class="lxp-b npb" id="npB" hidden></div></aside>
 <aside id="p2" class="lxp p2" hidden aria-label="두 번째 패널"><div class="hgrip" id="p2HGrip" role="separator" aria-orientation="horizontal" aria-label="위아래 패널 높이 조절" tabindex="0" title="끌어서 높이 조절 · 두 번 클릭하면 반반"></div><div class="lxgrip" id="p2Grip" role="separator" aria-orientation="vertical" aria-label="두 번째 패널 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="p2Tabs" role="tablist"></div><a class="btn" href="#notes" id="p2Big">노트로 이동</a><button class="btn ico" id="p2Mode" title="첫 번째 패널 아래로 옮기기 (패널 윗부분을 끌어도 돼요)" aria-label="패널 위치 바꾸기"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 8h11"/></svg></button><button class="btn" id="p2Close" aria-label="두 번째 패널 닫기">닫기</button></div><div class="lxp-b npb" id="p2B"></div></aside>
 
+<style id="panelcards">
+/* 옆 패널: 살짝 떠 있는 카드 */
+@media(min-width:1100px){
+  .lxp{top:8px;bottom:8px;right:8px;width:calc(min(var(--pw),100vw) - 16px);border:1px solid light-dark(#d3d9e2,#3a414b);border-radius:14px;
+    box-shadow:0 1px 2px rgba(15,20,30,.06),0 10px 28px -14px rgba(15,20,30,.28)}
+  .lxp>.lxp-h{border-radius:13px 13px 0 0}
+  .lxp>.lxp-b{border-radius:0 0 13px 13px}
+  .lxp.p2{right:calc(var(--p1w,6px) + 2px);width:calc(min(var(--pw2),100vw) - 10px);box-shadow:0 1px 2px rgba(15,20,30,.06),0 10px 28px -14px rgba(15,20,30,.28)}
+  body.p2stack .lxp.p2{right:8px;width:calc(min(var(--pw),100vw) - 16px);top:calc(var(--psp,50vh) + 5px);bottom:8px;border-top:1px solid light-dark(#d3d9e2,#3a414b)}
+  body.p2stack.lxopen #lxPanel{bottom:calc(100vh - var(--psp,50vh) + 5px)}
+  body.p2stack:not(.lxopen) .lxp.p2{top:8px}
+  .hgrip{top:-9px}
+}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -462,7 +476,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.7";
+const APPVER="2026-12-22.8";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
