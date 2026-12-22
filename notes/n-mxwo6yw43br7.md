@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T07:00:12.540Z
+updated: 2026-12-22T07:03:55.178Z
 ---
 
 # 1. 간단한 정리
@@ -99,7 +99,11 @@ $$\delta K_\ell = K^c_\ell - K_\ell,\qquad \delta V_\ell = V^c_\ell - V_\ell,\qq
 
 
 ### Softmax 식 분석
-식 (13): 
+식 (13): $$a_{i\ell} = \text{softmax}_\ell\left(\frac{Q_i^\top K_\ell}{\sqrt{d_h}} + \Gamma_{i\ell}\right), \quad H_i = \sum_\ell a_{i\ell}V_\ell \tag{13}$$
+
+->$\downarrow$<-
+
+$$g_\ell = \frac{Q_i^\top K_\ell}{\sqrt{d_h}} + \Gamma_{i\ell},\qquad a_{i\ell} = \frac{e^{g_\ell}}{\sum_m e^{g_m}},\qquad H_i = \sum_\ell a_{i\ell}V_\ell \quad$$
 
 ---------------------------------------------------------
 (임시 메모)
