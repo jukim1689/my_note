@@ -149,7 +149,7 @@ button.tag:hover,.tag.on{border-color:var(--blue);color:var(--blue)}
 <style>
 .crumb{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px}
 .crumb button{border:0;background:none;padding:0;color:var(--blue);font-size:14px}
-.nt{margin:6px 0 12px;font-size:clamp(28px,4.4vw,44px);line-height:1.12}
+.nt{margin:6px 0 12px;font-size:calc(clamp(28px,4.4vw,44px) * var(--fsr,1));line-height:1.12}
 .meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px;color:var(--mut);padding-bottom:16px;border-bottom:1px solid var(--line)}
 .meta select{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:0 8px;font-size:14px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -166,7 +166,7 @@ button.tag:hover,.tag.on{border-color:var(--blue);color:var(--blue)}
 article.sheet{container-type:inline-size}@container (max-width:760px){.toc{float:none;width:auto;margin:16px 0}}
 .prose{max-width:min(100%,1080px);font-size:var(--fs,17px)}
 article.sheet{background-image:none}
-.prose h1{font-size:30px;margin:30px 0 12px}
+.prose h1{font-size:1.765em;margin:30px 0 12px}
 .prose img{display:block;max-width:100%;height:auto;margin:14px 0;border-radius:6px;border:1px solid var(--line)}
 .pv img{cursor:zoom-in}.pv img:hover{outline:2px solid var(--blue);outline-offset:2px}.pv img.sel{outline:2px solid var(--blue);outline-offset:2px}
 .imgpop{position:fixed;z-index:25;width:300px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:0 14px 34px -18px rgba(0,0,0,.5);display:grid;gap:8px;font-size:14px}
@@ -178,8 +178,8 @@ article.sheet{background-image:none}
 .prose ol.lmo{list-style:none;padding-left:2.4em}.prose li.lm{position:relative}.prose li.lm::before{content:attr(data-m);position:absolute;right:calc(100% + .5em);white-space:nowrap;font-variant-numeric:tabular-nums}
 .prose .ctr{text-align:center}.prose .ctr img{margin-left:auto;margin-right:auto}.prose li.ctr{list-style-position:inside}
 .prose .fs-sm{font-size:.85em}.prose .fs-lg{font-size:1.25em}.prose .fs-xl{font-size:1.5em;line-height:1.35}
-.prose h2{font-size:24px;margin:34px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
-.prose h3{font-size:19px;margin:24px 0 8px}
+.prose h2{font-size:1.412em;margin:34px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.prose h3{font-size:1.118em;margin:24px 0 8px}
 .prose a{color:var(--blue)}
 .prose blockquote{margin:14px 0;padding:6px 16px;border-left:3px solid var(--line);color:var(--mut)}
 .prose table{border-collapse:collapse;display:block;overflow-x:auto;font-size:15px}
@@ -343,8 +343,8 @@ body.tdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .padd{flex:none;width:36px;height:36px;border:1px dashed var(--mut);border-radius:8px;background:none;color:var(--mut);display:grid;place-items:center}
 .padd:hover,.padd.on{border-color:var(--blue);color:var(--blue);border-style:solid}
 .npb{background:var(--paper)}
-.npb .np-t{margin:4px 0 8px;font-size:26px}
-.npb .prose h1{font-size:23px;margin:24px 0 10px}.npb .prose h2{font-size:20px;margin:26px 0 8px}.npb .prose h3{font-size:17px}
+.npb .np-t{margin:4px 0 8px;font-size:calc(var(--pfs,calc(var(--fs,17px) - 1px)) * 1.625)}
+.npb .prose h1{font-size:1.4375em;margin:24px 0 10px}.npb .prose h2{font-size:1.25em;margin:26px 0 8px}.npb .prose h3{font-size:1.0625em}
 .npb .prose table{font-size:14px}.npb .prose th{background:var(--code)}
 .npb .prose{font-size:var(--pfs,calc(var(--fs,17px) - 1px));max-width:none}
 .npb .meta{position:sticky;top:-14px;z-index:3;margin:0 -14px;padding:10px 14px 12px;background:var(--paper);box-shadow:0 1px 0 var(--line)}
@@ -490,7 +490,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.17";
+const APPVER="2026-12-22.18";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -506,7 +506,7 @@ let CFG={branch:"main",token:"",...detect(),...LS.get("sn-gh",{})};
 {const d=detect();if(d.owner&&d.repo&&CFG.owner&&CFG.owner.toLowerCase()===d.owner.toLowerCase()&&CFG.repo!==d.repo){CFG.repo=d.repo;LS.set("sn-gh",CFG)}}
 let pending=LS.get("sn-pending",{}),base=[],notes=[],ready=false;
 let FS=17,PFS=null;
-const setFS=v=>{if(!isFinite(v))return;FS=Math.min(26,Math.max(13,v));document.documentElement.style.setProperty("--fs",FS+"px");const h=document.getElementById("fsV");if(h)h.textContent=FS;document.querySelectorAll(".fsvM").forEach(x=>x.textContent=FS);LS.set("sn-fs",FS);if(PFS==null)document.querySelectorAll(".fsvP").forEach(x=>x.textContent=FS-1)};
+const setFS=v=>{if(!isFinite(v))return;FS=Math.min(26,Math.max(13,v));document.documentElement.style.setProperty("--fs",FS+"px");document.documentElement.style.setProperty("--fsr",String(FS/17));const h=document.getElementById("fsV");if(h)h.textContent=FS;document.querySelectorAll(".fsvM").forEach(x=>x.textContent=FS);LS.set("sn-fs",FS);if(PFS==null)document.querySelectorAll(".fsvP").forEach(x=>x.textContent=FS-1)};
 const pfsNow=()=>PFS==null?FS-1:PFS;
 const setPFS=v=>{if(v!=null&&!isFinite(v))return;PFS=v==null?null:Math.min(26,Math.max(12,v));if(PFS==null)document.documentElement.style.removeProperty("--pfs");else document.documentElement.style.setProperty("--pfs",PFS+"px");document.querySelectorAll(".fsvP").forEach(x=>x.textContent=pfsNow());LS.set("sn-pfs",PFS)};
 const F={q:"",cat:"",tag:"",status:""};
