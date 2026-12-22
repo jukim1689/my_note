@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T07:42:56.114Z
+updated: 2026-12-22T07:43:59.171Z
 ---
 
 # 1. 간단한 정리
@@ -109,7 +109,7 @@ $$H_i = \sum_\ell a_{i\ell}\,V_\ell \qquad \text{(비율대로 내용을 섞음)
 
 $g_{l}$ : attention logit 
 
-| &nbsp;&nbsp;구분 | 기호 | 이유 |
+| 구분 | 기호 | 이유 |
 | --- | --- | --- |
 |  고정  |  현재 상태 $z_{k}\left(\tau\right)$<br> flow 좌표 $\tau$  |    |
 |  고정  |  $Q_i$, $\Gamma_{i\ell}$  | 현재 토큰에서 나오므로 cache와 무관, 미리 정해진 마스크    |
