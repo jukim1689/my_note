@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T07:32:55.340Z
+updated: 2026-12-22T07:40:23.381Z
 ---
 
 # 1. 간단한 정리
@@ -109,9 +109,9 @@ $$H_i = \sum_\ell a_{i\ell}\,V_\ell \qquad \text{(비율대로 내용을 섞음)
 
 $g_{l}$ : attention logit 
 
-| 구분 | 기호 | 이유 |
+| &nbsp;&nbsp;구분 | 기호 | 이유 |
 | --- | --- | --- |
-|  고정  |  현재 상태 $z_{k}\left(\tau\right)$, flow 좌표 $\tau$  |    |
+|  고정  |  현재 상태 $z_{k}\left(\tau\right)$<br> flow 좌표 $\tau$  |    |
 |  고정  |  $Q_i$, $\Gamma_{i\ell}$  | 현재 토큰에서 나오므로 cache와 무관, 미리 정해진 마스크    |
 |  고정  |  현재 unit 토큰의 $K_\ell$, $V_\ell$  |  같은 $z_k(\tau)$에서 계산하므로 그대로  |
 |  바뀜  | $\mathcal{J}_j$에 속한 cache 토큰의 $K_\ell$, $V_\ell$   |  unit $j$의 memory가 바뀌었기 때문  |
@@ -120,6 +120,13 @@ $g_{l}$ : attention logit
 - 현재 상태 $z_k(\tau)$, flow 좌표 $\tau$, query $Q_i$, 마스크 $\Gamma_{i\ell}$은 고정.
 - 바뀌는 것은 집합 $\mathcal{J}_j$에 속한 cache 토큰의 $K_\ell$, $V_\ell$뿐. $\mathcal{J}_j$는 unit $j$를 고치면 바뀌는 cache 토큰으로, $j+1, \dots, k-1$의 의존 토큰도 포함.
 - 나머지 토큰의 $K$, $V$는 그대로.
+
+여기서 현재 유닛 토큰의 $K_{\ell},V_{\ell}$은 구분하지 않음. 인덱스 $\ell$ 하나가 볼 수 있는 모든 토큰, 즉 cache 토큰 및 현재 unit 토큰을 모두 함께 훑음. 즉,
+
+$$\ell \in \mathcal{C}_k \cup \mathcal{N}_k$$
+- $\mathcal{C}_k$: cache 토큰 (이전 unit $j < k$, $\mathcal{M}_k$에 저장된  것)
+- $\mathcal{N}_k$: 현재 unit $k$의 토큰
+- $\mathcal{J}_j \subset \mathcal{C}_k$: cache 토큰 중 unit $j$ 때문에 값이 바뀌는 것
 
 
 
