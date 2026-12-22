@@ -5,8 +5,10 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T04:21:13.796Z
+updated: 2026-12-22T04:30:02.124Z
 ---
+
+# 1. 간단한 정리
 
 실제 slow fading 채널에서는 coherence time에 따라 여러 video unit에 걸쳐 deep fading(blockage)가 생기고, 이것이 outage를 일으켜 보수적인 전력 조절이 필요함.
 
@@ -58,8 +60,42 @@ blockage처럼 수십 dB가 빠지는 deep fade에서는 최대 전력으로도 
 전력 말고도 전파를 줄이는 수단은 있음. 예를 들어 수신기에서 concealed 토큰을 $\Gamma_{i\ell}$로 가려 attention이 참고하지 않게 하는 방법이나, 재전송하는 방법. 그래서 연구로는 "전력만으로 얼마나 줄일 수 있는가"를 이런 수단들과 비교하는 구도도 생각해볼 것.
 
 ----
-# Outage가 cache를 통해 전파되는 손실의 수학적 계산
+# 2. Outage가 cache를 통해 전파되는 손실의 수학적 계산
 
+### 1-1. Outage 사건
+
+$$O_j = \{R_j > R_{\max}\} = \left\{\lvert h_j\rvert^2 < \frac{N_0}{P_j R_{\max}}\right\}$$
+
+여기서 $P_j$는 unit $j$의 송신 전력. 나중에 6단계에서 최적화 변수가 됨.
+
+### 1-2. Outage가 났을 때 memory에 들어가는 것
+
+논문에 따르면 outage가 나면 복원을 건너뛰고, 대체 latent $\tilde{X}_j$를 concealed로 표시해 memory에 넣음. 그런데 $\tilde{X}_j$가 무엇인지는 논문에 정의되어 있지 않으므로 우리가 정해야 함.
+
+(a) 직전 unit의 복원값 $\hat{X}_{j-1}$을 그대로 반복. 재생 쪽 fallback(직전 프레임 반복)과 일관적.
+(b) 0 벡터 또는 평균 latent.
+
+어느 쪽을 고르느냐에 따라 섭동(purterbation)의 크기가 달라짐.
+$\to$(a) "$\hat{X}_{j-1}$을 그대로 반복" 선택.
+
+### 1-3. 비교 기준(reference)
+
+손실은 "outage가 없었다면"과 비교해야 합니다. 기준 memory $\mathcal{M}_k$를 만드는 $X_j$의 후보는 두 가지.
+
+이상적 기준: 원본 $X_j$. 분석이 깔끔.
+현실적 기준: $R_j \le R_{\max}$였을 때의 정상 복원값.
+
+$\to$ "$R_j \le R_{\max}$였을 때의 정상 복원값" 선택
+
+### 1-4. Cache 섭동
+
+층 $b$, head별로 다음과 같이 둡니다.
+
+$$\delta K_\ell = K^c_\ell - K_\ell,\qquad \delta V_\ell = V^c_\ell - V_\ell,\qquad \ell \in \mathcal{J}_j$$
+
+여기서 $\mathcal{J}_j$는 unit $j$의 cache 토큰 집합입니다. 논문의 $\mathcal{J}_j$처럼 $j+1, \dots, k-1$의 의존 토큰까지 넣는 것은 3단계의 몫입니다.
+
+참고: frozen 모델에는 신뢰도 표시를 받는 입력이 없습니다. 그래서 concealed 토큰도 정상 토큰과 똑같이 attention을 받습니다. 대안으로 $\Gamma_{i\ell} = -\infty$로 아예 가리는 경우를 따로 비교할 수 있습니다. 이 경우 섭동은 "틀린 값"이 아니라 "토큰 제거"가 됩니다.
 
 ---------------------------------------------------------
 (임시 메모)
