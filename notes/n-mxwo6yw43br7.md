@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T07:24:26.490Z
+updated: 2026-12-22T07:32:55.340Z
 ---
 
 # 1. 간단한 정리
@@ -103,7 +103,24 @@ $$\delta K_\ell = K^c_\ell - K_\ell,\qquad \delta V_\ell = V^c_\ell - V_\ell,\qq
 
 ->$\downarrow$<-
 
-$$g_\ell = \frac{Q_i^\top K_\ell}{\sqrt{d_h}} + \Gamma_{i\ell},\qquad a_{i\ell} = \frac{e^{g_\ell}}{\sum_m e^{g_m}},\qquad H_i = \sum_\ell a_{i\ell}V_\ell \quad$$
+$$g_\ell = \frac{Q_i^\top K_\ell}{\sqrt{d_h}} + \Gamma_{i\ell} \qquad \text{(logit: 토큰 } \ell \text{에 대한 점수)}$$
+$$a_{i\ell} = \frac{e^{g_\ell}}{\sum_m e^{g_m}} \qquad \text{(softmax: 점수를 비율로 변환)}$$
+$$H_i = \sum_\ell a_{i\ell}\,V_\ell \qquad \text{(비율대로 내용을 섞음)}$$
+
+$g_{l}$ : attention logit 
+
+| 구분 | 기호 | 이유 |
+| --- | --- | --- |
+|  고정  |  현재 상태 $z_{k}\left(\tau\right)$, flow 좌표 $\tau$  |    |
+|  고정  |  $Q_i$, $\Gamma_{i\ell}$  | 현재 토큰에서 나오므로 cache와 무관, 미리 정해진 마스크    |
+|  고정  |  현재 unit 토큰의 $K_\ell$, $V_\ell$  |  같은 $z_k(\tau)$에서 계산하므로 그대로  |
+|  바뀜  | $\mathcal{J}_j$에 속한 cache 토큰의 $K_\ell$, $V_\ell$   |  unit $j$의 memory가 바뀌었기 때문  |
+
+
+- 현재 상태 $z_k(\tau)$, flow 좌표 $\tau$, query $Q_i$, 마스크 $\Gamma_{i\ell}$은 고정.
+- 바뀌는 것은 집합 $\mathcal{J}_j$에 속한 cache 토큰의 $K_\ell$, $V_\ell$뿐. $\mathcal{J}_j$는 unit $j$를 고치면 바뀌는 cache 토큰으로, $j+1, \dots, k-1$의 의존 토큰도 포함.
+- 나머지 토큰의 $K$, $V$는 그대로.
+
 
 
 ---------------------------------------------------------
