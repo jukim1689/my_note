@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T07:40:23.381Z
+updated: 2026-12-22T07:42:03.470Z
 ---
 
 # 1. 간단한 정리
@@ -120,6 +120,9 @@ $g_{l}$ : attention logit
 - 현재 상태 $z_k(\tau)$, flow 좌표 $\tau$, query $Q_i$, 마스크 $\Gamma_{i\ell}$은 고정.
 - 바뀌는 것은 집합 $\mathcal{J}_j$에 속한 cache 토큰의 $K_\ell$, $V_\ell$뿐. $\mathcal{J}_j$는 unit $j$를 고치면 바뀌는 cache 토큰으로, $j+1, \dots, k-1$의 의존 토큰도 포함.
 - 나머지 토큰의 $K$, $V$는 그대로.
+
+### "현재 상태를 고정한다"는 가정의 의미
+실제로는 memory가 바뀌면 flow 궤적 $z_k(\tau)$도 달라지고, 그러면 $Q_i$도 바뀜. 식 (24)는 이것을 일단 무시하고, 같은 입력에서 memory만 바꿨을 때 attention이 얼마나 바뀌는지만 봄. 궤적이 달라지는 효과는 나중에 Theorem 1이 Lipschitz 상수 $L_k$로 따로 처리함. 이렇게 "memory 효과"와 "궤적 효과"를 분리하는 것이 이 분석의 기본 구조.
 
 여기서 현재 유닛 토큰의 $K_{\ell},V_{\ell}$은 구분하지 않음. 인덱스 $\ell$ 하나가 볼 수 있는 모든 토큰, 즉 cache 토큰 및 현재 unit 토큰을 모두 함께 훑음. 즉,
 
