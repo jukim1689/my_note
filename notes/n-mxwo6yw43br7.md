@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T07:52:21.518Z
+updated: 2026-12-22T08:56:14.591Z
 ---
 
 # 1. 간단한 정리
@@ -133,6 +133,12 @@ $$\ell \in \mathcal{C}_k \cup \mathcal{N}_k$$
 
 $$H_{i}+\delta H_{i}=\sum_{\ell}\left(a_{i\ell}+\delta a_{i\ell}\right)\left(V_{\ell}+\delta V_{\ell}\right)$$
 $$\delta H_i = \underbrace{\sum_\ell a_{i\ell}\,\delta V_\ell}_{\text{(가) 내용 변화}} + \underbrace{\sum_\ell \delta a_{i\ell}\,V_\ell}_{\text{(나) 가중치 변화}} + \underbrace{\sum_\ell \delta a_{i\ell}\,\delta V_\ell}_{\text{(다) 둘의 곱}}$$
+
+$Q_{i}$, $\Gamma_{i\ell}$은 고정이므로
+
+$$
+\delta g_{\ell}=\frac{Q_{i}^{\top}\delta K_{\ell}}{\sqrt{d_{h}}}
+$$
 
 
 
