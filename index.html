@@ -166,6 +166,7 @@ article.sheet{background-image:none}
 .ip-sl{display:flex;align-items:center;gap:10px}.ip-sl input{flex:1;accent-color:var(--blue)}.ip-sl span{min-width:44px;text-align:right;font-size:13px;color:var(--mut)}
 .imgpop code{font:12px "JetBrains Mono",monospace;background:var(--code);padding:0 4px;border-radius:4px}
 .prose .blank{height:1.65em}
+.prose ol.lmo{list-style:none;padding-left:2.4em}.prose li.lm{position:relative}.prose li.lm::before{content:attr(data-m);position:absolute;right:calc(100% + .5em);white-space:nowrap;font-variant-numeric:tabular-nums}
 .prose .ctr{text-align:center}.prose .ctr img{margin-left:auto;margin-right:auto}.prose li.ctr{list-style-position:inside}
 .prose .fs-sm{font-size:.85em}.prose .fs-lg{font-size:1.25em}.prose .fs-xl{font-size:1.5em;line-height:1.35}
 .prose h2{font-size:24px;margin:34px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
@@ -431,7 +432,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-21.7";
+const APPVER="2026-12-22.1";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -470,7 +471,7 @@ function match(n){
 
 function renderMd(src){
   const math=[],K=(t,d)=>{try{return window.katex?katex.renderToString(t,{displayMode:d,throwOnError:false}):esc(t)}catch(e){return esc(t)}};
-  src=String(src||"").split(/(```[\s\S]*?```)/g).map((p,i)=>i%2?p:p.replace(CTR_RE,"$1$2QQCTRQQ")).join("");
+  const LM=[];src=String(src||"").split(/(```[\s\S]*?```)/g).map((p,i)=>i%2?p:p.replace(CTR_RE,"$1$2QQCTRQQ").replace(lmRe(),(m,ind,mk)=>{LM.push(mk.trim());return ind+"1. QQLM"+(LM.length-1)+"QQ"})).join("");
   const parts=src.split(/(```[\s\S]*?```|`[^`\n]*`)/g);
   for(let i=0;i<parts.length;i+=2){parts[i]=parts[i]
     .replace(/\n[ \t]*\n(?:[ \t]*\n)+/g,m=>{const k=m.split("\n").length-2;return "\n\n"+'<div class="blank"></div>\n\n'.repeat(k-1)})
@@ -485,11 +486,16 @@ function renderMd(src){
   if(!window.marked||!window.DOMPurify)return "<pre>"+esc(src)+"</pre>";
   let html=DOMPurify.sanitize(marked.parse(parts.join(""),{gfm:true,breaks:true}));
   html=html.replace(/QQMATH(\d+)QQ/g,(m,i)=>math[+i]||"").replace(/QQDOLLARQQ/g,"$");
+  if(LM.length&&html.includes("QQLM")){const tp=document.createElement("template");tp.innerHTML=html;const w=document.createTreeWalker(tp.content,NodeFilter.SHOW_TEXT),hits=[];let nd;
+    while((nd=w.nextNode()))if(/QQLM\d+QQ/.test(nd.nodeValue))hits.push(nd);
+    for(const t of hits){const mm=/QQLM(\d+)QQ/.exec(t.nodeValue);t.nodeValue=t.nodeValue.replace(/QQLM\d+QQ/g,"");const li=t.parentElement&&t.parentElement.closest("li");if(li){li.dataset.m=LM[+mm[1]]||"";li.classList.add("lm");if(li.parentElement)li.parentElement.classList.add("lmo")}}
+    html=tp.innerHTML.replace(/QQLM\d+QQ/g,"")}
   if(html.includes("QQCTRQQ")){const tp=document.createElement("template");tp.innerHTML=html;const w=document.createTreeWalker(tp.content,NodeFilter.SHOW_TEXT),hits=[];let nd;
     while((nd=w.nextNode()))if(nd.nodeValue.includes("QQCTRQQ"))hits.push(nd);
     for(const t of hits){t.nodeValue=t.nodeValue.replace(/QQCTRQQ/g,"");const b=t.parentElement&&t.parentElement.closest("p,h1,h2,h3,h4,h5,h6,li,blockquote,td,th");if(b)b.classList.add("ctr")}
     html=tp.innerHTML.replace(/QQCTRQQ/g,"")}
   return html}
+let LM_RE_=null;const lmRe=()=>LM_RE_||(LM_RE_=new RegExp("^([ \\t]*)("+NUMRE.source.slice(2,-1)+")","gm"));
 const CTR_RE=/^([ \t]*(?:#{1,6}[ \t]+|[-*+][ \t]+|\d+[.)][ \t]+|>[ \t]*)?)->(.*?)<-[ \t]*$/gm;
 function decorate(el){
   el.querySelectorAll("img").forEach(img=>{const src=img.getAttribute("src")||"";img.dataset.src=src;img.loading="lazy";
@@ -627,11 +633,27 @@ function mdLines(B,fn){const v=B.value;let a=v.lastIndexOf("\n",B.selectionStart
   const col=B.selectionStart===B.selectionEnd;const lines=v.slice(a,b).split("\n");const out=fn(lines).join("\n");B.setSelectionRange(a,b);mdInsert(B,out);if(col)B.setSelectionRange(a+out.length,a+out.length);else B.setSelectionRange(a,a+out.length)}
 function mdBlock(B,text,selA,selB){const v=B.value,a=B.selectionStart,b=B.selectionEnd;const pre=a===0||v.slice(0,a).endsWith("\n\n")?"":v.slice(0,a).endsWith("\n")?"\n":"\n\n";const post=v.slice(b).startsWith("\n")?"\n":"\n\n";
   mdInsert(B,pre+text+post,selA!=null?pre.length+selA:null,selB!=null?pre.length+selB:null)}
-const LIST=/^(\s*)([-*+] \[[ xX]\] |[-*+] |(\d+)[.)] |> )/;
+/* ---------- 여러 가지 번호 모양 ---------- */
+const CIRC="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳",GANA="가나다라마바사아자차카타파하",GIYEOK="ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ";
+const toRoman=n=>{let r="";for(const [v,t] of [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]])while(n>=v){r+=t;n-=v}return r};
+const fromRoman=s=>{const m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};let t=0;s=s.toUpperCase();for(let i=0;i<s.length;i++){const a=m[s[i]],b=m[s[i+1]]||0;t+=a<b?-a:a}return t};
+const NUMSTY={dec:{name:"1. 2. 3.",mk:k=>k+". "},circ:{name:"① ② ③",mk:k=>(CIRC[k-1]||"("+k+")")+" "},paren:{name:"(1) (2) (3)",mk:k=>"("+k+") "},
+  ROM:{name:"I. II. III.",mk:k=>toRoman(k)+". "},rom:{name:"i. ii. iii.",mk:k=>toRoman(k).toLowerCase()+". "},ALPHA:{name:"A. B. C.",mk:k=>String.fromCharCode(64+((k-1)%26)+1)+". "},
+  alpha:{name:"a. b. c.",mk:k=>String.fromCharCode(96+((k-1)%26)+1)+". "},gana:{name:"가. 나. 다.",mk:k=>(GANA[k-1]||k)+". "},giyeok:{name:"ㄱ. ㄴ. ㄷ.",mk:k=>(GIYEOK[k-1]||k)+". "}};
+const NUMRE=new RegExp("^(["+CIRC+"] |\\(\\d+\\) |[IVXLC]+\\. |[ivxlc]+\\. |[A-Z]\\. |[a-z]\\. |["+GANA+"]\\. |["+GIYEOK+"]\\. )");
+function numInfo(mk){let m;if((m=/^(\d+)[.)] $/.exec(mk)))return {s:"dec",k:+m[1]};if(CIRC.includes(mk[0]))return {s:"circ",k:CIRC.indexOf(mk[0])+1};if((m=/^\((\d+)\) $/.exec(mk)))return {s:"paren",k:+m[1]};
+  if((m=/^([IVXLC]+)\. $/.exec(mk))&&!(mk.length===3&&!/[IVX]/.test(mk[0])))return {s:"ROM",k:fromRoman(m[1])};if((m=/^([ivxlc]+)\. $/.exec(mk))&&/^[ivx]/.test(m[1]))return {s:"rom",k:fromRoman(m[1])};
+  if((m=/^([A-Z])\. $/.exec(mk)))return {s:"ALPHA",k:m[1].charCodeAt(0)-64};if((m=/^([a-z])\. $/.exec(mk)))return {s:"alpha",k:m[1].charCodeAt(0)-96};
+  if(GANA.includes(mk[0]))return {s:"gana",k:GANA.indexOf(mk[0])+1};if(GIYEOK.includes(mk[0]))return {s:"giyeok",k:GIYEOK.indexOf(mk[0])+1};return null}
+const LIST=new RegExp("^(\\s*)([-*+] \\[[ xX]\\] |[-*+] |(\\d+)[.)] |> |"+NUMRE.source.slice(2,-1)+")");
 function mdPrefix(B,kind){mdLines(B,ls=>{const all=ls.filter(l=>l.trim()).length?ls.filter(l=>l.trim()):ls;
   const has={ul:/^\s*[-*+] (?!\[[ xX]\] )/,ol:/^\s*\d+[.)] /,task:/^\s*[-*+] \[[ xX]\] /,quote:/^\s*> /}[kind];const on=all.every(l=>has.test(l));let k=0;
-  return ls.map(l=>{if(!l.trim()&&ls.length>1)return l;const ind=(l.match(/^\s*/)||[""])[0],body=l.slice(ind.length).replace(/^([-*+] \[[ xX]\] |[-*+] |\d+[.)] |> )/,"");
+  return ls.map(l=>{if(!l.trim()&&ls.length>1)return l;const ind=(l.match(/^\s*/)||[""])[0],body=l.slice(ind.length).replace(/^([-*+] \[[ xX]\] |[-*+] |\d+[.)] |> )/,"").replace(NUMRE,"");
     if(on)return ind+body;k++;return ind+{ul:"- ",ol:k+". ",task:"- [ ] ",quote:"> "}[kind]+body})})}
+function mdNum(B,sty){mdLines(B,ls=>{const full=ls.filter(l=>l.trim());const strip=l=>l.replace(/^([-*+] \[[ xX]\] |[-*+] |\d+[.)] |> )/,"").replace(NUMRE,"");
+  const cur=l=>{const t=l.trimStart();const mm=/^\d+[.)] /.exec(t)||NUMRE.exec(t);return mm?numInfo(mm[0]):null};
+  const on=full.length&&full.every(l=>{const c=cur(l);return c&&c.s===sty});let k=0;
+  return ls.map(l=>{if(!l.trim()&&ls.length>1)return l;const ind=(l.match(/^\s*/)||[""])[0],body=strip(l.slice(ind.length));if(on)return ind+body;k++;return ind+NUMSTY[sty].mk(k)+body})})}
 function mdHeading(B,lv){mdLines(B,ls=>ls.map(l=>{const body=l.replace(/^#{1,6}\s+/,"");const cur=(l.match(/^(#{1,6})\s/)||[])[1];return cur&&cur.length===lv?body:"#".repeat(lv)+" "+body}))}
 function mdTable(B,r,c){const h="| "+Array.from({length:c},(_,i)=>"열"+(i+1)).join(" | ")+" |",d="|"+" --- |".repeat(c),row="| "+Array(c).fill("  ").join(" | ")+" |";
   mdBlock(B,[h,d,...Array(r).fill(row)].join("\n"),2,4)}
@@ -796,6 +818,7 @@ function eqKoreanGuard(mf){let q=[],comp=false,pass=false,ended=false;const sink
     if(out){const st=$("#eqSt");if(st&&!st.dataset.k){st.dataset.k="1";st.textContent="한글 입력 상태라 영문 자판 글자로 바꿔 넣고 있어요"}}},true)}
 /* ========== 수식 입력기 끝 ========== */
 function setupToolbar(B){
+  $("#tbNum").addEventListener("change",e=>{const k=e.target.value;e.target.value="";if(k)mdNum(B,k)});
   $("#imgIn").onchange=e=>{const fs=[...e.target.files];e.target.value="";uploadMany(fs,B)};
   B.addEventListener("paste",e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>f.type.startsWith("image/"));if(fs.length){e.preventDefault();e.stopImmediatePropagation();uploadMany(fs,B)}});
   B.addEventListener("dragover",e=>{if([...e.dataTransfer.types].includes("Files"))e.preventDefault()});
@@ -811,7 +834,7 @@ function setupToolbar(B){
     if(mod&&!e.altKey){const k=e.key.toLowerCase();const m={b:"b",i:"i",k:"link"}[k]||(k==="m"?(e.shiftKey?"mm":"m"):null);if(m){e.preventDefault();mdAct(B,m);return}}
     if(e.key==="Enter"&&!e.shiftKey&&!mod&&B.selectionStart===B.selectionEnd){const v=B.value,p=B.selectionStart,ls=v.lastIndexOf("\n",p-1)+1,line=v.slice(ls,p),m=LIST.exec(line);if(!m)return;
       e.preventDefault();if(!line.slice(m[0].length).trim()){B.setRangeText("",ls,p,"start");B.setSelectionRange(ls,ls);B.dispatchEvent(new Event("input"));return}
-      const mk=m[3]?(+m[3]+1)+m[2].slice(m[3].length):m[2].replace(/\[[xX]\]/,"[ ]");mdInsert(B,"\n"+m[1]+mk);return}
+      const ni=numInfo(m[2]);const mk=m[3]?(+m[3]+1)+m[2].slice(m[3].length):ni?NUMSTY[ni.s].mk(ni.k+1):m[2].replace(/\[[xX]\]/,"[ ]");mdInsert(B,"\n"+m[1]+mk);return}
     if(e.key==="Tab"&&!mod){const v=B.value,ls=v.lastIndexOf("\n",B.selectionStart-1)+1;if(!LIST.test(v.slice(ls,v.indexOf("\n",ls)<0?v.length:v.indexOf("\n",ls))))return;
       e.preventDefault();mdLines(B,lines=>lines.map(l=>e.shiftKey?l.replace(/^ {1,2}/,""):"  "+l))}})}
 let newCat=null,editorDirty=false,lastHash=location.hash.slice(1);
@@ -833,7 +856,7 @@ function edit(n){if(n&&n.locked)return lockedView();
 <span class="tg"><button type="button" data-md="h1" title="큰 제목">제목1</button><button type="button" data-md="h2" title="제목">제목2</button><button type="button" data-md="h3" title="작은 제목">제목3</button></span>
 <span class="tg"><button type="button" data-md="b" title="굵게 (Ctrl+B)"><b>B</b></button><button type="button" data-md="i" title="기울임 (Ctrl+I)"><i>I</i></button><button type="button" data-md="s" title="취소선"><s>S</s></button><button type="button" data-md="code" title="코드">&lt;/&gt;</button></span>
 <span class="tg"><select class="tbsel" id="tbSize" title="선택한 글자의 크기" aria-label="선택한 글자의 크기"><option value="">글자 크기</option><option value="sm">작게</option><option value="lg">크게</option><option value="xl">아주 크게</option><option value="x">원래대로</option></select></span>
-<span class="tg"><button type="button" data-md="center" title="가운데 정렬 (줄 단위 · 다시 누르면 해제)"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M4.5 6.5h7M2 9.5h12M4.5 12.5h7"/></svg> 가운데</button><button type="button" data-md="ul" title="글머리표 목록">• 목록</button><button type="button" data-md="ol" title="번호 목록">1. 목록</button><button type="button" data-md="task" title="체크리스트">체크</button><button type="button" data-md="quote" title="인용">인용</button></span>
+<span class="tg"><button type="button" data-md="center" title="가운데 정렬 (줄 단위 · 다시 누르면 해제)"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M4.5 6.5h7M2 9.5h12M4.5 12.5h7"/></svg> 가운데</button><button type="button" data-md="ul" title="글머리표 목록">• 목록</button><button type="button" data-md="ol" title="번호 목록">1. 목록</button><select class="tbsel" id="tbNum" title="번호 모양 고르기" aria-label="번호 모양"><option value="">번호 모양</option>${Object.entries(NUMSTY).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join("")}</select><button type="button" data-md="task" title="체크리스트">체크</button><button type="button" data-md="quote" title="인용">인용</button></span>
 <span class="tg"><button type="button" data-md="img" title="이미지 넣기 (붙여넣기·끌어다 놓기도 돼요)">이미지</button><button type="button" data-md="table" title="표 넣기">표</button><button type="button" data-md="pre" title="코드 블록">코드 블록</button><button type="button" data-md="hr" title="구분선">구분선</button></span>
 <span class="tg"><button type="button" data-md="link" title="링크 (Ctrl+K)">링크</button><button type="button" data-md="wiki" title="다른 노트 링크">[[노트]]</button>${FEATURE_EQ_EDITOR?`<button type="button" data-md="eq" class="eqbtn" title="수식 입력기 (${EQKEY})"><b>수식 입력기</b><kbd>${EQKEY}</kbd></button>`:""}<button type="button" data-md="m" title="문장 속 수식 (Ctrl+M)">$수식$</button><button type="button" data-md="mm" title="한 줄 수식 (Ctrl+Shift+M)">$$수식$$</button></span>
 </div><input type="file" id="imgIn" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" multiple hidden><div class="tbpop" id="tbPop" hidden><label>행<input id="tpR" type="number" min="1" max="30" value="3"></label><label>열<input id="tpC" type="number" min="1" max="12" value="3"></label><button type="button" class="btn pri" id="tpOk">표 넣기</button><button type="button" class="btn" id="tpX">취소</button></div></div><textarea id="eB" spellcheck="false" aria-label="본문">${esc(n.body)}</textarea></div><div><span style="font-size:14px;font-weight:500">미리보기</span><div class="pv prose" id="pv"></div></div></div>
