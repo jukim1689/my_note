@@ -467,6 +467,7 @@ body.docking{cursor:grabbing;user-select:none;-webkit-user-select:none}body.dock
 .tbgrid thead th{top:0;padding:4px}.tbgrid .tbrh{left:0;padding:0 8px;min-width:44px;text-align:center;border:1px solid var(--line)}.tbgrid .tbcorner{left:0;z-index:2}
 .tbsel{width:100%;height:24px;border:1px solid transparent;border-radius:6px;background:none;color:inherit;font-size:12px;cursor:pointer}.tbsel:hover{border-color:var(--line)}.tbsel.on{background:var(--blue);color:#fff}
 #eqM.ontop{z-index:30}
+.draghd{cursor:move;user-select:none;touch-action:none}.draghd h3{cursor:move}body.boxdrag,body.boxdrag *{cursor:move!important;user-select:none!important}
 .pv table{cursor:pointer}.pv table:hover{outline:2px dashed light-dark(#9fb3e0,#4a5f8f);outline-offset:3px;border-radius:2px}
 
 .sheet{border:1px solid light-dark(#8a93a2,#6a7280);border-radius:14px;box-shadow:0 0 0 .5px light-dark(#8a93a2,#6a7280),0 1px 2px rgba(15,20,30,.06),0 10px 28px -14px rgba(15,20,30,.28)}
@@ -517,7 +518,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.22";
+const APPVER="2026-12-22.23";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -1006,6 +1007,23 @@ function tbEq(t){if(!FEATURE_EQ_EDITOR)return;$("#eqM").classList.add("ontop");o
 function tbFromPreview(B,pv){pv.addEventListener("click",e=>{const tb=e.target.closest("table");if(!tb||!pv.contains(tb)||e.target.closest(".katex,a,img,input"))return;
   const sel=getSelection();if(sel&&!sel.isCollapsed)return;const idx=[...pv.querySelectorAll("table")].indexOf(tb),hit=tbFind(B.value)[idx];if(hit)openTb(B,hit)})}
 /* ========== 표 입력기 끝 ========== */
+/* ---------- 수식 입력기·표 입력기 창을 윗줄로 끌어서 옮기기 (두 번 누르면 가운데로) ---------- */
+(function dragBoxes(){const KEY="sn-boxpos";let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+  const fit=(box,x,y)=>{const r=box.getBoundingClientRect(),bx=r.left-(box._dx||0),by=r.top-(box._dy||0),vw=innerWidth,vh=innerHeight,keep=Math.min(r.width,260);
+    x=Math.min(vw-bx-keep,Math.max(keep-bx-r.width,x));y=Math.min(vh-by-48,Math.max(-by,y));return [Math.round(x),Math.round(y)]};
+  const put=(box,x,y)=>{box._dx=x;box._dy=y;box.style.transform=x||y?`translate(${x}px,${y}px)`:""};
+  [["eqM",".eqbox"],["tbM",".tbbox"]].forEach(([id,sel])=>{const m=document.getElementById(id);if(!m)return;const box=m.querySelector(sel),hd=box&&box.querySelector(".eqh");if(!hd)return;
+    hd.classList.add("draghd");hd.title="끌어서 창 옮기기 · 두 번 누르면 가운데로";
+    new MutationObserver(()=>{if(m.hidden)return;const p=saved[id];if(p)requestAnimationFrame(()=>{put(box,0,0);const [x,y]=fit(box,p[0],p[1]);put(box,x,y)})}).observe(m,{attributes:true,attributeFilter:["hidden"]});
+    hd.addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest("button,input,select,textarea,a,kbd"))return;e.preventDefault();
+      const sx=e.clientX,sy=e.clientY,ox=box._dx||0,oy=box._dy||0;hd.setPointerCapture(e.pointerId);document.body.classList.add("boxdrag");
+      const mv=ev=>{const [x,y]=fit(box,ox+ev.clientX-sx,oy+ev.clientY-sy);put(box,x,y)};
+      const up=()=>{hd.removeEventListener("pointermove",mv);hd.removeEventListener("pointerup",up);hd.removeEventListener("pointercancel",up);document.body.classList.remove("boxdrag");saved[id]=[box._dx||0,box._dy||0];save()};
+      hd.addEventListener("pointermove",mv);hd.addEventListener("pointerup",up);hd.addEventListener("pointercancel",up)});
+    hd.addEventListener("dblclick",e=>{if(e.target.closest("button,input,select,textarea,a"))return;put(box,0,0);delete saved[id];save()})});
+  addEventListener("resize",()=>{[["eqM",".eqbox"],["tbM",".tbbox"]].forEach(([id,sel])=>{const m=document.getElementById(id),box=m&&m.querySelector(sel);if(!box||m.hidden||!(box._dx||box._dy))return;const [x,y]=fit(box,box._dx,box._dy);put(box,x,y)})})})();
+
 
 function setupToolbar(B){
   $("#tbNum").addEventListener("change",e=>{const k=e.target.value;e.target.value="";if(k)mdNum(B,k)});
