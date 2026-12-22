@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>공부 노트</title>
+<title>나만의 노트</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -50,7 +50,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--in
 </style>
 <header class="top">
   <button class="btn ico" id="sideBtn" aria-pressed="true" aria-label="분류 바 접기·펼치기" title="분류 바 접기·펼치기 ( [ 키 )"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M7.5 3.5v13"/><path d="M4.5 7h1M4.5 9.5h1M4.5 12h1" stroke-linecap="round"/></svg></button>
-  <a class="brand" href="#notes">공부 노트</a>
+  <a class="brand" href="#notes">나만의 노트</a>
   <input id="q" type="search" placeholder="제목·내용·태그 검색" aria-label="검색">
   <div class="fsz" role="group" aria-label="글자 크기"><button id="fsDn" title="글자 작게" aria-label="글자 작게">가<sub>−</sub></button><span id="fsV" title="본문 글자 크기">17</span><button id="fsUp" title="글자 크게" aria-label="글자 크게">가<sup>+</sup></button></div>
   <button class="btn" id="lxToggle" aria-pressed="false" title="수식 가이드를 옆에 띄우기">수식 가이드</button>
@@ -462,7 +462,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.6";
+const APPVER="2026-12-22.7";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -475,6 +475,7 @@ const main=$("#main"),sideIn=$("#sideIn");
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function detect(){const h=location.hostname,m=/^([^.]+)\.github\.io$/i.exec(h);if(!m)return{owner:"",repo:""};const seg=location.pathname.split("/").filter(Boolean)[0];return{owner:m[1],repo:seg||h}}
 let CFG={branch:"main",token:"",...detect(),...LS.get("sn-gh",{})};
+{const d=detect();if(d.owner&&d.repo&&CFG.owner&&CFG.owner.toLowerCase()===d.owner.toLowerCase()&&CFG.repo!==d.repo){CFG.repo=d.repo;LS.set("sn-gh",CFG)}}
 let pending=LS.get("sn-pending",{}),base=[],notes=[],ready=false;
 let FS=17,PFS=null;
 const setFS=v=>{if(!isFinite(v))return;FS=Math.min(26,Math.max(13,v));document.documentElement.style.setProperty("--fs",FS+"px");const h=document.getElementById("fsV");if(h)h.textContent=FS;document.querySelectorAll(".fsvM").forEach(x=>x.textContent=FS);LS.set("sn-fs",FS);if(PFS==null)document.querySelectorAll(".fsvP").forEach(x=>x.textContent=FS-1)};
