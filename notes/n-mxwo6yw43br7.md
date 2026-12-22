@@ -1,11 +1,11 @@
 ---
-title: 논문 코멘트 2번(Impact of Deep Fading)
+title: Comment 2. Impact of Deep Fading
 category: Flow Matching/Flow Matching Based Wireless Video Transmission With Late Information Integration
 tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T04:39:31.933Z
+updated: 2026-12-22T05:03:24.440Z
 ---
 
 # 1. 간단한 정리
