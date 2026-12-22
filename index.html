@@ -184,6 +184,7 @@ article.sheet{background-image:none}
 .prose blockquote{margin:14px 0;padding:6px 16px;border-left:3px solid var(--line);color:var(--mut)}
 .prose table{border-collapse:collapse;display:block;overflow-x:auto;font-size:15px}
 .prose th,.prose td{border:1px solid var(--line);padding:6px 10px;background:var(--paper)}
+.prose th,.prose td{word-break:keep-all;overflow-wrap:anywhere}.prose th{white-space:nowrap}
 .prose th{background:var(--code)}
 .prose :not(pre)>code{white-space:pre-wrap;font:14px "JetBrains Mono",monospace;background:var(--code);padding:1px 5px;border-radius:4px}
 .prose .katex-display{overflow-x:auto;overflow-y:hidden;padding:8px 0}
@@ -419,6 +420,17 @@ body.docking{cursor:grabbing;user-select:none;-webkit-user-select:none}body.dock
 <div class="eqf"><div class="eqmode" role="radiogroup" aria-label="넣는 방식"><label><input type="radio" name="eqMode" value="i" checked> 문장 속 수식 <code>$…$</code></label><label><input type="radio" name="eqMode" value="b"> 한 줄 수식 <code>$$…$$</code></label></div>
 <div class="acts" style="margin:0"><button type="button" class="btn pri" id="eqOk">본문에 넣기</button><button type="button" class="btn" id="eqX">취소</button></div></div>
 </div></div>
+<div id="tbM" class="modal" hidden><div class="box tbbox" role="dialog" aria-modal="true" aria-labelledby="tbT">
+<div class="eqh"><h3 id="tbT">표 입력기</h3><span class="hint" id="tbPos"></span><button type="button" class="btn" id="tbClose">닫기</button></div>
+<div class="eqconf" id="tbConf" role="alertdialog" hidden><span>입력을 그만두고 닫을까요? 만들던 표는 넣지 않아요.</span><button type="button" class="btn danger" id="tbConfYes">닫기 <kbd>Esc</kbd></button><button type="button" class="btn" id="tbConfNo">계속 입력</button></div>
+<div class="tbtools"><span class="tbg"><button type="button" class="btn" data-tb="rowAbove">위에 행</button><button type="button" class="btn" data-tb="rowBelow">아래에 행</button><button type="button" class="btn" data-tb="rowDel">행 삭제</button></span>
+<span class="tbg"><button type="button" class="btn" data-tb="colLeft">왼쪽에 열</button><button type="button" class="btn" data-tb="colRight">오른쪽에 열</button><button type="button" class="btn" data-tb="colDel">열 삭제</button></span>
+<span class="tbg" role="group" aria-label="열 정렬"><button type="button" class="btn" data-tal="l" title="이 열 왼쪽 정렬">왼쪽</button><button type="button" class="btn" data-tal="c" title="이 열 가운데 정렬">가운데</button><button type="button" class="btn" data-tal="r" title="이 열 오른쪽 정렬">오른쪽</button></span>
+<span class="tbg"><button type="button" class="btn" id="tbBr" title="칸 안에서 줄바꿈 (Enter와 같아요)">칸 안 줄바꿈</button><button type="button" class="btn" id="tbMath" title="이 칸에 수식 넣기 (Ctrl+Shift+E)">수식</button></span></div>
+<div class="tbgrid" id="tbGrid"></div>
+<p class="hint eqhint"><kbd>Tab</kbd>으로 다음 칸, 마지막 칸에서 <kbd>Tab</kbd>을 누르면 행이 늘어요. 칸 안에서 <kbd>Enter</kbd>는 줄바꿈이에요. 방향키로 칸 사이를 옮겨 다니고, <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 넣어요. 엑셀에서 복사한 칸들을 붙여 넣어도 돼요. 첫 줄은 머리줄(굵은 제목 줄)이에요.</p>
+<div class="eqf"><span class="hint">미리보기에서 표를 누르면 그 표를 다시 고칠 수 있어요.</span><div class="acts" style="margin:0"><button type="button" class="btn pri" id="tbOk">본문에 넣기</button><button type="button" class="btn" id="tbX">취소</button></div></div>
+</div></div>
 <div id="vkM" class="modal" hidden><form class="box prbox" id="vkF" novalidate><h3 id="vkT"></h3><p class="hint" id="vkMsg"></p>
 <label class="fld">비밀번호<input type="password" id="vk1" autocomplete="current-password"></label>
 <label class="fld" id="vk2w">비밀번호 확인<input type="password" id="vk2" autocomplete="new-password"></label>
@@ -442,6 +454,21 @@ body.docking{cursor:grabbing;user-select:none;-webkit-user-select:none}body.dock
 <aside id="p2" class="lxp p2" hidden aria-label="두 번째 패널"><div class="hgrip" id="p2HGrip" role="separator" aria-orientation="horizontal" aria-label="위아래 패널 높이 조절" tabindex="0" title="끌어서 높이 조절 · 두 번 클릭하면 반반"></div><div class="lxgrip" id="p2Grip" role="separator" aria-orientation="vertical" aria-label="두 번째 패널 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="p2Tabs" role="tablist"></div><a class="btn" href="#notes" id="p2Big">노트로 이동</a><button class="btn ico" id="p2Mode" title="첫 번째 패널 아래로 옮기기 (패널 윗부분을 끌어도 돼요)" aria-label="패널 위치 바꾸기"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 8h11"/></svg></button><button class="btn" id="p2Close" aria-label="두 번째 패널 닫기">닫기</button></div><div class="lxp-b npb" id="p2B"></div></aside>
 
 <style id="panelcards">
+.tbbox{max-width:1100px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:18px 20px}
+.tbtools{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 10px}.tbg{display:inline-flex;flex-wrap:wrap;gap:6px}.tbtools .btn{height:34px;padding:0 11px;font-size:14px}
+.tbtools .btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tbgrid{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:58vh}
+.tbgrid table{border-collapse:collapse;min-width:100%}
+.tbgrid td{border:1px solid var(--line);padding:0;min-width:140px;vertical-align:top;background:var(--paper)}
+.tbgrid textarea{display:block;width:100%;min-height:40px;border:0;border-radius:0;padding:9px 10px;resize:none;overflow:hidden;font:inherit;font-size:15px;line-height:1.5;background:transparent;color:inherit;text-align:inherit;box-shadow:none}
+.tbgrid textarea:focus{outline:2px solid var(--blue);outline-offset:-2px;background:light-dark(#f3f6ff,#1d2433)}
+.tbgrid tr.tbhead td{background:var(--code)}.tbgrid tr.tbhead textarea{font-weight:700}
+.tbgrid th{position:sticky;background:var(--bg,#f6f6f3);font-size:12px;font-weight:500;color:var(--mut,#777);z-index:1}
+.tbgrid thead th{top:0;padding:4px}.tbgrid .tbrh{left:0;padding:0 8px;min-width:44px;text-align:center;border:1px solid var(--line)}.tbgrid .tbcorner{left:0;z-index:2}
+.tbsel{width:100%;height:24px;border:1px solid transparent;border-radius:6px;background:none;color:inherit;font-size:12px;cursor:pointer}.tbsel:hover{border-color:var(--line)}.tbsel.on{background:var(--blue);color:#fff}
+#eqM.ontop{z-index:30}
+.pv table{cursor:pointer}.pv table:hover{outline:2px dashed light-dark(#9fb3e0,#4a5f8f);outline-offset:3px;border-radius:2px}
+
 .sheet{border:1px solid light-dark(#8a93a2,#6a7280);border-radius:14px;box-shadow:0 0 0 .5px light-dark(#8a93a2,#6a7280),0 1px 2px rgba(15,20,30,.06),0 10px 28px -14px rgba(15,20,30,.28)}
 
 /* 옆 패널: 살짝 떠 있는 카드 */
@@ -490,10 +517,11 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.20";
+const APPVER="2026-12-22.22";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
+const FEATURE_TABLE_EDITOR=true;  /* 표 입력기. false로 바꾸면 꺼져요 */
 const EQKEY=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?"⌘ Shift E":"Ctrl+Shift+E";
 const STATUSES=["정리중","완료"];
 const normSt=s=>s==="완료"||s==="이해함"?"완료":"정리중";
@@ -735,7 +763,7 @@ function mdAct(B,k){switch(k){
   case "mm":{const sel=B.value.slice(B.selectionStart,B.selectionEnd)||"x^2";return mdBlock(B,"$$\n"+sel+"\n$$",3,3+sel.length)}
   case "eq":return FEATURE_EQ_EDITOR&&openEq(B);
   case "img":return $("#imgIn").click();
-  case "table":{const p=$("#tbPop");p.hidden=false;$("#tpR").focus();$("#tpR").select();return}}}
+  case "table":{if(FEATURE_TABLE_EDITOR){tbSetup();openTb(B);return}const p=$("#tbPop");p.hidden=false;$("#tpR").focus();$("#tpR").select();return}}}
 function mdSize(B,k){const v=B.value;let a=B.selectionStart,b=B.selectionEnd;
   const open=/<span class="fs-(sm|lg|xl)">$/.exec(v.slice(0,a)),close=v.slice(b).startsWith("</span>");
   if(open&&close){a-=open[0].length;b+=7;B.setSelectionRange(a,b)}
@@ -852,7 +880,7 @@ async function openEq(B,pre){$("#eqKey").textContent=EQKEY;EQ.B=B;const m=$("#eq
       if(!$("#eqConf").hidden||eqGet()===EQ.initial)close();else ask()},true);
     $("#eqConfYes").onclick=close;$("#eqConfNo").onclick=()=>{hideAsk();setTimeout(eqFocus,40)};
     document.addEventListener("keydown",e=>{if(!$("#eqM").hidden&&!$("#eqConf").hidden&&e.key!=="Escape"&&!/^(Shift|Control|Alt|Meta)$/.test(e.key))hideAsk()});$("#eqPal").addEventListener("click",hideAsk);
-    $("#eqOk").onclick=()=>{const t=eqGet();if(!t){toast("수식을 입력해 주세요");return}const Bx=EQ.B,blk=$("#eqM").querySelector('input[name="eqMode"]:checked').value==="b";
+    $("#eqOk").onclick=()=>{const t=eqGet();if(!t){toast("수식을 입력해 주세요");return}const Bx=EQ.B,blk=$("#eqM").querySelector('input[name="eqMode"]:checked').value==="b"&&!Bx.closest("#tbGrid");
       const r=[t,...eqRecent().filter(x=>x!==t)].slice(0,16);LS.set("sn-eqrecent",r);
       if(EQ.range){const [a,b]=EQ.range;const txt=blk?`$$\n${t}\n$$`:`$${t}$`;Bx.focus();Bx.setSelectionRange(a,b);mdInsert(Bx,txt)}
       else if(blk)mdBlock(Bx,`$$\n${t}\n$$`);else mdInsert(Bx,`$${t}$`);
@@ -894,6 +922,91 @@ function eqKoreanGuard(mf){let q=[],comp=false,pass=false,ended=false,kd=false;c
   mf.addEventListener("input",()=>{if(!kd)return;const v=mf.value;if(!HAN.test(v.replace(/\\text\{[^}]*\}/g,"")))return;
     const nv=v.replace(/\\text\{[^}]*\}|[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/g,m=>m.startsWith("\\text")?m:"");if(nv!==v){mf.setValue?mf.setValue(nv,{silenceNotifications:true}):mf.value=nv;try{mf.executeCommand("moveToMathfieldEnd")}catch(_){ }setTimeout(eqSyncSrc,0)}})}
 /* ========== 수식 입력기 끝 ========== */
+/* ========== 표 입력기 시작 (FEATURE_TABLE_EDITOR=false 로 끄면 예전 '행·열 수 입력' 방식으로 돌아감) ========== */
+const TB=window.__TB={B:null,range:null,rows:[],al:[],r:0,c:0,dirty:false};
+/* 수식($…$)과 \| 를 피해서 표 한 줄을 칸으로 나누기 */
+function tbSplit(line){let s=line.trim();if(s.startsWith("|"))s=s.slice(1);if(s.endsWith("|")&&!s.endsWith("\\|"))s=s.slice(0,-1);
+  const out=[];let cur="",math=false;for(let i=0;i<s.length;i++){const ch=s[i];
+    if(ch==="\\"&&i+1<s.length){cur+=ch+s[i+1];i++;continue}
+    if(ch==="$"){math=!math;cur+=ch;continue}
+    if(ch==="|"&&!math){out.push(cur);cur="";continue}cur+=ch}out.push(cur);return out}
+/* 칸 글자 ↔ 마크다운: 줄바꿈 ↔ <br>, 수식 밖의 | ↔ \| */
+function tbOutside(t,f){return t.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*\$)/g).map((p,i)=>i%2?p:f(p)).join("")}
+const tbFromMd=t=>tbOutside(t.trim(),p=>p.replace(/\\\|/g,"|")).replace(/\s*<br\s*\/?>\s*/gi,"\n");
+const tbToMd=t=>String(t).split("\n").map(x=>tbOutside(x.trim(),p=>p.replace(/\|/g,"\\|"))).join("<br>");
+const TB_DELIM=/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+/* 본문에서 표 찾기 (코드 블록은 건너뜀) */
+function tbFind(v){const L=v.split("\n"),out=[];let off=0,inCode=false;const starts=[];for(const l of L){starts.push(off);off+=l.length+1}
+  for(let i=0;i<L.length;i++){if(/^\s*```/.test(L[i])){inCode=!inCode;continue}if(inCode)continue;
+    if(L[i].includes("|")&&i+1<L.length&&TB_DELIM.test(L[i+1])&&L[i+1].includes("-")){let j=i+2;while(j<L.length&&L[j].includes("|")&&L[j].trim())j++;
+      out.push({st:starts[i],en:starts[j-1]+L[j-1].length,lines:L.slice(i,j)});i=j-1}}return out}
+function tbParse(lines){const al=tbSplit(lines[1]).map(x=>{x=x.trim();const a=x.startsWith(":"),b=x.endsWith(":");return a&&b?"c":b?"r":a?"l":""});
+  const rows=[lines[0],...lines.slice(2)].map(l=>tbSplit(l).map(tbFromMd));const n=Math.max(al.length,...rows.map(r=>r.length));
+  rows.forEach(r=>{while(r.length<n)r.push("")});while(al.length<n)al.push("");return {rows,al}}
+function tbBuild(){const n=TB.al.length,rows=TB.rows.map(r=>"| "+r.map(tbToMd).join(" | ")+" |");
+  const d="|"+TB.al.map(a=>a==="c"?" :---: ":a==="r"?" ---: ":a==="l"?" :--- ":" --- ").join("|")+"|";return [rows[0],d,...rows.slice(1)].join("\n")}
+function tbCell(r,c){return $("#tbGrid").querySelector(`textarea[data-r="${r}"][data-c="${c}"]`)}
+function tbFit(t){t.style.height="auto";t.style.height=t.scrollHeight+"px"}
+function tbDraw(fr,fc){const g=$("#tbGrid");const n=TB.al.length;
+  g.innerHTML=`<table><thead><tr><th class="tbcorner"></th>${TB.al.map((a,c)=>`<th class="tbch"><button type="button" class="tbsel${c===TB.c?" on":""}" data-col="${c}" title="${c+1}열 고르기">${c+1}</button></th>`).join("")}</tr></thead><tbody>${TB.rows.map((row,r)=>`<tr class="${r===0?"tbhead":""}"><th class="tbrh">${r===0?"머리":r}</th>${row.map((v,c)=>`<td style="text-align:${TB.al[c]==="c"?"center":TB.al[c]==="r"?"right":"left"}"><textarea rows="1" spellcheck="false" data-r="${r}" data-c="${c}" aria-label="${r===0?"머리줄":r+"행"} ${c+1}열">${esc(v)}</textarea></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  g.querySelectorAll("textarea").forEach(tbFit);tbBar();const f=tbCell(fr??TB.r,fc??TB.c);if(f){f.focus();const e=f.value.length;f.setSelectionRange(e,e)}}
+function tbBar(){const a=TB.al[TB.c]||"";$("#tbM").querySelectorAll("[data-tal]").forEach(b=>b.classList.toggle("on",b.dataset.tal===a));
+  $("#tbPos").textContent=`${TB.r===0?"머리줄":TB.r+"행"} · ${TB.c+1}열`;$("#tbGrid").querySelectorAll(".tbsel").forEach(b=>b.classList.toggle("on",+b.dataset.col===TB.c))}
+function tbOp(k){const n=TB.al.length,r=TB.r,c=TB.c;TB.dirty=true;
+  if(k==="rowAbove"){TB.rows.splice(Math.max(1,r),0,Array(n).fill(""));tbDraw(Math.max(1,r),c)}
+  else if(k==="rowBelow"){TB.rows.splice(r+1,0,Array(n).fill(""));tbDraw(r+1,c)}
+  else if(k==="colLeft"){TB.rows.forEach(x=>x.splice(c,0,""));TB.al.splice(c,0,"");tbDraw(r,c)}
+  else if(k==="colRight"){TB.rows.forEach(x=>x.splice(c+1,0,""));TB.al.splice(c+1,0,"");tbDraw(r,c+1)}
+  else if(k==="rowDel"){if(r===0){toast("머리줄은 지울 수 없어요");return}if(TB.rows.length<=2){toast("행이 하나는 있어야 해요");return}TB.rows.splice(r,1);tbDraw(Math.min(r,TB.rows.length-1),c)}
+  else if(k==="colDel"){if(n<=1){toast("열이 하나는 있어야 해요");return}TB.rows.forEach(x=>x.splice(c,1));TB.al.splice(c,1);tbDraw(r,Math.min(c,n-2))}}
+function openTb(B,pre){TB.B=B;const hit=pre||tbFind(B.value).find(t=>B.selectionStart>=t.st&&B.selectionStart<=t.en);
+  if(hit){const p=tbParse(hit.lines);TB.rows=p.rows;TB.al=p.al;TB.range=[hit.st,hit.en]}
+  else{TB.rows=[["열1","열2","열3"],["","",""],["","",""]];TB.al=["","",""];TB.range=null}
+  TB.r=hit?1:0;TB.c=0;TB.dirty=false;if(TB.rows.length<2)TB.rows.push(Array(TB.al.length).fill(""));
+  $("#tbT").textContent=hit?"표 입력기 · 고치는 중":"표 입력기";$("#tbOk").textContent=hit?"표 바꾸기":"본문에 넣기";$("#tbConf").hidden=true;
+  $("#tbM").hidden=false;tbDraw(TB.r,0);if(!hit){const f=tbCell(0,0);f&&f.select()}}
+function tbClose(){$("#tbM").hidden=true;$("#tbConf").hidden=true;TB.B&&TB.B.focus()}
+function tbAskClose(){if(!TB.dirty)return tbClose();const c=$("#tbConf");if(c.hidden){c.hidden=false;$("#tbConfYes").focus()}else tbClose()}
+function tbSetup(){if(tbSetup.done)return;tbSetup.done=true;const g=$("#tbGrid"),M=$("#tbM");
+  g.addEventListener("focusin",e=>{const t=e.target.closest("textarea");if(!t)return;TB.r=+t.dataset.r;TB.c=+t.dataset.c;tbBar()});
+  g.addEventListener("input",e=>{const t=e.target.closest("textarea");if(!t)return;TB.rows[+t.dataset.r][+t.dataset.c]=t.value;TB.dirty=true;tbFit(t);$("#tbConf").hidden=true});
+  g.addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;TB.c=+b.dataset.col;tbBar();const f=tbCell(TB.r,TB.c);f&&f.focus()});
+  g.addEventListener("keydown",e=>{const t=e.target.closest("textarea");if(!t||e.isComposing)return;const r=+t.dataset.r,c=+t.dataset.c,n=TB.al.length,R=TB.rows.length;
+    const mod=e.ctrlKey||e.metaKey;
+    if(mod&&e.key==="Enter"){e.preventDefault();$("#tbOk").click();return}
+    if(FEATURE_EQ_EDITOR&&mod&&e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="e"){e.preventDefault();tbEq(t);return}
+    if(e.key==="Tab"){e.preventDefault();let nr=r,nc=c+(e.shiftKey?-1:1);if(nc>=n){nc=0;nr++}if(nc<0){nc=n-1;nr--}
+      if(nr>=R){TB.rows.push(Array(n).fill(""));TB.dirty=true;tbDraw(nr,nc);return}if(nr<0)return;const f=tbCell(nr,nc);f.focus();f.select();return}
+    const pos=t.selectionStart,same=t.selectionStart===t.selectionEnd;
+    if(e.key==="ArrowUp"&&same&&!t.value.slice(0,pos).includes("\n")&&r>0){e.preventDefault();tbCell(r-1,c).focus();return}
+    if(e.key==="ArrowDown"&&same&&!t.value.slice(pos).includes("\n")&&r<R-1){e.preventDefault();tbCell(r+1,c).focus();return}
+    if(e.key==="ArrowLeft"&&same&&pos===0&&c>0){e.preventDefault();const f=tbCell(r,c-1);f.focus();f.setSelectionRange(f.value.length,f.value.length);return}
+    if(e.key==="ArrowRight"&&same&&pos===t.value.length&&c<n-1){e.preventDefault();const f=tbCell(r,c+1);f.focus();f.setSelectionRange(0,0);return}});
+  /* 엑셀·구글 시트에서 복사한 칸들을 붙여넣으면 표에 채우기 */
+  g.addEventListener("paste",e=>{const t=e.target.closest("textarea");if(!t)return;const s=(e.clipboardData||window.clipboardData).getData("text");if(!s||!s.includes("\t"))return;
+    e.preventDefault();const lines=s.replace(/\r/g,"").replace(/\n$/,"").split("\n").map(l=>l.split("\t"));const r0=+t.dataset.r,c0=+t.dataset.c;
+    lines.forEach((cells,i)=>{const r=r0+i;while(TB.rows.length<=r)TB.rows.push(Array(TB.al.length).fill(""));
+      cells.forEach((v,j)=>{const c=c0+j;while(TB.al.length<=c){TB.al.push("");TB.rows.forEach(x=>x.push(""))}TB.rows[r][c]=v.trim()})});
+    TB.dirty=true;tbDraw(r0,c0);toast(`${lines.length}행을 붙여 넣었어요`)});
+  M.querySelectorAll("[data-tb]").forEach(b=>b.addEventListener("click",()=>tbOp(b.dataset.tb)));
+  M.querySelectorAll("[data-tal]").forEach(b=>b.addEventListener("click",()=>{TB.al[TB.c]=TB.al[TB.c]===b.dataset.tal?"":b.dataset.tal;TB.dirty=true;tbDraw(TB.r,TB.c)}));
+  $("#tbMath").onclick=()=>{const f=tbCell(TB.r,TB.c);f&&tbEq(f)};
+  $("#tbBr").onclick=()=>{const f=tbCell(TB.r,TB.c);if(!f)return;f.focus();mdInsert(f,"\n")};
+  $("#tbX").onclick=tbAskClose;$("#tbClose").onclick=tbAskClose;$("#tbConfYes").onclick=tbClose;$("#tbConfNo").onclick=()=>{$("#tbConf").hidden=true;const f=tbCell(TB.r,TB.c);f&&f.focus()};
+  M.addEventListener("click",e=>{if(e.target===M)tbAskClose()});
+  document.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.isComposing||M.hidden||!$("#eqM").hidden)return;e.preventDefault();e.stopImmediatePropagation();tbAskClose()},true);
+  $("#tbOk").onclick=()=>{const B=TB.B;if(TB.rows.every(r=>r.every(v=>!v.trim()))){toast("표가 비어 있어요");return}const md=tbBuild();
+    if(TB.range){B.focus();B.setSelectionRange(TB.range[0],TB.range[1]);mdInsert(B,md)}else mdBlock(B,md);
+    $("#tbM").hidden=true;B.focus();toast(TB.range?"표를 바꿨어요":"표를 넣었어요")}}
+/* 표 칸 안에 수식 넣기: 수식 입력기를 그 칸에 대해 열기 */
+function tbEq(t){if(!FEATURE_EQ_EDITOR)return;$("#eqM").classList.add("ontop");openEq(t);
+  const back=()=>{if(!$("#eqM").hidden)return;$("#eqM").classList.remove("ontop");obs.disconnect();TB.rows[+t.dataset.r][+t.dataset.c]=t.value;TB.dirty=true;tbFit(t);t.focus()};
+  const obs=new MutationObserver(back);obs.observe($("#eqM"),{attributes:true,attributeFilter:["hidden"]})}
+/* 미리보기의 표를 누르면 그 표를 표 입력기로 고치기 */
+function tbFromPreview(B,pv){pv.addEventListener("click",e=>{const tb=e.target.closest("table");if(!tb||!pv.contains(tb)||e.target.closest(".katex,a,img,input"))return;
+  const sel=getSelection();if(sel&&!sel.isCollapsed)return;const idx=[...pv.querySelectorAll("table")].indexOf(tb),hit=tbFind(B.value)[idx];if(hit)openTb(B,hit)})}
+/* ========== 표 입력기 끝 ========== */
+
 function setupToolbar(B){
   $("#tbNum").addEventListener("change",e=>{const k=e.target.value;e.target.value="";if(k)mdNum(B,k)});
   $("#imgIn").onchange=e=>{const fs=[...e.target.files];e.target.value="";uploadMany(fs,B)};
@@ -934,12 +1047,12 @@ function edit(n){if(n&&n.locked)return lockedView();
 <span class="tg"><button type="button" data-md="b" title="굵게 (Ctrl+B)"><b>B</b></button><button type="button" data-md="i" title="기울임 (Ctrl+I)"><i>I</i></button><button type="button" data-md="s" title="취소선"><s>S</s></button><button type="button" data-md="code" title="코드">&lt;/&gt;</button></span>
 <span class="tg"><select class="tbsel" id="tbSize" title="선택한 글자의 크기" aria-label="선택한 글자의 크기"><option value="">글자 크기</option><option value="sm">작게</option><option value="lg">크게</option><option value="xl">아주 크게</option><option value="x">원래대로</option></select></span>
 <span class="tg"><button type="button" data-md="center" title="가운데 정렬 (줄 단위 · 다시 누르면 해제)"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M4.5 6.5h7M2 9.5h12M4.5 12.5h7"/></svg> 가운데</button><button type="button" data-md="ul" title="글머리표 목록">• 목록</button><button type="button" data-md="ol" title="번호 목록">1. 목록</button><select class="tbsel" id="tbNum" title="번호 모양 고르기" aria-label="번호 모양"><option value="">번호 모양</option>${Object.entries(NUMSTY).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join("")}</select><button type="button" data-md="task" title="체크리스트">체크</button><button type="button" data-md="quote" title="인용">인용</button></span>
-<span class="tg"><button type="button" data-md="img" title="이미지 넣기 (붙여넣기·끌어다 놓기도 돼요)">이미지</button><button type="button" data-md="table" title="표 넣기">표</button><button type="button" data-md="pre" title="코드 블록">코드 블록</button><button type="button" data-md="hr" title="구분선">구분선</button></span>
+<span class="tg"><button type="button" data-md="img" title="이미지 넣기 (붙여넣기·끌어다 놓기도 돼요)">이미지</button><button type="button" data-md="table" title="표 입력기 (표 안에 커서를 두고 누르면 그 표를 고쳐요)">표</button><button type="button" data-md="pre" title="코드 블록">코드 블록</button><button type="button" data-md="hr" title="구분선">구분선</button></span>
 <span class="tg"><button type="button" data-md="link" title="링크 (Ctrl+K)">링크</button><button type="button" data-md="wiki" title="다른 노트 링크">[[노트]]</button>${FEATURE_EQ_EDITOR?`<button type="button" data-md="eq" class="eqbtn" title="수식 입력기 (${EQKEY})"><b>수식 입력기</b><kbd>${EQKEY}</kbd></button>`:""}<button type="button" data-md="m" title="문장 속 수식 (Ctrl+M)">$수식$</button><button type="button" data-md="mm" title="한 줄 수식 (Ctrl+Shift+M)">$$수식$$</button></span>
 </div><input type="file" id="imgIn" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" multiple hidden><div class="tbpop" id="tbPop" hidden><label>행<input id="tpR" type="number" min="1" max="30" value="3"></label><label>열<input id="tpC" type="number" min="1" max="12" value="3"></label><button type="button" class="btn pri" id="tpOk">표 넣기</button><button type="button" class="btn" id="tpX">취소</button></div></div><textarea id="eB" spellcheck="false" aria-label="본문">${esc(n.body)}</textarea></div><div><span style="font-size:14px;font-weight:500">미리보기</span><div class="pv prose" id="pv"></div></div></div>
   <p class="err" id="eE"></p>
   <div class="acts eacts"><button class="btn pri" type="submit" title="저장하고 노트 화면으로">저장</button><button class="btn" type="button" id="eQ" title="쓰던 화면에 머문 채로 저장 (Ctrl+S)">중간 저장</button><button class="btn" type="button" id="eX">취소</button><span class="qinfo" id="qInfo" aria-live="polite"></span></div></form></div>`;
-  const B=$("#eB"),pv=$("#pv");let t;setupToolbar(B);imgSizer(B,pv);if(FEATURE_EQ_EDITOR)eqFromPreview(B,pv);
+  const B=$("#eB"),pv=$("#pv");let t;setupToolbar(B);imgSizer(B,pv);if(FEATURE_EQ_EDITOR)eqFromPreview(B,pv);if(FEATURE_TABLE_EDITOR){tbSetup();tbFromPreview(B,pv)}
   const prev=()=>{pv.innerHTML=renderMd(B.value)||'<p class="hint">본문을 쓰면 여기에 보여요.</p>';decorate(pv)};prev();
   const applyFM=()=>{const o=parseFM(B.value);if(!o)return;if(o.title)$("#eT").value=o.title;if(o.category&&!lockCat)$("#eC").value=o.category;if(o.tags)$("#eG").value=o.tags.join(", ");if(STATUSES.includes(o.status))$("#eS").value=o.status;if(o.source)$("#eR").value=o.source;if(o.private==="true")$("#eP").checked=true;B.value=o.body;toast("머리말에서 정보를 채웠어요")};
   B.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(prev,250)});
