@@ -436,12 +436,12 @@ body.docking{cursor:grabbing;user-select:none;-webkit-user-select:none}body.dock
 <style id="panelcards">
 /* 옆 패널: 살짝 떠 있는 카드 */
 @media(min-width:1100px){
-  .lxp{top:8px;bottom:8px;right:8px;width:calc(min(var(--pw),100vw) - 16px);border:1px solid light-dark(#d3d9e2,#3a414b);border-radius:14px;
+  .lxp{top:8px;bottom:8px;right:8px;width:calc(min(var(--pw),100vw) - 16px);border:1px solid light-dark(#8e97a5,#5b6370);border-radius:14px;
     box-shadow:0 1px 2px rgba(15,20,30,.06),0 10px 28px -14px rgba(15,20,30,.28)}
-  .lxp>.lxp-h{border-radius:13px 13px 0 0}
+  .lxp>.lxp-h{border-radius:13px 13px 0 0;border-bottom-color:light-dark(#b9c0cb,#474e58)}
   .lxp>.lxp-b{border-radius:0 0 13px 13px}
   .lxp.p2{right:calc(var(--p1w,6px) + 2px);width:calc(min(var(--pw2),100vw) - 10px);box-shadow:0 1px 2px rgba(15,20,30,.06),0 10px 28px -14px rgba(15,20,30,.28)}
-  body.p2stack .lxp.p2{right:8px;width:calc(min(var(--pw),100vw) - 16px);top:calc(var(--psp,50vh) + 5px);bottom:8px;border-top:1px solid light-dark(#d3d9e2,#3a414b)}
+  body.p2stack .lxp.p2{right:8px;width:calc(min(var(--pw),100vw) - 16px);top:calc(var(--psp,50vh) + 5px);bottom:8px;border-top:1px solid light-dark(#8e97a5,#5b6370)}
   body.p2stack.lxopen #lxPanel{bottom:calc(100vh - var(--psp,50vh) + 5px)}
   body.p2stack:not(.lxopen) .lxp.p2{top:8px}
   .hgrip{top:-9px}
@@ -476,7 +476,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.8";
+const APPVER="2026-12-22.9";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
