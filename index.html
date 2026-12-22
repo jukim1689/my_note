@@ -355,7 +355,22 @@ body.tdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 @container (min-width:520px){.compact .lx-row{grid-template-columns:minmax(110px,.8fr) minmax(0,1.3fr) auto;gap:2px 14px}.compact .lx-r{grid-column:1;grid-row:1/3}.compact .lx-c{grid-column:2;grid-row:1;align-self:end}.compact .lx-d{grid-column:2;grid-row:2;align-self:start}.compact .lx-b{grid-column:3;grid-row:1/3}}
 body.lxopen{--p1w:var(--pw)}
 @media(min-width:1300px){body.p2open{--p2w:var(--pw2)}}
-@media(max-width:1299px){.p2{display:none!important}.p2add{display:none!important}}
+body.p2open.p2stack{--p2w:0px}body.p2open.p2stack:not(.lxopen){--p2w:var(--pw)}
+@media(max-width:1299px){body:not(.p2stack) .lxp.p2{display:none!important}}
+@media(max-width:1099px){.lxp.p2{display:none!important}.p2add{display:none!important}}
+body.p2stack .lxp.p2{right:0;width:min(var(--pw),100vw);top:var(--psp,50vh);bottom:0;border-top:1px solid var(--line);box-shadow:0 -8px 18px -16px rgba(0,0,0,.4)}
+body.p2stack.lxopen #lxPanel{bottom:calc(100vh - var(--psp,50vh))}
+body.p2stack:not(.lxopen) .lxp.p2{top:0;border-top:0}
+body.p2stack .lxp.p2>.lxgrip{display:none}
+.hgrip{display:none;position:absolute;left:0;right:0;top:-6px;height:12px;cursor:row-resize;z-index:3;touch-action:none}
+body.p2stack.lxopen .hgrip{display:block}
+.hgrip::before{content:"";position:absolute;left:50%;top:3px;width:44px;height:6px;margin-left:-22px;border-radius:4px;background:var(--line)}
+.hgrip:hover::before,body.vresizing .hgrip::before{background:var(--blue)}
+body.vresizing{cursor:row-resize;user-select:none;-webkit-user-select:none}
+#p2 .lxp-h,#p2 .lxp-h .ptabs{cursor:grab}#p2 .lxp-h .btn,#p2 .lxp-h .padd{cursor:pointer}
+body.docking{cursor:grabbing;user-select:none;-webkit-user-select:none}body.docking #p2{opacity:.6}
+.dockz{position:fixed;z-index:45;display:grid;place-items:center;border:2px dashed var(--blue);border-radius:12px;background:color-mix(in srgb,var(--blue2) 70%,transparent);color:var(--blue);font-weight:600;font-size:15px;pointer-events:none;transition:background .1s}
+.dockz[hidden]{display:none}.dockz.hot{background:color-mix(in srgb,var(--blue) 22%,transparent);border-style:solid}
 @media(min-width:1100px){body.lxopen .wrap,body.p2open .wrap{margin:0 calc(var(--p1w,0px) + var(--p2w,0px)) 0 0;max-width:none}body.lxopen .top,body.p2open .top{padding-right:calc(var(--p1w,0px) + var(--p2w,0px) + 14px)}}
 @media(max-width:1099px){.lxp{top:auto;height:55vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0}body.lxopen .wrap{padding-bottom:58vh}}
 .lx-tip{background:var(--paper);border:1px dashed var(--mut);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:15px}
@@ -374,6 +389,7 @@ body.lxopen{--p1w:var(--pw)}
 <p class="err" id="prErr"></p>
 <div class="acts"><button class="btn pri" id="prGo">인쇄</button><button class="btn" id="prX">취소</button></div></div></div>
 <div id="printArea" aria-hidden="true"></div>
+<div id="dockSide" class="dockz" hidden><span>여기에 놓으면 옆에 놓여요</span></div><div id="dockStack" class="dockz" hidden><span>여기에 놓으면 아래에 놓여요</span></div>
 <div id="eqM" class="modal" hidden><div class="box eqbox" role="dialog" aria-modal="true" aria-labelledby="eqT">
 <div class="eqh"><h3 id="eqT">수식 입력기</h3><kbd class="eqkey" id="eqKey"></kbd><span class="hint" id="eqSt"></span><button type="button" class="btn" id="eqClose" aria-label="닫기">닫기</button></div>
 <div class="eqconf" id="eqConf" role="alertdialog" aria-live="assertive" hidden><span>입력을 그만두고 닫을까요? 만들던 수식은 넣지 않아요.</span><button type="button" class="btn danger" id="eqConfYes">닫기 <kbd>Esc</kbd></button><button type="button" class="btn" id="eqConfNo">계속 입력</button></div>
@@ -407,7 +423,7 @@ body.lxopen{--p1w:var(--pw)}
 <p class="err" id="setErr"></p>
 <div class="acts"><button class="btn pri" type="submit">연결</button><button class="btn" type="button" id="setX">닫기</button><button class="btn danger" type="button" id="setOut">연결 해제</button></div></form></div>
 <aside id="lxPanel" class="lxp" hidden aria-label="옆 패널"><div class="lxgrip" id="lxGrip" role="separator" aria-orientation="vertical" aria-label="패널 너비 조절 (좌우 방향키, 두 번 누르면 기본 너비)" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="pTabs" role="tablist"></div><button class="btn p2add" id="p2Add" title="패널을 하나 더 열어요" hidden>＋ 패널</button><a class="btn" href="#latex" id="lxBig">크게 보기</a><button class="btn" id="lxClose" aria-label="닫기">닫기</button></div><div class="lxp-b compact" id="lxPB"></div><div class="lxp-b npb" id="npB" hidden></div></aside>
-<aside id="p2" class="lxp p2" hidden aria-label="두 번째 패널"><div class="lxgrip" id="p2Grip" role="separator" aria-orientation="vertical" aria-label="두 번째 패널 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="p2Tabs" role="tablist"></div><a class="btn" href="#notes" id="p2Big">노트로 이동</a><button class="btn" id="p2Close" aria-label="두 번째 패널 닫기">닫기</button></div><div class="lxp-b npb" id="p2B"></div></aside>
+<aside id="p2" class="lxp p2" hidden aria-label="두 번째 패널"><div class="hgrip" id="p2HGrip" role="separator" aria-orientation="horizontal" aria-label="위아래 패널 높이 조절" tabindex="0" title="끌어서 높이 조절 · 두 번 클릭하면 반반"></div><div class="lxgrip" id="p2Grip" role="separator" aria-orientation="vertical" aria-label="두 번째 패널 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="p2Tabs" role="tablist"></div><a class="btn" href="#notes" id="p2Big">노트로 이동</a><button class="btn ico" id="p2Mode" title="첫 번째 패널 아래로 옮기기 (패널 윗부분을 끌어도 돼요)" aria-label="패널 위치 바꾸기"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 8h11"/></svg></button><button class="btn" id="p2Close" aria-label="두 번째 패널 닫기">닫기</button></div><div class="lxp-b npb" id="p2B"></div></aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
@@ -438,7 +454,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.4";
+const APPVER="2026-12-22.5";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -1187,7 +1203,10 @@ function noteHTML(n){const cat=catOf(n).split("/");
 let PT2=LS.get("sn-ptabs2",{tabs:[],active:"pick"});if(!Array.isArray(PT2.tabs))PT2={tabs:[],active:"pick"};let np2Sig="";
 function savePT2(){LS.set("sn-ptabs2",PT2)}
 const p2Wide=()=>matchMedia("(min-width:1300px)").matches;
-function setP2(open){const p=$("#p2");p.hidden=!open;document.body.classList.toggle("p2open",open);try{localStorage.setItem("p2Open",open?"1":"")}catch(e){}
+let P2MODE=LS.get("sn-p2mode","side");
+function setP2Mode(m){P2MODE=m==="stack"?"stack":"side";LS.set("sn-p2mode",P2MODE);document.body.classList.toggle("p2stack",P2MODE==="stack");
+  const b=$("#p2Mode");if(b){b.innerHTML=P2MODE==="stack"?'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M8 2.5v11"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 8h11"/></svg>';b.title=P2MODE==="stack"?"첫 번째 패널 옆으로 옮기기 (패널 윗부분을 끌어도 돼요)":"첫 번째 패널 아래로 옮기기 (패널 윗부분을 끌어도 돼요)"}}
+function setP2(open){const p=$("#p2");if(open&&!p2Wide()&&P2MODE!=="stack")setP2Mode("stack");p.hidden=!open;document.body.classList.toggle("p2open",open);try{localStorage.setItem("p2Open",open?"1":"")}catch(e){}
   $("#p2Add").hidden=open;if(open){np2Sig="";renderP2()}}
 function openTab2(id){if(id!=="pick"&&!PT2.tabs.includes(id))PT2.tabs.push(id);PT2.active=id;savePT2();if($("#p2").hidden)setP2(true);else renderP2()}
 function closeTab2(id){const i=PT2.tabs.indexOf(id);if(i<0)return;PT2.tabs.splice(i,1);if(PT2.active===id)PT2.active=PT2.tabs[Math.min(i,PT2.tabs.length-1)]||"pick";savePT2();renderP2()}
@@ -1285,8 +1304,29 @@ $("#lxClose").onclick=()=>setPanel(false);
   g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);
   g.addEventListener("dblclick",()=>{setW(null);toast("두 번째 패널 너비를 기본으로 돌렸어요")});
   g.addEventListener("keydown",e=>{const cur=$("#p2").offsetWidth;if(e.key==="ArrowLeft"){e.preventDefault();setW(cur+24)}else if(e.key==="ArrowRight"){e.preventDefault();setW(cur-24)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();setW(null)}})}
+setP2Mode(P2MODE);
+$("#p2Mode").onclick=()=>{if(P2MODE==="side"){setP2Mode("stack")}else{if(!p2Wide()){toast("화면이 좁아서 옆에 놓을 수 없어요 (1300px 이상 필요)");return}setP2Mode("side")}};
+{const root=document.documentElement,sv=LS.get("sn-psp",null);if(sv)root.style.setProperty("--psp",(sv*100).toFixed(2)+"vh");
+  const g=$("#p2HGrip");let drag=false;const setR=r=>{if(r==null){root.style.removeProperty("--psp");LS.set("sn-psp",null);return}r=Math.min(.85,Math.max(.15,r));root.style.setProperty("--psp",(r*100).toFixed(2)+"vh");LS.set("sn-psp",r)};
+  g.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag=true;g.setPointerCapture(e.pointerId);document.body.classList.add("vresizing");e.preventDefault()});
+  g.addEventListener("pointermove",e=>{if(drag)setR(e.clientY/innerHeight)});
+  const end=e=>{if(!drag)return;drag=false;document.body.classList.remove("vresizing");try{g.releasePointerCapture(e.pointerId)}catch(x){}};
+  g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);g.addEventListener("dblclick",()=>setR(null));
+  g.addEventListener("keydown",e=>{const cur=(LS.get("sn-psp",.5));if(e.key==="ArrowUp"){e.preventDefault();setR(cur-.05)}else if(e.key==="ArrowDown"){e.preventDefault();setR(cur+.05)}})}
+{const h=$("#p2").querySelector(".lxp-h"),zs=$("#dockSide"),zk=$("#dockStack");let dk=null;
+  const place=(el,r)=>{el.style.left=r.left+"px";el.style.top=r.top+"px";el.style.width=(r.right-r.left)+"px";el.style.height=(r.bottom-r.top)+"px"};
+  const inside=(r,x,y)=>x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
+  h.addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest(".pt,.padd,.btn,a"))return;if($("#lxPanel").hidden)return;dk={x0:e.clientX,y0:e.clientY,on:false,pid:e.pointerId};});
+  document.addEventListener("pointermove",e=>{if(!dk)return;if(!dk.on){if(Math.hypot(e.clientX-dk.x0,e.clientY-dk.y0)<8)return;dk.on=true;
+      const r1=$("#lxPanel").getBoundingClientRect(),H=innerHeight;dk.side=p2Wide()?{left:Math.max(390,r1.left-420),right:r1.left-6,top:8,bottom:H-8}:null;
+      dk.stack={left:r1.left+6,right:r1.right-6,top:Math.round(H*.45),bottom:H-8};
+      if(dk.side){place(zs,dk.side);zs.hidden=false}place(zk,dk.stack);zk.hidden=false;document.body.classList.add("docking")}
+    e.preventDefault();zs.classList.toggle("hot",!!dk.side&&inside(dk.side,e.clientX,e.clientY));zk.classList.toggle("hot",inside(dk.stack,e.clientX,e.clientY))});
+  const end=e=>{if(!dk)return;const d=dk;dk=null;if(!d.on)return;zs.hidden=zk.hidden=true;zs.classList.remove("hot");zk.classList.remove("hot");document.body.classList.remove("docking");
+    const x=e.clientX,y=e.clientY;if(d.side&&inside(d.side,x,y)){setP2Mode("side");toast("두 번째 패널을 옆에 놓았어요")}else if(inside(d.stack,x,y)){setP2Mode("stack");toast("두 번째 패널을 아래에 놓았어요")}};
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end)}
 try{if(localStorage.getItem("p2Open"))setP2(true)}catch(e){}
-{const g=$("#lxGrip"),root=document.documentElement,MIN=300,maxW=()=>Math.max(MIN,innerWidth-480-(document.body.classList.contains("p2open")&&p2Wide()?$("#p2").offsetWidth:0));
+{const g=$("#lxGrip"),root=document.documentElement,MIN=300,maxW=()=>Math.max(MIN,innerWidth-480-(document.body.classList.contains("p2open")&&!document.body.classList.contains("p2stack")&&p2Wide()?$("#p2").offsetWidth:0));
   const setW=w=>{if(w==null){root.style.removeProperty("--pw");LS.set("sn-pw",null);return}w=Math.round(Math.min(maxW(),Math.max(MIN,w)));root.style.setProperty("--pw",w+"px");LS.set("sn-pw",w)};
   const saved=LS.get("sn-pw",null);if(saved)root.style.setProperty("--pw",Math.min(maxW(),Math.max(MIN,saved))+"px");
   let drag=false;
