@@ -39,7 +39,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 #sideBtn[aria-pressed=true]{color:var(--blue)}
 .fsz{display:inline-flex;align-items:center;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);flex:none}
 .fsz button{height:42px;min-width:40px;border:0;background:none;border-radius:9px;font-size:15px}.fsz button:hover{background:var(--blue2);color:var(--blue)}.fsz sub,.fsz sup{font-size:10px}
-.fszs{height:40px}.fszs button{height:38px;min-width:36px;font-size:14px}#npB .fszs{height:34px}#npB .fszs button{height:32px;min-width:32px}
+.fszs{height:40px}.fszs button{height:38px;min-width:36px;font-size:14px}.npb .fszs{height:34px}.npb .fszs button{height:32px;min-width:32px}
 .fsz span{min-width:26px;text-align:center;font-size:13px;color:var(--mut)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
 .pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1020)}
@@ -310,7 +310,8 @@ body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover
 .lx-row[hidden],.lx-sec[hidden]{display:none}
 .lx-ins{display:none!important}body.editing .lx-ins{display:inline-flex!important;align-items:center;justify-content:center}
 .linkb{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;font-size:inherit}
-:root{--pw:max(320px,calc(33.34vw - 120px))}
+:root{--pw:max(320px,calc(33.34vw - 120px));--pw2:420px}
+.lxp.p2{right:var(--p1w,0px);width:min(var(--pw2),100vw);z-index:14;box-shadow:-8px 0 20px -18px rgba(0,0,0,.45)}.p2add{white-space:nowrap}
 .lxp{position:fixed;top:0;right:0;bottom:0;width:min(var(--pw),100vw);z-index:15;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-12px 0 30px -20px rgba(0,0,0,.45)}
 .lxp[hidden]{display:none}
 .lxgrip{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2;touch-action:none}
@@ -333,12 +334,12 @@ body.tdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .pt .x:hover{background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12))}
 .padd{flex:none;width:36px;height:36px;border:1px dashed var(--mut);border-radius:8px;background:none;color:var(--mut);display:grid;place-items:center}
 .padd:hover,.padd.on{border-color:var(--blue);color:var(--blue);border-style:solid}
-#npB{background:var(--paper)}
-#npB .np-t{margin:4px 0 8px;font-size:26px}
-#npB .prose h1{font-size:23px;margin:24px 0 10px}#npB .prose h2{font-size:20px;margin:26px 0 8px}#npB .prose h3{font-size:17px}
-#npB .prose table{font-size:14px}#npB .prose th{background:var(--code)}
-#npB .prose{font-size:var(--pfs,calc(var(--fs,17px) - 1px));max-width:none}
-#npB .meta{padding-bottom:12px}
+.npb{background:var(--paper)}
+.npb .np-t{margin:4px 0 8px;font-size:26px}
+.npb .prose h1{font-size:23px;margin:24px 0 10px}.npb .prose h2{font-size:20px;margin:26px 0 8px}.npb .prose h3{font-size:17px}
+.npb .prose table{font-size:14px}.npb .prose th{background:var(--code)}
+.npb .prose{font-size:var(--pfs,calc(var(--fs,17px) - 1px));max-width:none}
+.npb .meta{position:sticky;top:-14px;z-index:3;margin:0 -14px;padding:10px 14px 12px;background:var(--paper);box-shadow:0 1px 0 var(--line)}
 .pk-q{width:100%;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px;margin-bottom:10px}
 .pk{display:grid;gap:2px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:var(--paper)}
 .pk:hover b{color:var(--blue)}.pk b{font:600 16px "Noto Serif KR",serif}.pk span{font-size:13px;color:var(--mut)}.lxp-h .btn{height:38px;font-size:14px}
@@ -352,7 +353,10 @@ body.tdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .lxp-b{container-type:inline-size}
 .compact .lx-nav{flex-wrap:wrap;overflow:visible}
 @container (min-width:520px){.compact .lx-row{grid-template-columns:minmax(110px,.8fr) minmax(0,1.3fr) auto;gap:2px 14px}.compact .lx-r{grid-column:1;grid-row:1/3}.compact .lx-c{grid-column:2;grid-row:1;align-self:end}.compact .lx-d{grid-column:2;grid-row:2;align-self:start}.compact .lx-b{grid-column:3;grid-row:1/3}}
-@media(min-width:1100px){body.lxopen .wrap{margin:0 var(--pw) 0 0;max-width:none}body.lxopen .top{padding-right:calc(var(--pw) + 14px)}}
+body.lxopen{--p1w:var(--pw)}
+@media(min-width:1300px){body.p2open{--p2w:var(--pw2)}}
+@media(max-width:1299px){.p2{display:none!important}.p2add{display:none!important}}
+@media(min-width:1100px){body.lxopen .wrap,body.p2open .wrap{margin:0 calc(var(--p1w,0px) + var(--p2w,0px)) 0 0;max-width:none}body.lxopen .top,body.p2open .top{padding-right:calc(var(--p1w,0px) + var(--p2w,0px) + 14px)}}
 @media(max-width:1099px){.lxp{top:auto;height:55vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0}body.lxopen .wrap{padding-bottom:58vh}}
 .lx-tip{background:var(--paper);border:1px dashed var(--mut);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:15px}
 .lx-tip li{margin:4px 0}
@@ -402,7 +406,8 @@ body.tdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 <p class="hint">토큰은 이 브라우저에만 저장돼요. GitHub → Settings → Developer settings → Fine-grained tokens에서 이 저장소 하나만 고르고, 권한은 <b>Contents: Read and write</b> 하나만 주세요.</p>
 <p class="err" id="setErr"></p>
 <div class="acts"><button class="btn pri" type="submit">연결</button><button class="btn" type="button" id="setX">닫기</button><button class="btn danger" type="button" id="setOut">연결 해제</button></div></form></div>
-<aside id="lxPanel" class="lxp" hidden aria-label="옆 패널"><div class="lxgrip" id="lxGrip" role="separator" aria-orientation="vertical" aria-label="패널 너비 조절 (좌우 방향키, 두 번 누르면 기본 너비)" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="pTabs" role="tablist"></div><a class="btn" href="#latex" id="lxBig">크게 보기</a><button class="btn" id="lxClose" aria-label="닫기">닫기</button></div><div class="lxp-b compact" id="lxPB"></div><div class="lxp-b" id="npB" hidden></div></aside>
+<aside id="lxPanel" class="lxp" hidden aria-label="옆 패널"><div class="lxgrip" id="lxGrip" role="separator" aria-orientation="vertical" aria-label="패널 너비 조절 (좌우 방향키, 두 번 누르면 기본 너비)" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="pTabs" role="tablist"></div><button class="btn p2add" id="p2Add" title="패널을 하나 더 열어요" hidden>＋ 패널</button><a class="btn" href="#latex" id="lxBig">크게 보기</a><button class="btn" id="lxClose" aria-label="닫기">닫기</button></div><div class="lxp-b compact" id="lxPB"></div><div class="lxp-b npb" id="npB" hidden></div></aside>
+<aside id="p2" class="lxp p2" hidden aria-label="두 번째 패널"><div class="lxgrip" id="p2Grip" role="separator" aria-orientation="vertical" aria-label="두 번째 패널 너비 조절" tabindex="0" title="끌어서 너비 조절 · 두 번 클릭하면 기본 너비"></div><div class="lxp-h"><div class="ptabs" id="p2Tabs" role="tablist"></div><a class="btn" href="#notes" id="p2Big">노트로 이동</a><button class="btn" id="p2Close" aria-label="두 번째 패널 닫기">닫기</button></div><div class="lxp-b npb" id="p2B"></div></aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
@@ -433,7 +438,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.2";
+const APPVER="2026-12-22.4";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -1172,42 +1177,81 @@ function renderPanel(){const p=$("#lxPanel");if(p.hidden)return;
   const n=find(A);if(!n){np.innerHTML='<p class="hint">노트를 불러오는 중…</p>';return}
   if(n.locked){npSig="";np.innerHTML='<div class="locked"><p class="hint">잠긴 비공개 노트예요.</p><button class="btn" data-vault="unlock">잠금 해제</button></div>';return}
   const sig=n.id+"|"+n.updated+"|"+n.title+"|"+n.status+"|"+n.category;if(sig===npSig)return;npSig=sig;const keep=np.scrollTop;
-  const cat=catOf(n).split("/");
-  np.innerHTML=`<nav class="crumb">${cat.map((c,i)=>`${i?"›":""}<span>${esc(c)}</span>`).join("")}</nav><h2 class="np-t">${esc(n.title)}</h2>
-   <div class="meta"><span class="st st-${esc(n.status)}">${esc(n.status)}</span>${(n.tags||[]).map(t=>`<span>#${esc(t)}</span>`).join("")}<button class="btn" data-pcopy style="height:34px;font-size:13px">마크다운 복사</button><span class="fsz fszs" role="group" aria-label="옆 노트 글자 크기"><button type="button" data-fsp="-1" title="글자 작게" aria-label="글자 작게">가<sub>−</sub></button><span class="fsvP">${pfsNow()}</span><button type="button" data-fsp="1" title="글자 크게" aria-label="글자 크게">가<sup>+</sup></button></span></div>
-   <div class="prose">${renderMd(n.body)}</div>`;
+  np.innerHTML=noteHTML(n);
   decorate(np.querySelector(".prose"));np.scrollTop=keep}
+function noteHTML(n){const cat=catOf(n).split("/");
+  return `<nav class="crumb">${cat.map((c,i)=>`${i?"›":""}<span>${esc(c)}</span>`).join("")}</nav><h2 class="np-t">${esc(n.title)}</h2>
+   <div class="meta"><span class="st st-${esc(n.status)}">${esc(n.status)}</span>${(n.tags||[]).map(t=>`<span>#${esc(t)}</span>`).join("")}<button class="btn" data-pcopy style="height:34px;font-size:13px">마크다운 복사</button><span class="fsz fszs" role="group" aria-label="옆 노트 글자 크기"><button type="button" data-fsp="-1" title="글자 작게" aria-label="글자 작게">가<sub>−</sub></button><span class="fsvP">${pfsNow()}</span><button type="button" data-fsp="1" title="글자 크게" aria-label="글자 크게">가<sup>+</sup></button></span></div>
+   <div class="prose">${renderMd(n.body)}</div>`}
+/* ---------- 두 번째 패널 ---------- */
+let PT2=LS.get("sn-ptabs2",{tabs:[],active:"pick"});if(!Array.isArray(PT2.tabs))PT2={tabs:[],active:"pick"};let np2Sig="";
+function savePT2(){LS.set("sn-ptabs2",PT2)}
+const p2Wide=()=>matchMedia("(min-width:1300px)").matches;
+function setP2(open){const p=$("#p2");p.hidden=!open;document.body.classList.toggle("p2open",open);try{localStorage.setItem("p2Open",open?"1":"")}catch(e){}
+  $("#p2Add").hidden=open;if(open){np2Sig="";renderP2()}}
+function openTab2(id){if(id!=="pick"&&!PT2.tabs.includes(id))PT2.tabs.push(id);PT2.active=id;savePT2();if($("#p2").hidden)setP2(true);else renderP2()}
+function closeTab2(id){const i=PT2.tabs.indexOf(id);if(i<0)return;PT2.tabs.splice(i,1);if(PT2.active===id)PT2.active=PT2.tabs[Math.min(i,PT2.tabs.length-1)]||"pick";savePT2();renderP2()}
+function renderP2(){const p=$("#p2");if(p.hidden)return;
+  if(ready){const b=PT2.tabs.length;PT2.tabs=PT2.tabs.filter(id=>find(id));if(PT2.tabs.length!==b)savePT2();if(PT2.active!=="pick"&&!find(PT2.active))PT2.active=PT2.tabs[0]||"pick"}
+  const A=PT2.active;
+  $("#p2Tabs").innerHTML=PT2.tabs.map(id=>{const n=find(id);const t=n?n.title:"불러오는 중";return `<div class="pt ${A===id?"on":""}" data-tid="${esc(id)}" role="tab" aria-selected="${A===id}" title="${esc(t)}"><button class="pl" data-ptab2="${esc(id)}">${esc(t)}</button><button class="x" data-pclose2="${esc(id)}" aria-label="${esc(t)} 탭 닫기">×</button></div>`}).join("")+
+    `<button class="padd ${A==="pick"?"on":""}" data-ptab2="pick" title="노트 띄우기" aria-label="노트 띄우기"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button>`;
+  const on=$("#p2Tabs").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"});
+  const big=$("#p2Big"),np=$("#p2B");big.hidden=A==="pick";big.href="#"+A;
+  if(A==="pick"){np2Sig="";np.innerHTML=`<input class="pk-q" id="p2Q" type="search" placeholder="띄울 노트 찾기 (제목·카테고리·태그)" aria-label="노트 찾기"><div id="p2L"></div>`;
+    const draw=()=>{const q=$("#p2Q").value.trim().toLowerCase();const cur=location.hash.slice(1).replace(/^edit-/,"");
+      const L=sorted().filter(n=>n.id!==cur&&(!q||[n.title,catOf(n),(n.tags||[]).join(" ")].join(" ").toLowerCase().includes(q)));
+      $("#p2L").innerHTML=L.length?L.map(n=>`<button class="pk" data-ptab2="${esc(n.id)}"><b>${esc(n.title)}</b><span>${esc(catOf(n).split("/").join(" › "))}${PT2.tabs.includes(n.id)?" · 이미 열려 있음":PT.tabs.includes(n.id)?" · 첫 번째 패널에 열려 있음":""}</span></button>`).join(""):'<p class="hint">띄울 노트가 없어요.</p>'};
+    draw();$("#p2Q").addEventListener("input",draw);return}
+  const n=find(A);if(!n){np.innerHTML='<p class="hint">노트를 불러오는 중…</p>';return}
+  if(n.locked){np2Sig="";np.innerHTML='<div class="locked"><p class="hint">잠긴 비공개 노트예요.</p><button class="btn" data-vault="unlock">잠금 해제</button></div>';return}
+  const sig=n.id+"|"+n.updated+"|"+n.title+"|"+n.status+"|"+n.category;if(sig===np2Sig)return;np2Sig=sig;const keep=np.scrollTop;
+  np.innerHTML=noteHTML(n);decorate(np.querySelector(".prose"));np.scrollTop=keep}
 let tdrag=null,tSuppress=false;
-$("#pTabs").addEventListener("pointerdown",e=>{const t=e.target.closest(".pt[data-tid]");if(!t||e.button!==0||e.target.closest(".x"))return;tdrag={el:t,x0:e.clientX,pid:e.pointerId,on:false}});
-function tStart(e){const d=tdrag,bar=$("#pTabs"),r=d.el.getBoundingClientRect(),br=bar.getBoundingClientRect();d.on=true;d.off=e.clientX-r.left;
-  d.sib=[...bar.querySelectorAll(".pt[data-tid]")].filter(x=>x!==d.el).map(x=>{const q=x.getBoundingClientRect();return {x,c:q.left+q.width/2-br.left+bar.scrollLeft}});
+const tabBars=()=>[$("#pTabs"),$("#p2Tabs")].filter(b=>b&&!b.closest(".lxp").hidden&&b.offsetParent!==null);
+document.addEventListener("pointerdown",e=>{const t=e.target.closest(".ptabs .pt[data-tid]");if(!t||e.button!==0||e.target.closest(".x"))return;tdrag={el:t,x0:e.clientX,pid:e.pointerId,on:false,from:t.closest(".ptabs")}});
+function tSib(d,bar){const br=bar.getBoundingClientRect();d.bar=bar;d.sib=[...bar.querySelectorAll(".pt[data-tid]")].filter(x=>x!==d.el).map(x=>{const q=x.getBoundingClientRect();return {x,c:q.left+q.width/2-br.left+bar.scrollLeft}})}
+function tStart(e){const d=tdrag,r=d.el.getBoundingClientRect();d.on=true;d.off=e.clientX-r.left;tSib(d,d.from);
   const g=d.el.cloneNode(true);g.classList.add("tghost");g.removeAttribute("data-tid");g.style.width=r.width+"px";g.style.height=r.height+"px";g.style.top=r.top+"px";g.style.left=r.left+"px";document.body.append(g);d.g=g;
   d.el.classList.add("tph");document.body.classList.add("tdragging");try{d.el.setPointerCapture(d.pid)}catch(x){}}
-document.addEventListener("pointermove",e=>{if(!tdrag)return;const d=tdrag,bar=$("#pTabs");
+document.addEventListener("pointermove",e=>{if(!tdrag)return;const d=tdrag;
   if(!d.on){if(Math.abs(e.clientX-d.x0)<6)return;tStart(e)}
-  e.preventDefault();const br=bar.getBoundingClientRect();const gl=Math.max(br.left-20,Math.min(br.right-d.g.offsetWidth+20,e.clientX-d.off));d.g.style.left=gl+"px";
+  e.preventDefault();
+  const over=tabBars().find(b=>{const q=b.getBoundingClientRect();return e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top-40&&e.clientY<=q.bottom+40});
+  if(over&&over!==d.bar){const add=over.querySelector(".padd");if(add)add.before(d.el);else over.append(d.el);tSib(d,over);const q=over.getBoundingClientRect();d.g.style.top=(q.top+(q.height-d.g.offsetHeight)/2)+"px"}
+  const bar=d.bar,br=bar.getBoundingClientRect();const gl=Math.max(br.left-20,Math.min(br.right-d.g.offsetWidth+20,e.clientX-d.off));d.g.style.left=gl+"px";
   const gc=gl+d.g.offsetWidth/2-br.left+bar.scrollLeft,k=d.sib.filter(o=>o.c<gc).length,ref=d.sib[k];
   if(ref){if(d.el.nextElementSibling!==ref.x)ref.x.before(d.el)}else if(d.sib.length){const last=d.sib[d.sib.length-1].x;if(last.nextElementSibling!==d.el)last.after(d.el)}
   if(e.clientX<br.left+36)bar.scrollLeft-=14;else if(e.clientX>br.right-36)bar.scrollLeft+=14});
 const tEnd=()=>{if(!tdrag)return;const d=tdrag;tdrag=null;if(!d.on)return;try{d.el.releasePointerCapture(d.pid)}catch(x){}
   if(d.g)d.g.remove();d.el.classList.remove("tph");document.body.classList.remove("tdragging");
-  PT.tabs=[...$("#pTabs").querySelectorAll(".pt[data-tid]")].map(x=>x.dataset.tid);savePT();tSuppress=true;setTimeout(()=>{tSuppress=false},0)};
+  const id=d.el.dataset.tid,ids=b=>b?[...b.querySelectorAll(".pt[data-tid]")].map(x=>x.dataset.tid):[];
+  const t1=ids($("#pTabs")),t2=ids($("#p2Tabs")),moved=d.bar!==d.from;
+  PT.tabs=t1;PT2.tabs=$("#p2").hidden?PT2.tabs:t2;
+  if(moved){if(d.bar.id==="pTabs"){PT.active=id;PT2.tabs=PT2.tabs.filter(x=>x!==id);if(PT2.active===id)PT2.active=PT2.tabs[0]||"pick"}else{PT2.active=id;PT.tabs=PT.tabs.filter(x=>x!==id);if(PT.active===id)PT.active=PT.tabs[0]||"latex"}}
+  savePT();savePT2();if(moved){npSig="";np2Sig="";renderPanel();renderP2()}tSuppress=true;setTimeout(()=>{tSuppress=false},0)};
 document.addEventListener("pointerup",tEnd);document.addEventListener("pointercancel",tEnd);
 $("#lxPanel").addEventListener("click",e=>{if(tSuppress&&e.target.closest("#pTabs")){e.preventDefault();e.stopPropagation();return}const t=e.target.closest("[data-ptab],[data-pclose],[data-pcopy],a.wl");if(!t)return;
   if(t.matches("a.wl")&&t.closest("#npB")){e.preventDefault();const id=t.getAttribute("href").slice(1);if(find(id))openTab(id);return}
   if(t.dataset.pclose){closeTab(t.dataset.pclose);return}
   if(t.hasAttribute("data-pcopy")){const n=find(PT.active);if(n)copy(toMd(n),"마크다운을 복사했어요");return}
   if(t.dataset.ptab)openTab(t.dataset.ptab)});
+$("#p2").addEventListener("click",e=>{if(tSuppress&&e.target.closest("#p2Tabs")){e.preventDefault();e.stopPropagation();return}const t=e.target.closest("[data-ptab2],[data-pclose2],[data-pcopy],a.wl");if(!t)return;
+  if(t.matches("a.wl")&&t.closest("#p2B")){e.preventDefault();const id=t.getAttribute("href").slice(1);if(find(id))openTab2(id);return}
+  if(t.dataset.pclose2){closeTab2(t.dataset.pclose2);return}
+  if(t.hasAttribute("data-pcopy")){e.stopPropagation();const n=find(PT2.active);if(n)copy(toMd(n),"마크다운을 복사했어요");return}
+  if(t.dataset.ptab2)openTab2(t.dataset.ptab2)});
+$("#p2Add").onclick=()=>{setP2(true)};$("#p2Close").onclick=()=>setP2(false);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-pside],[data-ppick]");if(!t)return;if(t.dataset.pside)openTab(t.dataset.pside);else openTab("pick")});
 function setPanel(open){const p=$("#lxPanel");
   p.hidden=!open;document.body.classList.toggle("lxopen",open);$("#lxToggle").setAttribute("aria-pressed",String(open));
-  try{localStorage.setItem("lxOpen",open?"1":"")}catch(e){}if(open){npSig="";renderPanel()}if(typeof autoSide==="function")autoSide()}
+  try{localStorage.setItem("lxOpen",open?"1":"")}catch(e){}$("#p2Add").hidden=!$("#p2").hidden;if(open){npSig="";renderPanel()}if(typeof autoSide==="function")autoSide()}
 
 function route(){
   if(!ready)return;const h=decodeURIComponent(location.hash.slice(1));lastHash=location.hash.slice(1);if(h!=="new"&&!h.startsWith("edit-"))editorDirty=false;
   document.body.classList.toggle("editing",h==="new"||h.startsWith("edit-"));
   if(h==="latex")latexPage();else if(h==="new")edit(null);else if(h.startsWith("edit-")&&find(h.slice(5)))edit(find(h.slice(5)));else if(find(h))view(find(h));else home();
-  renderSide();if(typeof autoSide==="function")autoSide();if(typeof renderPanel==="function")renderPanel();if(!h.startsWith("n-")||!find(h))window.scrollTo(0,0);else window.scrollTo(0,0)}
+  renderSide();if(typeof autoSide==="function")autoSide();if(typeof renderPanel==="function")renderPanel();if(typeof renderP2==="function")renderP2();if(!h.startsWith("n-")||!find(h))window.scrollTo(0,0);else window.scrollTo(0,0)}
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cat],[data-tag],[data-status],[data-all]");if(!b)return;
   if(b.hasAttribute("data-all")){F.cat=F.tag=F.status=F.q="";$("#q").value=""}
@@ -1232,7 +1276,17 @@ $("#sideBtn").onclick=()=>{if(matchMedia("(max-width:860px)").matches){const d=$
 setSide(!!LS.get("sn-sideoff",false));
 $("#lxToggle").onclick=()=>{const p=$("#lxPanel");if(p.hidden){PT.active="latex";savePT();setPanel(true)}else if(PT.active!=="latex")openTab("latex");else setPanel(false)};
 $("#lxClose").onclick=()=>setPanel(false);
-{const g=$("#lxGrip"),root=document.documentElement,MIN=300,maxW=()=>Math.max(MIN,innerWidth-480);
+{const g=$("#p2Grip"),root=document.documentElement,MIN=300,maxW=()=>Math.max(MIN,innerWidth-480-(document.body.classList.contains("lxopen")?$("#lxPanel").offsetWidth:0));
+  const setW=w=>{if(w==null){root.style.removeProperty("--pw2");LS.set("sn-pw2",null);return}w=Math.round(Math.min(maxW(),Math.max(MIN,w)));root.style.setProperty("--pw2",w+"px");LS.set("sn-pw2",w)};
+  const sv=LS.get("sn-pw2",null);if(sv)root.style.setProperty("--pw2",Math.max(MIN,sv)+"px");let drag=false;
+  g.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag=true;g.setPointerCapture(e.pointerId);document.body.classList.add("resizing");e.preventDefault()});
+  g.addEventListener("pointermove",e=>{if(drag)setW($("#p2").getBoundingClientRect().right-e.clientX)});
+  const end=e=>{if(!drag)return;drag=false;document.body.classList.remove("resizing");try{g.releasePointerCapture(e.pointerId)}catch(x){}};
+  g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);
+  g.addEventListener("dblclick",()=>{setW(null);toast("두 번째 패널 너비를 기본으로 돌렸어요")});
+  g.addEventListener("keydown",e=>{const cur=$("#p2").offsetWidth;if(e.key==="ArrowLeft"){e.preventDefault();setW(cur+24)}else if(e.key==="ArrowRight"){e.preventDefault();setW(cur-24)}else if(e.key==="Enter"||e.key===" "){e.preventDefault();setW(null)}})}
+try{if(localStorage.getItem("p2Open"))setP2(true)}catch(e){}
+{const g=$("#lxGrip"),root=document.documentElement,MIN=300,maxW=()=>Math.max(MIN,innerWidth-480-(document.body.classList.contains("p2open")&&p2Wide()?$("#p2").offsetWidth:0));
   const setW=w=>{if(w==null){root.style.removeProperty("--pw");LS.set("sn-pw",null);return}w=Math.round(Math.min(maxW(),Math.max(MIN,w)));root.style.setProperty("--pw",w+"px");LS.set("sn-pw",w)};
   const saved=LS.get("sn-pw",null);if(saved)root.style.setProperty("--pw",Math.min(maxW(),Math.max(MIN,saved))+"px");
   let drag=false;
