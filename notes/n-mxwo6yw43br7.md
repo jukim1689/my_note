@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-21T02:43:00.772Z
-updated: 2026-12-22T05:15:31.946Z
+updated: 2026-12-22T06:58:38.287Z
 ---
 
 # 1. 간단한 정리
@@ -96,6 +96,10 @@ $$\delta K_\ell = K^c_\ell - K_\ell,\qquad \delta V_\ell = V^c_\ell - V_\ell,\qq
 여기서 $\mathcal{J}_j$는 unit $j$의 cache 토큰 집합. 논문의 $\mathcal{J}_j$처럼 $j+1, \dots, k-1$의 의존 토큰까지 넣는 것은 3단계의 몫.
 
 참고: frozen 모델에는 신뢰도 표시를 받는 입력이 없음. 그래서 concealed 토큰도 정상 토큰과 똑같이 attention을 받음. 대안으로 $\Gamma_{i\ell} = -\infty$로 아예 가리는 경우를 따로 비교할 수 있음. 이 경우 섭동은 "틀린 값"이 아니라 "토큰 제거"가 됨.
+
+
+### Softmax 식 분석
+식 (13): 
 
 ---------------------------------------------------------
 (임시 메모)
