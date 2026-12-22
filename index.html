@@ -312,7 +312,7 @@ body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover
 .linkb{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;font-size:inherit}
 :root{--pw:max(320px,calc(33.34vw - 120px));--pw2:420px}
 .lxp.p2{right:var(--p1w,0px);width:min(var(--pw2),100vw);z-index:14;box-shadow:-8px 0 20px -18px rgba(0,0,0,.45)}.p2add{white-space:nowrap}
-.lxp{position:fixed;top:0;right:0;bottom:0;width:min(var(--pw),100vw);z-index:15;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-12px 0 30px -20px rgba(0,0,0,.45)}
+.lxp{position:fixed;top:0;right:0;bottom:0;width:min(var(--pw),100vw);z-index:15;background:var(--bg);border-left:2px solid light-dark(#a3abb8,#4d5560);display:flex;flex-direction:column;box-shadow:-12px 0 30px -20px rgba(0,0,0,.45)}
 .lxp[hidden]{display:none}
 .lxgrip{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:2;touch-action:none}
 .lxgrip::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
@@ -321,7 +321,7 @@ body.eqon .pv .katex{cursor:pointer;border-radius:4px}body.eqon .pv .katex:hover
 .lxgrip:hover::before,body.resizing .lxgrip::before{background:var(--blue)}
 body.resizing{cursor:col-resize;user-select:none;-webkit-user-select:none}
 @media(max-width:1099px){.lxgrip{display:none}}
-.lxp-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+.lxp-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid light-dark(#cfd5de,#3a4048);background:light-dark(#eef1f6,#1d2229)}
 .ptabs{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
 .pt{flex:none;display:inline-flex;align-items:center;max-width:200px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:14px}
 .pt[data-tid]{cursor:grab;touch-action:none}.pt.tph{background:transparent!important;border:1px dashed var(--blue)!important;box-shadow:none}.pt.tph>*{visibility:hidden}
@@ -341,7 +341,15 @@ body.tdragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .npb .prose{font-size:var(--pfs,calc(var(--fs,17px) - 1px));max-width:none}
 .npb .meta{position:sticky;top:-14px;z-index:3;margin:0 -14px;padding:10px 14px 12px;background:var(--paper);box-shadow:0 1px 0 var(--line)}
 .pk-q{width:100%;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px;margin-bottom:10px}
-.pk{display:grid;gap:2px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:var(--paper)}
+.pk-top{position:sticky;top:-14px;z-index:2;margin:-14px -14px 8px;padding:14px 14px 8px;background:var(--paper)}.pk-top .pk-q{margin-bottom:6px}
+.pk-tools{display:flex;gap:14px;font-size:13px}
+.pkg{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--paper);overflow:hidden}
+.pkg summary{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:14px;background:var(--bg);list-style:none}
+.pkg summary::-webkit-details-marker{display:none}
+.pkg summary::before{content:"";width:0;height:0;border:5px solid transparent;border-left-color:var(--mut);margin-right:2px;transition:transform .12s}
+.pkg[open] summary::before{transform:rotate(90deg) translate(2px,0)}
+.pkg summary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkg summary em{font-style:normal;font-weight:400;font-size:12px;color:var(--mut)}
+.pk{display:grid;gap:2px;width:100%;text-align:left;padding:9px 12px 9px 26px;border:0;border-top:1px solid var(--line);background:var(--paper)}
 .pk:hover b{color:var(--blue)}.pk b{font:600 16px "Noto Serif KR",serif}.pk span{font-size:13px;color:var(--mut)}.lxp-h .btn{height:38px;font-size:14px}
 .lxp-b{flex:1;overflow-y:auto;padding:14px;overscroll-behavior:contain}
 .compact .lx-intro{font-size:14px;margin-bottom:10px}
@@ -358,7 +366,7 @@ body.lxopen{--p1w:var(--pw)}
 body.p2open.p2stack{--p2w:0px}body.p2open.p2stack:not(.lxopen){--p2w:var(--pw)}
 @media(max-width:1299px){body:not(.p2stack) .lxp.p2{display:none!important}}
 @media(max-width:1099px){.lxp.p2{display:none!important}.p2add{display:none!important}}
-body.p2stack .lxp.p2{right:0;width:min(var(--pw),100vw);top:var(--psp,50vh);bottom:0;border-top:1px solid var(--line);box-shadow:0 -8px 18px -16px rgba(0,0,0,.4)}
+body.p2stack .lxp.p2{right:0;width:min(var(--pw),100vw);top:var(--psp,50vh);bottom:0;border-top:3px solid light-dark(#a3abb8,#4d5560);box-shadow:0 -8px 18px -16px rgba(0,0,0,.4)}
 body.p2stack.lxopen #lxPanel{bottom:calc(100vh - var(--psp,50vh))}
 body.p2stack:not(.lxopen) .lxp.p2{top:0;border-top:0}
 body.p2stack .lxp.p2>.lxgrip{display:none}
@@ -454,7 +462,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.5";
+const APPVER="2026-12-22.6";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -1174,6 +1182,22 @@ let npSig="";
 function savePT(){LS.set("sn-ptabs",PT)}
 function openTab(id){if(id!=="latex"&&id!=="pick"&&!PT.tabs.includes(id))PT.tabs.push(id);PT.active=id;savePT();if($("#lxPanel").hidden)setPanel(true);else renderPanel()}
 function closeTab(id){const i=PT.tabs.indexOf(id);if(i<0)return;PT.tabs.splice(i,1);if(PT.active===id)PT.active=PT.tabs[Math.min(i,PT.tabs.length-1)]||"latex";savePT();renderPanel()}
+/* 노트 고르기 목록 (카테고리별) */
+let PKOPEN=new Set(LS.get("sn-pkopen",[]));
+function drawPicker(np,attr,here,other,otherName){
+  np.innerHTML=`<div class="pk-top"><input class="pk-q" type="search" placeholder="띄울 노트 찾기 (제목·카테고리·태그)" aria-label="노트 찾기"><div class="pk-tools"><button type="button" class="linkb" data-pk="open">모두 펼치기</button><button type="button" class="linkb" data-pk="close">모두 접기</button></div></div><div class="pk-l"></div>`;
+  const qi=np.querySelector(".pk-q"),box=np.querySelector(".pk-l");
+  const draw=()=>{const q=qi.value.trim().toLowerCase(),cur=location.hash.slice(1).replace(/^edit-/,"");
+    const L=notes.filter(n=>n.id!==cur&&(!q||[n.title,catOf(n),(n.tags||[]).join(" ")].join(" ").toLowerCase().includes(q)));
+    if(!L.length){box.innerHTML='<p class="hint">띄울 노트가 없어요.</p>';return}
+    const g=new Map();for(const n of L){const c=catOf(n);if(!g.has(c))g.set(c,[]);g.get(c).push(n)}
+    const cats=[...g.keys()].sort((a,b)=>a===LOCKCAT?1:b===LOCKCAT?-1:a.localeCompare(b));
+    box.innerHTML=cats.map(c=>{const list=applyOrder(g.get(c).sort((a,b)=>String(b.updated).localeCompare(String(a.updated))),c);const open=q||PKOPEN.has(c);
+      return `<details class="pkg" data-pkc="${esc(c)}" ${open?"open":""}><summary><span>${esc(c.split("/").join(" › "))}</span><em>${list.length}</em></summary>${list.map(n=>`<button class="pk" data-${attr}="${esc(n.id)}"><b>${esc(n.title)}</b>${here.includes(n.id)?'<span>이미 열려 있음</span>':other.includes(n.id)?`<span>${otherName}에 열려 있음</span>`:""}</button>`).join("")}</details>`}).join("")};
+  draw();qi.addEventListener("input",draw);
+  box.addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches(".pkg")||qi.value.trim())return;const c=d.dataset.pkc;if(d.open)PKOPEN.add(c);else PKOPEN.delete(c);LS.set("sn-pkopen",[...PKOPEN])},true);
+  np.querySelector(".pk-tools").addEventListener("click",e=>{const b=e.target.closest("[data-pk]");if(!b)return;const op=b.dataset.pk==="open";box.querySelectorAll(".pkg").forEach(d=>{d.open=op;const c=d.dataset.pkc;if(op)PKOPEN.add(c);else PKOPEN.delete(c)});LS.set("sn-pkopen",[...PKOPEN])});
+  if(attr==="ptab")setTimeout(()=>qi.focus(),0)}
 function renderPanel(){const p=$("#lxPanel");if(p.hidden)return;
   if(ready){const before=PT.tabs.length;PT.tabs=PT.tabs.filter(id=>find(id));if(PT.tabs.length!==before)savePT()}
   if(PT.active!=="latex"&&PT.active!=="pick"&&ready&&!find(PT.active))PT.active="latex";
@@ -1185,11 +1209,7 @@ function renderPanel(){const p=$("#lxPanel");if(p.hidden)return;
   const big=$("#lxBig");big.hidden=A==="pick";big.textContent=A==="latex"?"크게 보기":"노트로 이동";big.href=A==="latex"?"#latex":"#"+A;
   const lx=$("#lxPB"),np=$("#npB");lx.hidden=A!=="latex";np.hidden=A==="latex";
   if(A==="latex"){if(!p.dataset.built){buildLatex(lx,true);p.dataset.built="1"}npSig="";return}
-  if(A==="pick"){npSig="";np.innerHTML=`<input class="pk-q" id="pkQ" type="search" placeholder="띄울 노트 찾기 (제목·카테고리·태그)" aria-label="노트 찾기"><div id="pkL"></div>`;
-    const draw=()=>{const q=$("#pkQ").value.trim().toLowerCase();const cur=location.hash.slice(1).replace(/^edit-/,"");
-      const L=sorted().filter(n=>n.id!==cur&&(!q||[n.title,catOf(n),(n.tags||[]).join(" ")].join(" ").toLowerCase().includes(q)));
-      $("#pkL").innerHTML=L.length?L.map(n=>`<button class="pk" data-ptab="${esc(n.id)}"><b>${esc(n.title)}</b><span>${esc(catOf(n).split("/").join(" › "))}${PT.tabs.includes(n.id)?" · 이미 열려 있음":""}</span></button>`).join(""):'<p class="hint">띄울 노트가 없어요.</p>'};
-    draw();$("#pkQ").addEventListener("input",draw);$("#pkQ").focus();return}
+  if(A==="pick"){npSig="";drawPicker(np,"ptab",PT.tabs,$("#p2").hidden?[]:PT2.tabs,"두 번째 패널");return}
   const n=find(A);if(!n){np.innerHTML='<p class="hint">노트를 불러오는 중…</p>';return}
   if(n.locked){npSig="";np.innerHTML='<div class="locked"><p class="hint">잠긴 비공개 노트예요.</p><button class="btn" data-vault="unlock">잠금 해제</button></div>';return}
   const sig=n.id+"|"+n.updated+"|"+n.title+"|"+n.status+"|"+n.category;if(sig===npSig)return;npSig=sig;const keep=np.scrollTop;
@@ -1217,11 +1237,7 @@ function renderP2(){const p=$("#p2");if(p.hidden)return;
     `<button class="padd ${A==="pick"?"on":""}" data-ptab2="pick" title="노트 띄우기" aria-label="노트 띄우기"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button>`;
   const on=$("#p2Tabs").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"});
   const big=$("#p2Big"),np=$("#p2B");big.hidden=A==="pick";big.href="#"+A;
-  if(A==="pick"){np2Sig="";np.innerHTML=`<input class="pk-q" id="p2Q" type="search" placeholder="띄울 노트 찾기 (제목·카테고리·태그)" aria-label="노트 찾기"><div id="p2L"></div>`;
-    const draw=()=>{const q=$("#p2Q").value.trim().toLowerCase();const cur=location.hash.slice(1).replace(/^edit-/,"");
-      const L=sorted().filter(n=>n.id!==cur&&(!q||[n.title,catOf(n),(n.tags||[]).join(" ")].join(" ").toLowerCase().includes(q)));
-      $("#p2L").innerHTML=L.length?L.map(n=>`<button class="pk" data-ptab2="${esc(n.id)}"><b>${esc(n.title)}</b><span>${esc(catOf(n).split("/").join(" › "))}${PT2.tabs.includes(n.id)?" · 이미 열려 있음":PT.tabs.includes(n.id)?" · 첫 번째 패널에 열려 있음":""}</span></button>`).join(""):'<p class="hint">띄울 노트가 없어요.</p>'};
-    draw();$("#p2Q").addEventListener("input",draw);return}
+  if(A==="pick"){np2Sig="";drawPicker(np,"ptab2",PT2.tabs,$("#lxPanel").hidden?[]:PT.tabs,"첫 번째 패널");return}
   const n=find(A);if(!n){np.innerHTML='<p class="hint">노트를 불러오는 중…</p>';return}
   if(n.locked){np2Sig="";np.innerHTML='<div class="locked"><p class="hint">잠긴 비공개 노트예요.</p><button class="btn" data-vault="unlock">잠금 해제</button></div>';return}
   const sig=n.id+"|"+n.updated+"|"+n.title+"|"+n.status+"|"+n.category;if(sig===np2Sig)return;np2Sig=sig;const keep=np.scrollTop;
