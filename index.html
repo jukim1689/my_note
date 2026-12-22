@@ -490,7 +490,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.18";
+const APPVER="2026-12-22.19";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -870,13 +870,20 @@ const HK={L:["r","R","s","e","E","f","a","q","Q","t","T","d","w","W","c","z","x"
 function hanKeys(ch){const c=ch.charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3){const i=c-0xAC00;return HK.L[Math.floor(i/588)]+HK.V[Math.floor(i%588/28)]+HK.T[i%28]}return HK.J[ch]??null}
 function hanToLatin(data,q){let out="",any=false;for(const ch of data){const k=hanKeys(ch);if(k==null){out+=ch;continue}any=true;
   for(const key of k){const b=q[0];if(b&&b.toLowerCase()===key.toLowerCase()){q.shift();out+=b}else out+=key}}return any?out:null}
-function eqKoreanGuard(mf){let q=[],comp=false,pass=false,ended=false;const sink=()=>mf.shadowRoot&&mf.shadowRoot.querySelector('[part="keyboard-sink"]');
-  mf.addEventListener("keydown",e=>{if((e.keyCode===229||e.isComposing)&&/^Key[A-Z]$/.test(e.code)){const c=e.code.slice(3);q.push(e.shiftKey?c:c.toLowerCase());if(q.length>40)q.shift()}},true);
+function eqKoreanGuard(mf){let q=[],comp=false,pass=false,ended=false,ate=false;const sink=()=>mf.shadowRoot&&mf.shadowRoot.querySelector('[part="keyboard-sink"]');
+  const note=()=>{const st=$("#eqSt");if(st&&!st.dataset.k){st.dataset.k="1";st.textContent="한글 입력 상태라 영문 자판 글자로 바꿔 넣고 있어요"}};
+  mf.addEventListener("keydown",e=>{if(!(e.keyCode===229||e.isComposing)||mf.mode==="text")return;
+    /* 한글 조합이 끝나길 기다리지 않고, 누른 자판의 영문 글자를 바로 넣기 */
+    if(/^Key[A-Z]$/.test(e.code)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const c=e.code.slice(3);e.preventDefault();e.stopImmediatePropagation();
+      mf.insert(e.shiftKey?c:c.toLowerCase(),{insertionMode:"replaceSelection"});ate=true;note();setTimeout(eqSyncSrc,0);return}
+    if(e.code==="Backspace"&&ate){e.preventDefault();e.stopImmediatePropagation();mf.executeCommand("deleteBackward");setTimeout(eqSyncSrc,0)}},true);
   mf.addEventListener("compositionstart",e=>{pass=mf.mode==="text";if(pass)return;comp=true;e.stopImmediatePropagation()},true);
   mf.addEventListener("compositionupdate",e=>{if(!pass)e.stopImmediatePropagation()},true);
   mf.addEventListener("input",e=>{if(pass)return;if((comp||ended)&&/Composition/.test(e.inputType||"")){e.stopImmediatePropagation()}},true);
   mf.addEventListener("compositionend",e=>{if(pass){pass=false;return}e.stopImmediatePropagation();comp=false;ended=true;setTimeout(()=>{ended=false},0);
-    const sk=sink();if(sk)sk.textContent="";const d=e.data||"";const out=hanToLatin(d,q);
+    const sk=sink();if(sk)sk.textContent="";const d=e.data||"";
+    if(ate){ate=false;q=[];const rest=[...d].filter(ch=>hanKeys(ch)==null).join("");if(rest)mf.insert(rest,{insertionMode:"replaceSelection"});return}
+    const out=hanToLatin(d,q);
     if(out){mf.insert(out,{insertionMode:"replaceSelection",format:"latex"})}else if(d){mf.insert(d,{insertionMode:"replaceSelection"})}
     if(out){const st=$("#eqSt");if(st&&!st.dataset.k){st.dataset.k="1";st.textContent="한글 입력 상태라 영문 자판 글자로 바꿔 넣고 있어요"}}},true)}
 /* ========== 수식 입력기 끝 ========== */
