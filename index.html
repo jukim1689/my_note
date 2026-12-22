@@ -490,7 +490,7 @@ source: Claude 대화 (${new Date().toLocaleDateString('ko-KR')})
 ## 예제 코드
 
 ## 더 볼 것`;
-const APPVER="2026-12-22.19";
+const APPVER="2026-12-22.20";
 /* ===== 기능 켜고 끄기 =====
    수식 입력기를 끄려면 아래 true를 false로 바꾸세요. 노트에 넣은 수식은 그대로 남아요. */
 const FEATURE_EQ_EDITOR=true;
@@ -870,22 +870,29 @@ const HK={L:["r","R","s","e","E","f","a","q","Q","t","T","d","w","W","c","z","x"
 function hanKeys(ch){const c=ch.charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3){const i=c-0xAC00;return HK.L[Math.floor(i/588)]+HK.V[Math.floor(i%588/28)]+HK.T[i%28]}return HK.J[ch]??null}
 function hanToLatin(data,q){let out="",any=false;for(const ch of data){const k=hanKeys(ch);if(k==null){out+=ch;continue}any=true;
   for(const key of k){const b=q[0];if(b&&b.toLowerCase()===key.toLowerCase()){q.shift();out+=b}else out+=key}}return any?out:null}
-function eqKoreanGuard(mf){let q=[],comp=false,pass=false,ended=false,ate=false;const sink=()=>mf.shadowRoot&&mf.shadowRoot.querySelector('[part="keyboard-sink"]');
+function eqKoreanGuard(mf){let q=[],comp=false,pass=false,ended=false,kd=false;const sink=()=>mf.shadowRoot&&mf.shadowRoot.querySelector('[part="keyboard-sink"]');
+  /* kd: 키를 누를 때 영문 글자를 바로 넣는 방식이 동작하면 true. 그 뒤로 들어오는 한글은 모두 버림 */
+  const HAN=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/,HANG=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/g;
   const note=()=>{const st=$("#eqSt");if(st&&!st.dataset.k){st.dataset.k="1";st.textContent="한글 입력 상태라 영문 자판 글자로 바꿔 넣고 있어요"}};
+  const clr=()=>{const sk=sink();if(sk&&HAN.test(sk.textContent||""))sk.textContent=""};
   mf.addEventListener("keydown",e=>{if(!(e.keyCode===229||e.isComposing)||mf.mode==="text")return;
-    /* 한글 조합이 끝나길 기다리지 않고, 누른 자판의 영문 글자를 바로 넣기 */
     if(/^Key[A-Z]$/.test(e.code)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const c=e.code.slice(3);e.preventDefault();e.stopImmediatePropagation();
-      mf.insert(e.shiftKey?c:c.toLowerCase(),{insertionMode:"replaceSelection"});ate=true;note();setTimeout(eqSyncSrc,0);return}
-    if(e.code==="Backspace"&&ate){e.preventDefault();e.stopImmediatePropagation();mf.executeCommand("deleteBackward");setTimeout(eqSyncSrc,0)}},true);
+      mf.insert(e.shiftKey?c:c.toLowerCase(),{insertionMode:"replaceSelection"});kd=true;note();setTimeout(eqSyncSrc,0);return}
+    if(e.code==="Backspace"&&kd){e.preventDefault();e.stopImmediatePropagation();mf.executeCommand("deleteBackward");setTimeout(eqSyncSrc,0)}},true);
   mf.addEventListener("compositionstart",e=>{pass=mf.mode==="text";if(pass)return;comp=true;e.stopImmediatePropagation()},true);
   mf.addEventListener("compositionupdate",e=>{if(!pass)e.stopImmediatePropagation()},true);
-  mf.addEventListener("input",e=>{if(pass)return;if((comp||ended)&&/Composition/.test(e.inputType||"")){e.stopImmediatePropagation()}},true);
-  mf.addEventListener("compositionend",e=>{if(pass){pass=false;return}e.stopImmediatePropagation();comp=false;ended=true;setTimeout(()=>{ended=false},0);
+  const guardIn=e=>{if(pass||mf.mode==="text")return;const d=e.data||"";
+    if(((comp||ended)&&/Composition/.test(e.inputType||""))||(kd&&HAN.test(d))){e.stopImmediatePropagation();if(e.type==="beforeinput"&&e.cancelable)e.preventDefault();
+      const rest=d.replace(HANG,"");if(kd&&rest&&!/Composition/.test(e.inputType||""))mf.insert(rest,{insertionMode:"replaceSelection"});setTimeout(clr,0)}};
+  mf.addEventListener("beforeinput",guardIn,true);mf.addEventListener("input",guardIn,true);
+  mf.addEventListener("compositionend",e=>{if(pass){pass=false;return}e.stopImmediatePropagation();comp=false;ended=true;setTimeout(()=>{ended=false;clr()},0);
     const sk=sink();if(sk)sk.textContent="";const d=e.data||"";
-    if(ate){ate=false;q=[];const rest=[...d].filter(ch=>hanKeys(ch)==null).join("");if(rest)mf.insert(rest,{insertionMode:"replaceSelection"});return}
+    if(kd){q=[];const rest=d.replace(HANG,"");if(rest)mf.insert(rest,{insertionMode:"replaceSelection"});return}
     const out=hanToLatin(d,q);
-    if(out){mf.insert(out,{insertionMode:"replaceSelection",format:"latex"})}else if(d){mf.insert(d,{insertionMode:"replaceSelection"})}
-    if(out){const st=$("#eqSt");if(st&&!st.dataset.k){st.dataset.k="1";st.textContent="한글 입력 상태라 영문 자판 글자로 바꿔 넣고 있어요"}}},true)}
+    if(out){mf.insert(out,{insertionMode:"replaceSelection",format:"latex"});note()}else if(d){mf.insert(d,{insertionMode:"replaceSelection"})}},true);
+  /* 마지막 확인: 그래도 한글이 수식에 섞여 들어오면 지움 (일반 글자 \text{} 안은 그대로) */
+  mf.addEventListener("input",()=>{if(!kd)return;const v=mf.value;if(!HAN.test(v.replace(/\\text\{[^}]*\}/g,"")))return;
+    const nv=v.replace(/\\text\{[^}]*\}|[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/g,m=>m.startsWith("\\text")?m:"");if(nv!==v){mf.setValue?mf.setValue(nv,{silenceNotifications:true}):mf.value=nv;try{mf.executeCommand("moveToMathfieldEnd")}catch(_){ }setTimeout(eqSyncSrc,0)}})}
 /* ========== 수식 입력기 끝 ========== */
 function setupToolbar(B){
   $("#tbNum").addEventListener("change",e=>{const k=e.target.value;e.target.value="";if(k)mdNum(B,k)});
