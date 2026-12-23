@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-22T14:58:46.048Z
-updated: 2026-12-23T16:59:26.166Z
+updated: 2026-12-23T16:59:51.182Z
 ---
 
 3번 적을것
@@ -45,7 +45,7 @@ deep fading은 채널 이득 $\lvert h\rvert^2$이 평균보다 크게(보통 10
 | 원인 | 현상 | 특징 |
 |---|---|---|
 | 다중경로 페이딩 (small-scale) | 여러 경로로 온 신호의 위상이 서로 상쇄됨 | 평균 전력은 그대로이고 순간값만 떨어짐. 위상이 조금만 바뀌어도 풀리므로 비교적 짧음 |
-| Shadowing, blockage (large-scale) | 건물, 차량, 사람 몸 등이 경로를 가림 | 평균 전력 자체가 떨어짐. mmWave에서는 사람 몸 하나로 20~30 dB. 장애물이 지나갈 때까지 수백 ms~수 초 지속 |
+| Shadowing, blockage (large-scale) | 건물, 차량, 사람 몸 등이 경로를 가림 | 평균 전력 자체가 떨어짐. mmWave에서는 사람 몸 하나로 20~30 dB. 장애물이 지나갈 때까지 수백 ms ~ 수 초 지속 |
 
 Rayleigh 채널에서는 $\lvert h\rvert^2 \sim \mathrm{Exp}(1)$이므로
 
