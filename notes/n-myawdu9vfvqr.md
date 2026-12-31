@@ -5,7 +5,7 @@ tags: []
 status: 정리중
 source: 
 created: 2026-12-31T01:41:04.771Z
-updated: 2026-12-31T01:59:46.113Z
+updated: 2026-12-31T02:10:19.495Z
 ---
 
 일단 피드백을 활용하지 않고 내부 구조상으로 deep fading을 해결하는 방법을 먼저 생각.
@@ -31,6 +31,7 @@ fading 정보 $R_{k}$가 현재 unit에는 반영되지만, memory에는 반영�
 $$a_{i\ell} = \mathrm{softmax}_\ell\!\left(\frac{Q_i^\top K_\ell}{\sqrt{d_h}} + \Gamma_{i\ell} + \log w_{j}\right)$$
 $w_{j}$값의 한 예시:       $w_j = \tau_j^\star + (1-\tau_j^\star)\,\eta\, w_{j-1}, \qquad 0<\eta<1$
 
-$w_j=1$이면 기존 논문과 같고, $w_j \to 0$이면 그 unit을 참조하지 않음.
-위 방법은 일단 하나의 고려 사항 정도.
-수신기에서는 CSI를 알기 때문에 이를 통해 $R_{k}$값을 얻어 $w_{j}$를 정할 수 있음.
+$w_j=1$이면 기존 논문과 같고, $w_j \to 0$이면 그 unit을 참조하지 않음. 위 방법은 일단 하나의 고려 사항 정도. 수신기에서는 CSI를 알기 때문에 이를 통해 $R_{k}$값을 얻어 $w_{j}$를 정할 수 있음.
+
+### Deep fading이 길어질 때
+
